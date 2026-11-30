@@ -19,6 +19,10 @@ experiment folder.
 
 Current pending experiments:
 
+- [EP45 沪深300多头端选因子与仓位控制 · 执行报告](pending/45_alpha101_long_leg_and_exposure/REPORT.md) 修订 2 已完成历史回放。67 个完整月中，A1 相对覆盖匹配 RankIC 为 −25.80 bp/月；B1 相对同暴露固定账为 −0.88 bp/指数下跌日，两项区间均跨零。2022、2023 年 AB1 净收益 −11.08%、−6.79%。前瞻成熟窗口 0。[逐年账户](pending/45_alpha101_long_leg_and_exposure/outputs/annual.csv) · [预登记](pending/45_alpha101_long_leg_and_exposure/README.md) · [后续七项执行报告](pending/45_alpha101_long_leg_and_exposure/followup_r2/REPORT.md)。后续回放中 C1 月均指数超额 +72.35 bp，局部 Z2 组合未过线，三条弱年策略均未同时保住 2022、2023 年本金。
+
+- [EP44 Alpha-R1 日频复现与跨年回测](pending/44_alpha_r1_daily_pit/REPORT.md) 沪深300数值近邻的 2025 年表现及 67 个完整月已复核。[逐年账户](pending/44_alpha_r1_daily_pit/extensions/annual_reset_alpha101_h5/REPORT.md) · [EP45 的评审依据](pending/44_alpha_r1_daily_pit/extensions/attribution_review/REPORT.md)
+
 - [EP43 精简合分、分时标签、连续权重与基本面锚](pending/43_rank_blend_sessions_turnover_fundamentals/README.md) 2026-11-27 已完成20项历史执行。四个主检验均未达到推进条件，800严格基本面行业覆盖不足。[执行结果](pending/43_rank_blend_sessions_turnover_fundamentals/REPORT.md) · [机器登记册](pending/43_rank_blend_sessions_turnover_fundamentals/config.yaml)
 
 - [EP42 绝对量纲、市场状态与 Ridge／树的选股收益](pending/42_regime_ridge_tree_alpha/REPORT.md) 修订2已执行23个一级编号和方向1–4全部22个子项。沪深300按状态调权相对同季静态，67个完整月平均 −1.29 bp/月，95%区间 [−3.79，+0.85]。含分域重训、盈利归因和事件条件覆盖。[逐项结果](pending/42_regime_ridge_tree_alpha/run_register.csv) · [方向1–4子项](pending/42_regime_ridge_tree_alpha/subtrials.csv)

@@ -1,0 +1,8 @@
+id,status,evidence
+A-EXEC,ENGINEERING_PASSED,results/execution_checks.csv
+B-LOCAL,PRIMARY_CRITERIA_NOT_MET,results/contrasts.csv
+C-ENH,HISTORICAL_ENHANCEMENT_CANDIDATES,results/contrasts.csv
+C-HEDGE,SIMULATED_IF_WEAK_YEARS_NOT_BOTH_NONNEGATIVE,results/hedge_accounts.csv
+C-DEF,PROXY_TESTED_STRICT_COVERAGE_INSUFFICIENT,results/defensive_coverage.csv
+C-FAST,WEAK_YEARS_NOT_BOTH_NONNEGATIVE,results/fast_h5.csv
+C-ABS,NO_ELIGIBLE_MAIN_FEE_ARM_PASSED,results/weak_year_verdicts.csv

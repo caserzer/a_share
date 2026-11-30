@@ -1,0 +1,196 @@
+experiment:
+  id: EP45
+  revision: 2
+  supersedes: revisions/1/registration.sha256
+  review: REVISION_2.md
+  registered_on: '2026-11-30'
+  timezone: Asia/Shanghai
+  status: registered_pending_execution
+  scope: registration_only
+  protocol: README.md
+  fingerprints: registration.sha256
+  primary_ids: [A1, B1]
+  prior_evidence: ../44_alpha_r1_daily_pit/extensions/attribution_review/REPORT.md
+  inherited_config: ../44_alpha_r1_daily_pit/config.json
+  forward_observations_at_registration: 0
+account:
+  pool: historical_CSI300
+  family: alpha101
+  signal_h: 5
+  seats: 10
+  hold_sessions: 5
+  capital_sleeves: 5
+  signal: close_t
+  entry: open_t_plus_1
+  scheduled_exit: open_t_plus_6
+  primary_fee_bp: {buy: 10, sell: 10}
+  sensitivity_fee_bp: {zero: [0, 0], project: [10, 20]}
+  standard_sensitivities_change_execution_fees_only: true
+  joint_fee_diagnostic: A2_project
+  cash_rate: 0
+  segments: [['2021-01-11', '2025-03-03'], ['2025-03-03', '2026-10-12']]
+  last_historical_signal: '2026-10-09'
+  historical_endpoint: '2026-10-12'
+  account_reference: ../44_alpha_r1_daily_pit/code/account44.py
+  v0_tolerance: {score_absolute: 1.0e-10, ledger_absolute: 1.0e-8, target_identity: exact}
+  source_status: historical_proxy
+  annual_cash_resets: [2021, 2022, 2023, 2024, 2025, 2026]
+  missing_held_mark: stop_at_last_strict_common_mark
+selection:
+  quarterly_fit: expanding_CSI300_maturity_strictly_before_quarter_start
+  candidate_count: 40
+  active_count: 10
+  frozen_scorer: EP44_quarterly_candidate_ridge_lambda_10
+  daily_maturity: open_u_plus_6_at_or_before_close_t
+  history_days: 60
+  neighbors: 30
+  signed_legs: [high, low]
+  diagnostic_cohort:
+    precompute_universe: all_101_formulae_both_directions_as_of_historical_signal
+    screen_at_decision: current_quarter_frozen_candidates_only
+    capital: 1
+    previous_signal_offset: -5
+    previous_entry_offset: -4
+    rebalance_open_offset: 1
+    terminal_pretrade_open_offset: 6
+    fee_bp: {buy: 10, sell: 10}
+    comparator: same_dates_full_eligible_equal_weight
+    short_factor_value_side: buy_low_values_long_only
+    unknown_required_mark: missing_factor_day
+    unknown_equal_weight_reference: mark_relative_legs_NaN_log_cause_continue_other_dates
+    record_missing_stage: [preposition, measurement]
+  matched_min_valid_fraction: 0.5
+  matched_min_valid_days: {neighbors_30: 15, rolling_60: 30}
+  insufficient_candidates: common_quarter_static_top10
+  factor_tie: frozen_quarter_candidate_order
+  stock_tie: instrument_descending
+gate:
+  base_scores: EP44_original_state
+  gate_signal: CSI300_000300_price_close_t_over_close_t_minus_60_minus_one
+  weak_if_strictly_below: 0
+  weak_fraction: 0.5
+  normal_or_unknown_fraction: 1
+  tradable_fixed_fractions: [1, 0.75]
+  scope: due_sleeve_only
+  budget: scale_native_full_targets_computed_from_own_sleeve_state_then_apply_actual_fills_and_fees
+  matching_exposure: actual_close_stock_value_over_NAV_on_all_common_days_in_complete_months_excluding_settlement_open
+  matched_fixed_grid_role: primary_historical_attribution_only
+  tradable_fixed_role: descriptive_parallel_comparison_no_segment_veto
+  ex_post_fixed_fraction_grid: {start: 0, stop: 1, step: 0.01}
+  max_mean_exposure_error_pp: 0.5
+  matched_grid_tie: smaller_fraction
+  matched_common_calendar: dynamic_all_101_grid_books_and_index_same_strict_windows
+  timing_claim_each_segment: [exposure_error_within_limit, positive_downside_loss_saving_vs_matched, mdd_magnitude_no_larger_than_matched]
+  index_comparator: H00300.CSI_total_return_matched_close_to_close
+inference:
+  method_reference: ../44_alpha_r1_daily_pit/code/paired44.py
+  aggregation: equal_weight_common_complete_months_within_original_segments
+  bootstrap: {block_consecutive_months: 3, draws: 10000, seed: 4501, method: paired_percentile}
+  B1_bootstrap:
+    exposure_fit: refit_grid_per_segment_per_draw_day_weighted_all_return_intervals_in_sampled_months
+    endpoint: evaluate_down_days_on_same_paired_month_draw_equal_weight_per_informative_month
+    exposure_tolerance_in_draws: keep_all_nearest_matches_report_failure_rate
+    undefined_loss_in_any_segment_draw: no_interval_insufficient_evidence
+    mdd: observed_common_path_prior_month_end_close_through_last_complete_month_end_close
+    trim_best_months: rank_by_original_paired_difference_rematch_retained_months
+  marginal_ci: 0.95
+  primary_family_size: 2
+  familywise_ci_per_primary: 0.975
+  require_positive_each_original_segment: true
+  trim_best_paired_months_per_segment: 3
+  incomplete_block_run: no_interval_insufficient_evidence
+  secondary: descriptive_only
+  forward:
+    start: first_actual_preentry_seal_with_signal_date_after_registration
+    never_backfill_gap: true
+    B1_live_controls: [fixed_75_percent, fixed_100_percent]
+    B1_ex_post: fit_on_observed_forward_grid_only_after_window_ends
+    unit: disjoint_mature_H5_from_first_eligible_entry
+    reviews_at: [12, 24]
+items:
+  V0: {role: prerequisite, test: frozen_scores_targets_ledger_and_clock_parity}
+  A1: {role: primary_return, treatment: neighbor_net_long_leg, control: neighbor_matched_rankic, endpoint: paired_monthly_net_return_difference}
+  A2:
+    role: mechanism
+    test: net_vs_zero_fee_long_leg_and_criterion_by_neighbor_or_rolling_interaction
+    project_diagnostic:
+      id: A2_project
+      selector: A1_neighbor_net_long_leg
+      treatment_bp: {screen_buy_sell: [10, 20], execution_buy_sell: [10, 20]}
+      control_bp: {screen_buy_sell: [10, 10], execution_buy_sell: [10, 20]}
+      coverage: intersect_factor_dates_and_rerank_both_for_this_comparison_only
+      report: [net_difference, turnover, actual_fees, mask_overlap, fallback, original_frozen_list_bridge]
+  B1: {role: primary_downside, treatment: trend_only_gate, control: segment_ex_post_actual_exposure_matched_fixed_grid, practical_controls: [fixed_75_percent, fixed_100_percent], endpoint: monthly_mean_down_index_day_loss_saving}
+  B2: {role: secondary_downside, treatment: trend_and_nonpositive_absolute_shadow_payoff, control: B1, min_valid_neighbors: 15}
+  C1:
+    role: secondary_preprocessing
+    treatment: daily_winsor_sample_z_zero_fill_then_quarterly_rank_target_ridge
+    quantiles: [0.01, 0.99]
+    interpolation: linear
+    daily_sd_ddof: 1
+    missing_or_undefined_z: 0
+    quarterly_sd: 1
+    quarterly_center: training_mean_intercept_only
+    ridge_lambda: 10
+    control: original_state
+  C2: {role: secondary_weights, treatment: signed_equal_weights_on_daily_ranks, control: native_coefficient_weights_on_same_daily_ranks}
+  C3: {role: secondary_weights, treatment: blend_full40_and_state10, state_weight: 0.5, controls: [original_state, fixed_all]}
+  D1:
+    role: secondary_history
+    treatment: expanding_mature_nearest_30
+    controls: [recent60_nearest30, expanding_random30, recent60_random30]
+    random_seed: 4401
+    initial_domain: mature_H5_with_any_finite_parent_universe_daily_IC
+    state_filter: after_defining_domain_and_common_to_neighbor_and_random
+    insufficient_state_or_less_than_30_days: paired_static_fallback
+    missing_factor_ic: inherit_EP44
+  D2: {role: secondary_state, added_coordinate: EP42_Z3_trend_percentile, distance: incremental_residual, control: common_support_D1}
+  D3: {role: secondary_state, added_coordinate: EP42_Z2_turnover_percentile, distance: incremental_residual, control: common_support_D1}
+  D4: {role: secondary_state, added_coordinate: EP42_Z4_drawdown_percentile, distance: incremental_residual, control: common_support_D1}
+  E1:
+    role: secondary_execution
+    treatment: top15_percent_buffer_true_inventory_renewal
+    retention_rank_fraction: 0.15
+    control: exact_top10_true_inventory_renewal
+    legacy_bridge: exact_top10_original_EP44_kernel
+    mechanics: E1_contract
+  AB1:
+    role: secondary_combination
+    scores: A1_treatment
+    gate: B1_rule
+    execution: original_EP44
+    controls: [original_state_full, A1_full, B1_original_state_gated]
+    attribution_bridge: matched_IC_full_and_gated
+    annual_reports: [net_return, max_drawdown, excess_equal, excess_CSI300_TR_common_window]
+  ABE1:
+    role: conditional_secondary_combination
+    activation: E1_mechanical_acceptance_passed_independent_of_returns
+    scores: A1_treatment
+    gate: B1_rule
+    execution: E1_buffer_true_renewal
+    controls: [AB1, AB1_exact_top10_true_inventory_renewal]
+  F1: {role: prospective_followup, arms: [A1, B1], status: forward_pending}
+incremental_residual:
+  fit: per_quarter_mature_complete_five_coordinate_history_OLS_intercept
+  scaling: common_training_history_mean_and_population_sd
+  design: four_standardized_original_coordinates
+  response: standardized_added_coordinate
+  solver: SVD_minimum_norm
+  rcond: 1.0e-12
+  distance_squared: four_dim_distance_squared_plus_squared_residual_difference
+  rescale_residual: false
+  raw_five_dimensional_distance: fixed_descriptive_bridge
+  missing_state: common_support_or_common_static_fallback
+E1_contract:
+  eligibility: active_due_sleeve_and_full_H5_remaining
+  targets: previous_close_rank_and_sleeve_inventory
+  renew_due: open_index_plus_5_on_all_remaining_selected_units
+  orders: signed_target_value_minus_existing_value_only
+  blocked_overweight_selected: keep_units_and_new_due_no_next_day_retry
+  blocked_unselected_exit: keep_old_due_retry_under_original_rules
+  fees: actual_external_net_flow_only
+  comparator_ladder: [original_kernel_exact_top10, renewal_kernel_exact_top10, renewal_kernel_top15pct_buffer]
+  budget: largest_self_financing_equal_target_up_to_deployable_equity_per_seat_with_directional_net_fee_reserve
+  locked_deduction: only_unselected_unavailable_inventory_subtracted_from_budget_cap
+  corporate_actions: apply_value_equivalent_share_conversion_once_preserve_sleeve_and_due_lots
+  required_cases: [sell_only_underweight, buy_only_overweight, both_blocked, zero_delta, unselected_blocked, multiple_sleeves_cross, corporate_action, last_open, cash_and_NAV_conservation]

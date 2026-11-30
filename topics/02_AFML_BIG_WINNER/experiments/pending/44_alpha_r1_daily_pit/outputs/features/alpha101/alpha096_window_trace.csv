@@ -1,0 +1,7 @@
+stage,formula,finite,eligible
+left_branch,"ts_rank(decay_linear(correlation(rank(vwap),rank(volume),3.83878),4.16783),8.38151)",279090,660508
+right_corr,"correlation(ts_rank(close,7.45404),ts_rank(adv60,4.13242),3.65459)",248324,660508
+right_argmax,"ts_argmax(correlation(ts_rank(close,7.45404),ts_rank(adv60,4.13242),3.65459),12.6556)",5449,660508
+right_decay,"decay_linear(ts_argmax(correlation(ts_rank(close,7.45404),ts_rank(adv60,4.13242),3.65459),12.6556),14.0365)",48,660508
+right_rank,"ts_rank(decay_linear(ts_argmax(correlation(ts_rank(close,7.45404),ts_rank(adv60,4.13242),3.65459),12.6556),14.0365),13.4143)",0,660508
+combined,"(max(Ts_Rank(decay_linear(correlation(rank(vwap), rank(volume), 3.83878), 4.16783), 8.38151), Ts_Rank(decay_linear(Ts_ArgMax(correlation(Ts_Rank(close, 7.45404), Ts_Rank(adv60, 4.13242), 3.65459), 12.6556), 14.0365), 13.4143)) * -1)",0,660508

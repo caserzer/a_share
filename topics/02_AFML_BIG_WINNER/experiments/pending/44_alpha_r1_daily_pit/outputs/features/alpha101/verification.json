@@ -1,0 +1,38 @@
+{
+  "all_101_prefix_invariance": true,
+  "independent_sample_seed": 4401,
+  "comparison_rows": 5000,
+  "independent_pearson_windows": 100,
+  "max_abs_error": {
+    "alpha033": 2.9702649118057423e-08,
+    "alpha041": 2.1036316866229754e-07,
+    "alpha101": 2.9779411270247635e-08,
+    "alpha006": 2.93720900934602e-08
+  },
+  "pools": {
+    "300": {
+      "rows": 660508,
+      "nonempty": 100,
+      "median_coverage": 0.9897957329812812,
+      "zero_coverage": [
+        "alpha096"
+      ]
+    },
+    "800": {
+      "rows": 1750848,
+      "nonempty": 100,
+      "median_coverage": 0.992311725518149,
+      "zero_coverage": [
+        "alpha096"
+      ]
+    },
+    "800ex300": {
+      "rows": 1091548,
+      "nonempty": 100,
+      "median_coverage": 0.9891099612660186,
+      "zero_coverage": [
+        "alpha096"
+      ]
+    }
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "model_revision": "82c2aa5fcdda6b4ff00caeba68b0903f13d0e1a5",
+  "dtype": "bfloat16",
+  "device": "cpu",
+  "threads": 8,
+  "comparison": "Transformers.generate; fresh full prompt and KV cache per date; no shared prefix/batch",
+  "max_new_tokens": 96,
+  "dates": [
+    {
+      "date": "2024-12-31",
+      "inputs_sha256": "07220f1aee0bc67483f828f008eb15f21204c7752197117838719e650fa8ea32",
+      "input_tokens": 1364,
+      "direct_tokens": [
+        7141,
+        15,
+        19,
+        15,
+        8287,
+        15,
+        17,
+        19,
+        8287,
+        15,
+        19,
+        19,
+        151645
+      ],
+      "direct_raw": "alpha040 alpha024 alpha044",
+      "direct_selected": [
+        "alpha040",
+        "alpha024",
+        "alpha044"
+      ],
+      "main_selected": [
+        "alpha040",
+        "alpha024",
+        "alpha044"
+      ],
+      "main_raw": "alpha040 alpha024 alpha044",
+      "equal_mask": true,
+      "identical_text": true,
+      "equal_order": true
+    },
+    {
+      "date": "2025-01-03",
+      "inputs_sha256": "e76466c48ceba98ac09e756175947725a6a4a8c8533f39c99a7bdfb2034df6af",
+      "input_tokens": 1365,
+      "direct_tokens": [
+        7141,
+        15,
+        19,
+        15,
+        8287,
+        15,
+        17,
+        19,
+        8287,
+        15,
+        16,
+        21,
+        151645
+      ],
+      "direct_raw": "alpha040 alpha024 alpha016",
+      "direct_selected": [
+        "alpha040",
+        "alpha024",
+        "alpha016"
+      ],
+      "main_selected": [
+        "alpha040",
+        "alpha024",
+        "alpha016"
+      ],
+      "main_raw": "alpha040 alpha024 alpha016",
+      "equal_mask": true,
+      "identical_text": true,
+      "equal_order": true
+    },
+    {
+      "date": "2025-09-04",
+      "inputs_sha256": "cfedd1f8c50c52519808d30adb98f5e9f43632a246dc482aa057292f91e0fb9c",
+      "input_tokens": 1361,
+      "direct_tokens": [
+        7141,
+        15,
+        19,
+        15,
+        8287,
+        15,
+        16,
+        19,
+        8287,
+        15,
+        17,
+        19,
+        151645
+      ],
+      "direct_raw": "alpha040 alpha014 alpha024",
+      "direct_selected": [
+        "alpha040",
+        "alpha014",
+        "alpha024"
+      ],
+      "main_selected": [
+        "alpha040",
+        "alpha024",
+        "alpha014"
+      ],
+      "main_raw": "alpha040 alpha024 alpha014",
+      "equal_mask": true,
+      "identical_text": false,
+      "equal_order": false
+    }
+  ]
+}

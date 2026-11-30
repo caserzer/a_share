@@ -1,6 +1,10 @@
 # EP44｜Alpha-R1 在 A 股日频 PIT 数据上的复现
 
-登记日期 2026-11-30。状态为实验设计，尚无 EP44 回测结果。
+2026-11-30 已执行 44A–44D 历史实验，包含统计筛选与作者冻结权重的1,391日回顾性推理。主规格中，状态筛选相对滚动筛选在67个共同完整月平均落后54.17 bp/月，95%区间为 [−104.01，−5.50]。2025年沪深300 Top10/H5 论文费率账户下，作者权重的本地提示臂净收益为 +5.88%，等数量静态对照为 +8.65%。
+
+[执行报告](REPORT.md) · [登记执行表](run_register.csv) · [主检验](outputs/inference/primary.csv) · [年度收益与基准](outputs/account_summary/annual.csv) · [核验收据](verification.json) · [原始登记快照](REGISTRATION.md)
+
+下文保留 2026-11-30 的实验登记。
 
 [论文原文 PDF](Alpha-R1_arXiv_2512.23515v2.pdf) · [arXiv 修订版](https://arxiv.org/abs/2512.23515v2) · [作者实现](https://github.com/FinStep-AI/Alpha-R1) · [EP41 账户设置](../41_csi300_csi800_weekly_monthly_alpha/config.yaml) · [EP42 市场状态实验](../42_regime_ridge_tree_alpha/MARKET_STATE.md) · [EP43 共同账本与历史分段](../43_rank_blend_sessions_turnover_fundamentals/README.md)
 

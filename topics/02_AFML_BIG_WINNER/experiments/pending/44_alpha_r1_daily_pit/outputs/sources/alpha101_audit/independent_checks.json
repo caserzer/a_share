@@ -1,0 +1,67 @@
+{
+  "vwap_observations": 703315,
+  "vwap_outside_low_high_plus_0_011": 0,
+  "vwap_to_close_quantiles": [
+    0.9538729912528486,
+    1.0002379015354785,
+    1.04343473947971
+  ],
+  "alpha007_volume_gate": {
+    "both_observed": 660121,
+    "original_amount_true": 793,
+    "author_share_volume_true": 263401,
+    "gate_disagreement": 262608
+  },
+  "cap_valid_member_rows": 703481,
+  "fixed_weight_release_daily_signal_counts_2025": {
+    "total": 243,
+    "close_before_publication": 234
+  },
+  "factor_reconciliation": [
+    {
+      "factor": "alpha007",
+      "rows": 660508,
+      "finite": 660108,
+      "null_disagreements": 0,
+      "rows_abs_error_gt_1e_5": 0,
+      "max_abs_error": 2.781550090258378e-08,
+      "within_float32_precision": 660508
+    },
+    {
+      "factor": "alpha021",
+      "rows": 660508,
+      "finite": 660285,
+      "null_disagreements": 0,
+      "rows_abs_error_gt_1e_5": 0,
+      "max_abs_error": 0.0,
+      "within_float32_precision": 660508
+    },
+    {
+      "factor": "alpha024",
+      "rows": 660508,
+      "finite": 596662,
+      "null_disagreements": 0,
+      "rows_abs_error_gt_1e_5": 108,
+      "max_abs_error": 2.929687502728484e-05,
+      "within_float32_precision": 660508
+    },
+    {
+      "factor": "alpha056",
+      "rows": 660508,
+      "finite": 660467,
+      "null_disagreements": 0,
+      "rows_abs_error_gt_1e_5": 0,
+      "max_abs_error": 2.980195801249863e-08,
+      "within_float32_precision": 660508
+    },
+    {
+      "factor": "alpha058",
+      "rows": 1705,
+      "finite": 1405,
+      "null_disagreements": 0,
+      "rows_abs_error_gt_1e_5": 0,
+      "max_abs_error": 2.384185793236071e-08,
+      "within_float32_precision": 1705
+    }
+  ]
+}

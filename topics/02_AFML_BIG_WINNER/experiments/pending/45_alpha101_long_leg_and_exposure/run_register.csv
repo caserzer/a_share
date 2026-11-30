@@ -1,0 +1,17 @@
+item,status,baseline,contrast,metric,fee,observations,unit,artifact,seg1,seg2,combined
+V0,PARITY_PASSED,四个原账冻结记录,复现,8 个分段账户,paper,8,segment_accounts,outputs/v0.csv,,,
+A1,PRIMARY_CRITERIA_NOT_MET,同覆盖近邻 RankIC,A1 - A1_ref,月净收益差,paper,67,bp,outputs/contrasts.csv,-24.892308652164225,-28.27915321740926,-25.8022071920808
+A2,HISTORICAL_EXECUTED,项目筛选执行同步 减 仅执行用项目费率,A2_project - A2_paperbridge,月净收益差,project,67,bp,outputs/contrasts.csv,17.98598259466416,-6.087014132995446,11.518610339472028
+B1,PRIMARY_CRITERIA_NOT_MET,分段实际仓位匹配固定比例,B1_saving,指数下跌日减损,paper,67,bp,outputs/B1.csv,-0.8340126924033954,-0.9936725214924456,-0.8769063778303043
+B2,HISTORICAL_EXECUTED,B1 趋势门控,B2_minus_B1_saving,指数下跌日减损,paper,67,bp,outputs/gate_trim.csv,-5.672074783785922,-8.247350768643734,-6.363939973747723
+C1,HISTORICAL_EXECUTED,原近邻,C1 - state,月净收益差,paper,67,bp,outputs/contrasts.csv,41.88087981583886,-35.81105248181708,21.008420392588015
+C2,HISTORICAL_EXECUTED,同秩输入系数加权,C2 - C2_ref,月净收益差,paper,67,bp,outputs/contrasts.csv,-65.54103847205792,-304.1033551216425,-129.6324071241851
+C3,HISTORICAL_EXECUTED,原近邻,C3 - state,月净收益差,paper,67,bp,outputs/contrasts.csv,-10.514192348608445,-125.37767300576024,-41.37303789829102
+D1,HISTORICAL_EXECUTED,近期近邻,D1_all_nearest - D1_recent_nearest,月净收益差,paper,67,bp,outputs/contrasts.csv,-25.69877716085531,-163.24332907092318,-62.65104483818698
+D2,HISTORICAL_EXECUTED,同覆盖四维,D2_all_nearest - D2_all_base,月净收益差,paper,67,bp,outputs/contrasts.csv,-4.840082867287694,53.4172840362854,10.811150032179713
+D3,HISTORICAL_EXECUTED,同覆盖四维,D3_all_nearest - D3_all_base,月净收益差,paper,67,bp,outputs/contrasts.csv,37.702323724700186,78.05933581784508,48.54450607808239
+D4,HISTORICAL_EXECUTED,同覆盖四维,D4_all_nearest - D4_all_base,月净收益差,paper,67,bp,outputs/contrasts.csv,-31.35861096461647,-16.6972535685027,-27.419738828347096
+E1,HISTORICAL_EXECUTED,同内核精确 Top10,E1 - E_ref,月净收益差,paper,67,bp,outputs/contrasts.csv,12.35439423238084,42.307024695931176,20.401369580797343
+AB1,HISTORICAL_EXECUTED,原排序 B1 门控,AB1 - B1,月净收益差,paper,67,bp,outputs/contrasts.csv,-19.05806332218249,-1.7960217845200093,-14.420499924004512
+ABE1,HISTORICAL_EXECUTED,同内核门控精确 Top10,ABE1 - ABE_ref,月净收益差,paper,67,bp,outputs/contrasts.csv,-4.052873103707893,58.80937532916008,12.835492146913351
+F1,FORWARD_PENDING,登记后实际盘前封存,真实成熟窗口,成熟窗口数,paper,0,mature_disjoint_H5,outputs/forward_seals.csv,,,

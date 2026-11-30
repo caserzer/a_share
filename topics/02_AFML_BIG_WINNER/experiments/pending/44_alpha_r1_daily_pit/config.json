@@ -1,0 +1,15 @@
+{
+  "registration_commit": "6271956ab452664c0a6bcf2712a6ef4a0741051a",
+  "registration_sha256": "4a63993e539fef5634cf399dd38c99a69d47fced57ebcd462bc0673b6f4bcec1",
+  "paper_sha256": "f807780976ddb912fa6a3998db4a9e405644cfa4c7b92e7d58599e3032847649",
+  "execution_date": "2026-11-30",
+  "historical_endpoint": "2026-10-12",
+  "primary": {"family": "r78", "pool": "300", "signal_h": 10, "hold": 10, "seats": "D10", "fee_scheme": "project", "arm": "state", "baseline": "rolling"},
+  "selection": {"maximum_candidates": 40, "selected": 10, "rolling_mature_days": 60, "matched_days": 30},
+  "main_account_cost_bp": {"buy": 10, "sell": 20},
+  "paper_account_cost_bp": {"buy": 10, "sell": 10},
+  "factorial": {"signal_h": 10, "hold": [5,10], "seats": ["Top10","D10"]},
+  "bootstrap": {"seed": 4401, "draws": 10000, "block_complete_months": 3, "confidence": 0.95, "unit": "within_segment_contiguous_paired_months", "weight": "equal_per_common_complete_month"},
+  "concentration": {"drop_best_months_per_segment": 3, "absolute_cagr_observation_line": 0.25},
+  "forward_observations": 0
+}

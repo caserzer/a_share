@@ -1,0 +1,6 @@
+input,status,evidence
+CSI1000 historical effective members,BLOCKED_DATA,"EP36 historical 300, EP38 historical 800 and local Qlib instrument lists inspected; no 1000 effective-date panel in the project or EP30/EP38 caches. Local a_share_explore/data/cache/index_daily/000852.csv is index history only."
+versioned historical news,NUMERIC_STATE_ONLY,The registered input archives have daily numeric states. No validated first-release timestamps plus contemporaneous body versions for a continuous news series were identified.
+first 30 minute VWAP,BLOCKED_DATA,"EP36/EP38 include daily OHLC, amount and volume only. Daily VWAP is a distinct execution sensitivity."
+800 ex 300 total return index,NO_EXACT_INDEX,The exact domain uses CSI800 membership minus the same-day CSI300 mask. Its equal-weight account benchmarks that domain.
+post-registration forward,PENDING,"Historical account observations end on 2026-10-12, before registration on 2026-11-30."
