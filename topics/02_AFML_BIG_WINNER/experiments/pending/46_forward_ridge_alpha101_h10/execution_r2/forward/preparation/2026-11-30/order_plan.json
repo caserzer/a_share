@@ -1,0 +1,103 @@
+{
+ "asof": "2026-11-30",
+ "first_entry_only": true,
+ "arms": [
+  "R0",
+  "Rbuf",
+  "Rbridge",
+  "B10_H5_T10_ref",
+  "B10_H10_T30",
+  "C1_H5_ref"
+ ],
+ "fees_bp": [
+  10,
+  20
+ ],
+ "orders": "Phase zero only. Evaluate the frozen kernel with the sealed ranks and budget at the entry open; condition on opening buy/sell flags, preserve blocked cash, no substitutes.",
+ "mixes": {
+  "mix_H5": {
+   "Rbuf": 0.7,
+   "B10_H5_T10_ref": 0.3
+  },
+  "mix_H10": {
+   "Rbuf": 0.7,
+   "B10_H10_T30": 0.3
+  }
+ },
+ "order_targets_sha256": "a76cdb90ad77bec7483864dfadbd4c7170043a63caa395277c3b7c08043ced81",
+ "prior_receipt_sha256": null,
+ "portfolio_type": "research paper ledger",
+ "per_arm": {
+  "R0": {
+   "engine": "legacy",
+   "buffer": "none",
+   "project_fee_bp": [
+    10,
+    20
+   ],
+   "sensitivity_fee_bp": null,
+   "future_cash_only_until_scheduled_phase": true
+  },
+  "Rbuf": {
+   "engine": "legacy",
+   "buffer": "ceil(1.35*K)",
+   "project_fee_bp": [
+    10,
+    20
+   ],
+   "sensitivity_fee_bp": null,
+   "future_cash_only_until_scheduled_phase": true
+  },
+  "Rbridge": {
+   "engine": "exact_inventory",
+   "buffer": "ceil(1.35*K)",
+   "project_fee_bp": [
+    10,
+    20
+   ],
+   "sensitivity_fee_bp": null,
+   "future_cash_only_until_scheduled_phase": true
+  },
+  "B10_H5_T10_ref": {
+   "engine": "exact_inventory",
+   "buffer": "15pct_of_N_with_K_floor",
+   "project_fee_bp": [
+    10,
+    20
+   ],
+   "sensitivity_fee_bp": [
+    10,
+    10
+   ],
+   "future_cash_only_until_scheduled_phase": true
+  },
+  "B10_H10_T30": {
+   "engine": "exact_inventory",
+   "buffer": "15pct_of_N_with_K_floor",
+   "project_fee_bp": [
+    10,
+    20
+   ],
+   "sensitivity_fee_bp": [
+    10,
+    10
+   ],
+   "future_cash_only_until_scheduled_phase": true
+  },
+  "C1_H5_ref": {
+   "engine": "legacy",
+   "buffer": "none",
+   "project_fee_bp": [
+    10,
+    20
+   ],
+   "sensitivity_fee_bp": [
+    10,
+    10
+   ],
+   "future_cash_only_until_scheduled_phase": true
+  }
+ },
+ "due_rule": "Due at entry plus hold trading sessions. For a missing future seal no discretionary refill or renewal; try scheduled exits at permitted opens, retry sell-blocked lots and retain the cash.",
+ "mixture": "Independent initial allocations. Keep both internal-cross and no-cross books with no inter-leg capital rebalancing."
+}

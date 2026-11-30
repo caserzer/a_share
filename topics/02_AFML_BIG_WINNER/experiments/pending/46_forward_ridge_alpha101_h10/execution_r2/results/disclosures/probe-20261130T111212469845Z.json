@@ -1,0 +1,56 @@
+[
+  {
+    "exchange": "SH",
+    "params": {
+      "SECURITY_CODE": "600036",
+      "TITLE": "权益分派",
+      "START_DATE": "2022-06-01",
+      "END_DATE": "2022-08-01",
+      "isPagination": "true",
+      "pageHelp.pageSize": 25,
+      "pageHelp.pageNo": 1,
+      "pageHelp.beginPage": 1,
+      "pageHelp.endPage": 1
+    },
+    "url": "https://query.sse.com.cn/security/stock/queryCompanyBulletinNew.do",
+    "observed_utc": "2026-11-30T11:12:11.137497+00:00",
+    "status": 200,
+    "sha256": "b79a9da2cc0a3ea7d26b86c428e9c5e722afefd58c155b5e67dc6ac7d7b553d9",
+    "documents": 0
+  },
+  {
+    "exchange": "SZ",
+    "params": {
+      "stock": [
+        "000001"
+      ],
+      "channelCode": [
+        "listedNotice_disc"
+      ],
+      "searchKey": [
+        "权益分派"
+      ],
+      "pageSize": 50,
+      "pageNum": 1,
+      "seDate": [
+        "2022-01-01",
+        "2023-12-31"
+      ]
+    },
+    "url": "https://www.szse.cn/api/disc/announcement/annList",
+    "observed_utc": "2026-11-30T11:12:11.137903+00:00",
+    "status": 200,
+    "sha256": "927288240fc97c592f5596dd41e0d97fa430ffe92ed425fdde683e6f4b13e911",
+    "documents": 2,
+    "attachments": [
+      {
+        "url": "https://disc.static.szse.cn/disc/disk03/finalpage/2023-06-06/a4527fa4-c71a-4d85-97a8-8ee47d659e0b.PDF",
+        "sha256": "e6b7902470024ccb095fe6748fd63bdbc357bf2ae2e391462d056ff9a46b1f3a"
+      },
+      {
+        "url": "https://disc.static.szse.cn/disc/disk03/finalpage/2022-07-15/0d4cd170-344c-40ec-97b7-ee793f314931.PDF",
+        "sha256": "3a5cbed3dfc822d6bee0f2b57dbc0da9662dce0670b92d0f6edad095d6c6de57"
+      }
+    ]
+  }
+]

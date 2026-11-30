@@ -21,7 +21,7 @@ experiment folder.
 
 Current pending experiments:
 
-- [EP46 沪深300 Ridge78 前瞻与 Alpha101 H10／Top30](pending/46_forward_ridge_alpha101_h10/README.md) [修订 2](pending/46_forward_ridge_alpha101_h10/REVISION_2.md) 已登记，待执行。B10 十日预测、十日持有、每袖固定 30 席，与原 H5/Top10 并列；覆盖指数增强、行业篮子归因、70/30 股票组合与严格 PIT 防御。[机器协议](pending/46_forward_ridge_alpha101_h10/config.yaml)
+- [EP46 沪深300 Ridge78 前瞻与 Alpha101 H10／Top30](pending/46_forward_ridge_alpha101_h10/README.md) [修订 2](pending/46_forward_ridge_alpha101_h10/REVISION_2.md) 的[执行报告](pending/46_forward_ridge_alpha101_h10/execution_r2/REPORT.md)已落盘。项目费率下，新 H10/Top30 减原 H5/Top10 为 −71.79 bp/月；行业内同席匹配差为 +69.80 bp/月。六本前瞻账已有本地盘前计划，尚待独立签时。B10 十日预测、十日持有、每袖固定 30 席，与原 H5/Top10 并列；覆盖指数增强、行业篮子归因、70/30 股票组合与严格 PIT 防御。[机器协议](pending/46_forward_ridge_alpha101_h10/config.yaml)
 
 - [EP45 沪深300多头端选因子与仓位控制 · 执行报告](pending/45_alpha101_long_leg_and_exposure/REPORT.md) 修订 2 已完成历史回放。67 个完整月中，A1 相对覆盖匹配 RankIC 为 −25.80 bp/月；B1 相对同暴露固定账为 −0.88 bp/指数下跌日，两项区间均跨零。2022、2023 年 AB1 净收益 −11.08%、−6.79%。前瞻成熟窗口 0。[逐年账户](pending/45_alpha101_long_leg_and_exposure/outputs/annual.csv) · [预登记](pending/45_alpha101_long_leg_and_exposure/README.md) · [后续七项执行报告](pending/45_alpha101_long_leg_and_exposure/followup_r2/REPORT.md)。后续回放中 C1 月均指数超额 +72.35 bp，局部 Z2 组合未过线，三条弱年策略均未同时保住 2022、2023 年本金。
 
