@@ -1,0 +1,140 @@
+experiment:
+  id: EP46
+  revision: 1
+  registered_on: '2026-11-30'
+  timezone: Asia/Shanghai
+  status: registered_pending_execution
+  registration_only: true
+  traded_assets: A_share_equities_and_cash
+  primary_test: R1
+  protocol: README.md
+  fingerprint_file: registration.sha256
+  new_forward_seals: 0
+  mature_forward_windows: 0
+clock:
+  history_end: '2026-10-12'
+  csi300_segments: [['2021-01-11', '2025-03-03'], ['2025-03-03', '2026-10-12']]
+  csi800_segments: [['2021-01-11', '2023-06-15'], ['2023-06-19', '2025-03-03'], ['2025-03-03', '2026-10-12']]
+  independent_cash_reset_years: [2021, 2022, 2023, 2024, 2025, 2026]
+  signal: close_t
+  entry: open_t_plus_1
+  terminal_mark_historical: last_strict_mark_or_scheduled_final_open
+  benchmark: H00300.CSI
+  industry_benchmark: H00906.CSI
+  decision_fee_bp: {buy: 10, sell: 20}
+  alpha101_replication_fee_bp: {buy: 10, sell: 10}
+  cash_rate: 0
+sources:
+  review: ../../reviews/ep40_ep45/REVIEW_ASSESSMENT.md
+  ridge_scores: ../42_regime_ridge_tree_alpha/state/results/scores.parquet
+  ridge_baseline: ../43_rank_blend_sessions_turnover_fundamentals/outputs/accounts/300/W/R/daily.parquet
+  ridge_buffer: ../43_rank_blend_sessions_turnover_fundamentals/outputs/accounts/300/W/buf/daily.parquet
+  ridge_buffer_code: ../43_rank_blend_sessions_turnover_fundamentals/code/decision.hpp
+  staggered: ../../../src/afml_big_winner/backtest/staggered.cpp
+  staggered_wrapper: ../../../src/afml_big_winner/backtest/staggered.py
+  horizon_labels: ../44_alpha_r1_daily_pit/code/prepare_signals.py
+  alpha101_h10_ic: ../44_alpha_r1_daily_pit/outputs/signals/alpha101/h10/daily_training_factor_ic.parquet
+  alpha101_h10_folds: ../44_alpha_r1_daily_pit/outputs/signals/alpha101/h10/training_folds.csv
+  alpha101_h10_candidates: ../44_alpha_r1_daily_pit/outputs/signals/alpha101/h10/models.json
+  b10_h5_recipe: ../45_alpha101_long_leg_and_exposure/followup_r2/code/local_scores.py
+  b10_h5_scores: ../45_alpha101_long_leg_and_exposure/followup_r2/results/scores.parquet
+  b10_h5_accounts: ../45_alpha101_long_leg_and_exposure/followup_r2/results/periods.csv
+  industry_targets: ../42_regime_ridge_tree_alpha/events/results/etf/targets.parquet
+  industry_schedule: ../42_regime_ridge_tree_alpha/events/industry_rebalance/schedule.csv
+  industry_reference: ../42_regime_ridge_tree_alpha/events/industry_rebalance/metrics.csv
+  pit_prior: ../43_rank_blend_sessions_turnover_fundamentals/outputs/fundamental/strict/versions.parquet
+  defense_proxy: ../45_alpha101_long_leg_and_exposure/followup_r2/code/fundamental.py
+  accounts_prior: ../45_alpha101_long_leg_and_exposure/followup_r2/results/absolute_accounts.csv
+ridge:
+  pool: CSI300_point_in_time_members
+  score: EP43_frozen_R78_recipe
+  label_h: 10
+  hold: 10
+  sleeves: 10
+  seats: floor_daily_eligible_count_over_10
+  keep_rank_legacy: 'min(N, ceil(1.35 * K))'
+  no_buffer: R0
+  original_buffer: Rbuf
+  exact_inventory_same_boundary: Rbridge
+b10:
+  active_arm: B10_H10_T30
+  pool: CSI300_point_in_time_members
+  entry: open_t_plus_1
+  exit: open_t_plus_11
+  label: h10
+  maturity: m10
+  ridge_lambda: 10
+  train_frequency: quarterly_expanding
+  candidate_count: 40
+  selected_factors: 10
+  history_mature_ic_days: 60
+  neighbors: 30
+  distance_dimensions: 4
+  common_support: four_original_states_and_Z2_observed
+  normalization: daily_1_99_winsor_zscore_ddof1_missing_zero_quarter_scale_one
+  retention: 'min(N, max(K, ceil(0.15 * N)))'
+  capital_allocation: equal_target_across_denominator_slots_empty_slots_in_cash
+  stock_tie: instrument_descending
+  arms: # [label horizon, holding sessions, capital sleeves, fixed seats per sleeve]
+    B10_H5_T10_ref: [5, 5, 5, 10]
+    B10_H5_T30_width: [5, 5, 5, 30]
+    B10_H5score_H10_T30: [5, 10, 10, 30]
+    B10_H10_T30: [10, 10, 10, 30]
+    C1_H5_ref: [5, 5, 5, 10]
+forward:
+  seal_every: trading_session_before_entry_open
+  first_eligible_entry: after_protocol_freeze_and_independently_timestamped_signal
+  start_from: cash
+  phase_anchor: first_eligible_entry
+  operational_checks_mature_nonoverlapping_h10: [12, 24]
+  formal_evaluation: once_at_end_of_60th_calendar_month_after_inception_month
+  complete_month_count_required: 60
+  missed_seal: no_new_discretionary_orders_execute_presealed_due_orders_flag_and_keep_path
+  receipts: [asof, immutable_input_location, input_sha256, model_sha256, code_sha256, config_sha256, scores_sha256, targets_sha256, opening_inventory_sha256, order_plan_sha256, external_timestamp, previous_receipt_sha256]
+stats:
+  main_unit: equal_weighted_paired_complete_month_net_difference_bp
+  resampling: paired_moving_blocks_inside_original_segment
+  block_months: 3
+  draws: 10000
+  seed: 4601
+  confidence: 0.95
+  drop_best_months_per_segment: 3
+  primary_pass: [mean_positive, lower_95_positive, drop3_mean_positive]
+  nav_and_cash_abs_tolerance: 1.0e-8
+  score_abs_tolerance: 1.0e-10
+industry:
+  universe: EP42_nativeindustry_ridge_eligible_intersection
+  main_calendar: original_10_sleeves
+  secondary_calendar: original_monthly_full_rebalance
+  controls: [industry_weighted_equal, industry_seats_size_liquidity_matched]
+  size_and_liquidity_percentile_calipers: [0.10, 0.10]
+  fixed_draws: 100
+  first_seed: 4601
+mix:
+  capital_weights_at_segment_start: {Rbuf: 0.70, B10_H10_T30: 0.30}
+  capital_rebalancing: none
+  independent_order_fee_control: true
+  cross_by: [execution_open, instrument]
+  fees_at_external_netted_quantity_only: true
+pit:
+  collection_pools: [CSI300, CSI800]
+  strategy_validation_pool: CSI300
+  weak: CSI300_price_index_trailing_60_sessions_return_below_zero
+  denominator: eligible_weak_stock_days_with_measurable_trailing_beta_below_0p7
+  numerator: denominator_with_four_certified_asof_inputs_including_usable_industry_quality_rank
+  coverage_min: 0.85
+  coverage_by: [pool, independent_weak_year]
+  weak_years: [2022, 2023]
+  weak_actual_stock_weight_min_each_year: 0.75
+items:
+  V0: {priority: P0, role: engineering, test: reproduce_frozen_books_and_bridge_live_clock}
+  F0: {priority: P0, role: infrastructure, test: daily_preopen_immutable_receipt}
+  R1: {priority: P0, role: primary_forward, test: Rbuf_minus_R0}
+  B1: {priority: P0, role: historical_bridge, test: width_then_hold_then_label}
+  B2: {priority: P0, role: secondary_forward, test: B10_H10_T30_and_C1_H5_ref_index_enhancement}
+  I1: {priority: P1, role: historical_attribution, test: industry_matched_stock_selection}
+  M1: {priority: P1, role: portfolio_diagnostic, test: fixed_capital_mix_active_risk}
+  M2: {priority: P1, role: execution_attribution, test: cross_book_netting}
+  D1: {priority: P2, role: data_audit, test: strict_pit_coverage}
+  D2: {priority: P2, role: conditional_equity_test, test: strict_defense_vs_matched_and_unfiltered}
+  D3: {priority: P2, role: conditional_equity_test, test: strict_four_anchors_plus_R78_within_low_beta_pool}
