@@ -21,7 +21,7 @@ experiment folder.
 
 Current pending experiments:
 
-- [EP47 沪深300选股的流动性特征与费后收益](pending/47_ridge_liquidity_csi300/README.md) 已登记，待执行。唯一主检验比较 500 万元账户上 Ridge78 加三项流动性特征相对原 Rbuf 的完整月费后收益差。辅助检验覆盖 Alpha101 H5 的名次与成交分解、同行业配对和中证800剔除沪深300的跨池迁移。[机器登记](pending/47_ridge_liquidity_csi300/config.yaml) · [论文原文](pending/47_ridge_liquidity_csi300/1-s2.0-S0304405X21003743-main.pdf)
+- [EP47 沪深300选股的流动性特征与费后收益](pending/47_ridge_liquidity_csi300/README.md) [修订 2](pending/47_ridge_liquidity_csi300/REVISION_2.md)（[第 1 版原件](pending/47_ridge_liquidity_csi300/revisions/1/README.md)）已登记，待执行。唯一主检验比较 500 万元 E2a 账户上 Ridge78 加三项当日截面秩化流动性特征（B）相对原 Rbuf（A）的完整月费后收益差，并列未秩化原值（`B_raw`）与一阶成交规模基线（`A_level`）桥接；辅助检验覆盖 Alpha101 H5 的双口径非流动性分层、同行业配对、中证800剔除沪深300的迁移与本域重训及交互项诊断。[机器登记](pending/47_ridge_liquidity_csi300/config.yaml) · [论文原文](pending/47_ridge_liquidity_csi300/1-s2.0-S0304405X21003743-main.pdf)
 
 - [EP46 沪深300 Ridge78 前瞻与 Alpha101 H10／Top30](pending/46_forward_ridge_alpha101_h10/README.md) [修订 2](pending/46_forward_ridge_alpha101_h10/REVISION_2.md) 的[执行报告](pending/46_forward_ridge_alpha101_h10/execution_r2/REPORT.md)已落盘。项目费率下，新 H10/Top30 减原 H5/Top10 为 −71.79 bp/月；行业内同席匹配差为 +69.80 bp/月。六本前瞻账已有本地盘前计划，尚待独立签时。B10 十日预测、十日持有、每袖固定 30 席，与原 H5/Top10 并列；覆盖指数增强、行业篮子归因、70/30 股票组合与严格 PIT 防御。[机器协议](pending/46_forward_ridge_alpha101_h10/config.yaml) [后续实验登记第 2 版](pending/46_forward_ridge_alpha101_h10/FOLLOWUP_REGISTRATION_V2.md)（[第 1 版原件](pending/46_forward_ridge_alpha101_h10/FOLLOWUP_REGISTRATION.md)）共 12 项待执行实验，覆盖实盘成交约束、连续组合与 β 对照、Alpha101 归因、全行业重做、信号融合、Ridge 训练窗口及弱市对冲。
 

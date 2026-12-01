@@ -1,0 +1,164 @@
+experiment:
+  id: EP47
+  revision: 1
+  registered_on: '2026-12-01'
+  timezone: Asia/Shanghai
+  status: registered_pending_execution
+  primary: L1
+  protocol: README.md
+  fingerprint: registration.sha256
+
+paper:
+  title: Machine learning in the Chinese stock market
+  authors: [Markus Leippold, Qian Wang, Wenyu Zhou]
+  journal: Journal of Financial Economics
+  year: 2022
+  volume: 145
+  pages: '64–82'
+  doi: 10.1016/j.jfineco.2021.08.017
+  file: 1-s2.0-S0304405X21003743-main.pdf
+  sha256: 56b1ac7683958701e3e3709dffbe0973b52dd760f0a28875c03370ed2550d096
+
+sources: # paths relative to this directory
+  ep42_ablation: ../42_regime_ridge_tree_alpha/scale/a4/REPORT.md
+  ep42_feature_families: ../42_regime_ridge_tree_alpha/scale/a4/results/feature_map.csv
+  training_rows: ../40_csi300_d10_reward_penalty/train.py
+  original_column_order: ../37_momentum_reversal_joint_alpha_h10/extensions/original78_rankic_20261118/outputs/original_78_features.csv
+  ridge_and_transform: ../37_momentum_reversal_joint_alpha_h10/extensions/original78_rankic_20261118/model.py
+  ridge_scores: ../42_regime_ridge_tree_alpha/state/results/scores.parquet
+  frozen_rbuf_books: ../46_forward_ridge_alpha101_h10/execution_r2/results/books/Rbuf/project
+  frozen_h5_scores: ../46_forward_ridge_alpha101_h10/execution_r2/results/scores_h5.parquet
+  legacy_accounts: ../46_forward_ridge_alpha101_h10/execution_r2/code/equity46.py
+  stepper: ../46_forward_ridge_alpha101_h10/execution_r2/code/stepping.py
+  chooser: ../43_rank_blend_sessions_turnover_fundamentals/code/decision.hpp
+  execution_contract: ../46_forward_ridge_alpha101_h10/revisions/followup/2/config.yaml
+  execution_manifest: ../46_forward_ridge_alpha101_h10/revisions/followup/2/registration.sha256
+  paired_statistics: ../46_forward_ridge_alpha101_h10/execution_r2/code/statistics46.py
+  source_inventory: ../46_forward_ridge_alpha101_h10/execution_r2/input_sha256.csv
+  source_artifacts: ../46_forward_ridge_alpha101_h10/execution_r2/artifact_sha256.csv
+  transfer_features: ../40_csi300_d10_reward_penalty/lightgbm/followup/csi800_69/scores.py
+
+clock:
+  last_historical_date: '2026-10-12'
+  csi300_segments: [['2021-01-11', '2025-03-03'], ['2025-03-03', '2026-10-12']]
+  csi800_segments: [['2021-01-11', '2023-06-15'], ['2023-06-19', '2025-03-03'], ['2025-03-03', '2026-10-12']]
+  segment_start: independent_cash_and_empty_positions
+  score_at: signal_close_t
+  enter_at: next_open_e
+  exit_at: open_e_plus_10_sessions
+  close_benchmark: H00300.CSI_total_return
+  cash_yield: 0
+
+F0:
+  role: preflight
+  window_sessions_including_t: 20
+  full_calendar_window_required: true
+  minimum_valid_per_feature: 15
+  amount_unit: million_CNY_unadjusted_traded_notional
+  turnover_source: original_price_volume_panel_turnover_rate_same_float_basis_in_both_pools
+  turnover_unit: shares_turnover_as_fraction
+  daily_return: adjacent_close_total_return_adjusted_for_actions_known_at_t
+  append_in_order:
+    - {id: amount_sd20, formula: sample_sd_of_daily_amount, ddof: 1}
+    - {id: turnover_sd20, formula: sample_sd_of_daily_turnover_fraction, ddof: 1}
+    - {id: amihud20, formula: mean_abs_daily_return_divided_by_same_day_amount, positive_amount_only: true}
+  verified_zero_trading_on_open_stock: include_zero_for_observed_amount_and_turnover
+  suspended_and_vendor_missing: exclude_from_measures_and_count_separately
+  incomplete_feature: missing_then_fold_imputation_keep_row
+  audit_only: [coverage, zero_dispersion, quantiles, confirmed_zero_days, suspension_days, missing_quote_days, daily_spearman_vs_original_9_free_float_cap_and_ADV20]
+  deferred: [paper_turnover_weighted_zerotrade, paper_event_adjusted_abnormal_turnover]
+
+L1:
+  role: sole_historical_primary
+  universe: asof_CSI300_score_eligible
+  arms: {A: original_78_columns, B: original_78_plus_F0_append_in_order}
+  primary_contrast: B_minus_A
+  training:
+    rows: identical_original_training_keys_and_targets_A_B
+    target: average_cross_sectional_rank_of_h10_over_N_plus_1_minus_0_5
+    eligibility: original_score_eligible_and_observed_target_z
+    maturity: h10_mature_strictly_before_quarter_start
+    refit: expanding_quarterly_original_training_dates_equal_row_weights
+    predict: daily
+    preprocess: training_median_then_mean_and_population_sd_original_Ridge_transform
+    entirely_missing_training_column: impute_zero_log_fold
+    ridge_alpha: 10
+    fit_intercept: true
+  portfolio:
+    kernel: StepBook_legacy_true_mode_1_choose43
+    hold_sessions: 10
+    sleeves: 10
+    seats: floor_N_over_10
+    keep_bound: min_N_ceil_1_35_times_K
+    ties: score_desc_then_instrument_desc
+    execution_T_plus_1_inventory_and_directional_blocks: true
+    bridge: {initial_nav: 1, buy_bp: 10, sell_bp: 20, score_abs_tolerance: 1.0e-10, nav_cash_abs_tolerance: 1.0e-8, match_targets_and_trades: true}
+  money_book:
+    policy_ref: sources.execution_contract#experiments.E2
+    primary_layer: E2a
+    primary_initial_CNY_per_arm: 5000000
+    sensitivity_initial_CNY_per_arm: [2000000, 20000000]
+    account: one_broker_account_per_arm_external_orders_netted_across_internal_sleeves
+    cost: registered_3bp_per_side_min_5_CNY_plus_dated_statutory_charges
+    gross_to_net: cash_feedback_independent_per_arm_and_capital_tier
+    optional_layer: E2b_on_matched_auction_or_raw_intraday_coverage_only
+  statistics:
+    primary_unit: mean_paired_complete_calendar_month_net_return_difference_bp
+    reference_month_count: 67
+    full_month: two_ordinary_month_end_closes_in_same_segment_excluding_terminal_liquidation
+    bootstrap: {blocks_within_each_segment: true, block_months: 3, draws: 10000, seed: 4601, confidence: 0.95, interval: percentile_two_sided, pool_by: valid_paired_month_counts}
+    drop_best_per_segment: 3
+    list_dropped_dates: true
+    incomplete_main: disclose_coverage_and_descriptive_partial_only
+  outputs: [paired_monthly_net, segment_and_pooled_CI_and_drop3, daily_paired_H10_RankIC_and_IC, gross_net_turnover, benchmark_active_IR, cash_holdings, fill_fees_and_blocked_budget]
+
+H1:
+  role: diagnostic_only
+  frozen_universe: asof_CSI300_B10_H5
+  rank_bands_inclusive: [[1, 10], [11, 30]]
+  ties: score_desc_then_instrument_desc
+  liquidity_strata: {feature: amihud20, reference: entire_valid_eligible_pool_at_signal_close, percentile: average_rank_over_valid_N, upper_bounds_inclusive: ['1/3', '2/3', '1'], missing: separate}
+  same_cohort_open_windows_from_e: [[0, 5], [5, 10]]
+  paired_window_eligibility: both_endpoints_and_midpoint_in_same_segment
+  excess_reference: verified_H00300_total_return_same_open_endpoints
+  missing_index_opens: separate_stock_gross_and_eligible_pool_equal_weight_relative
+  weighting: equal_stocks_per_cell_then_equal_signal_dates
+  source_order_books: [H5_T10, H5_T30]
+  fee_bridge: original_project
+  trace: [ranks_and_counts, planned, retained_incumbents, external_fills, fill_ratio, blocked_and_opportunity_pnl]
+
+M1:
+  role: diagnostic_only
+  same_day_matches:
+    basis: positive_vs_negative_B_minus_A_active_sleeve_target_weight_deltas
+    group: same_known_asof_SW_L1
+    reference_percentiles: average_rank_over_finite_count_full_eligible_CSI300
+    covariates: [free_float_market_cap, average_traded_amount_20_sessions]
+    covariates_known_at: signal_close
+    adv20_minimum_valid_days: 15
+    maximum_absolute_percentile_gaps: [0.10, 0.10]
+    order: weight_increase_desc_then_instrument_desc
+    choose: smallest_sum_absolute_rank_gaps_then_instrument_desc_without_replacement
+    pair_weight: min_absolute_target_weight_delta_of_both_sides
+    unknown_or_unmatched: disclose_amount_separately
+    sector_slices: [financials, excluding_banks_nonbank_financials_and_pharma]
+    financials_SW_L1: [银行, 非银金融]
+  transfer:
+    universe: asof_CSI800_minus_same_day_CSI300
+    model: directly_transfer_both_CSI300_quarter_fits_and_fitted_preprocessing
+    cross_section: rerank_and_compute_K_in_destination
+    starting_CNY_per_arm: 5000000
+    execution: E2a
+    common_months: actual_within_csi800_segments
+    outputs: [membership_disjointness, coverage, paired_net_B_minus_A]
+
+decision:
+  allow_historical_nomination_only_if:
+    - complete_self_financing_5m_books_both_arms_both_segments
+    - filled_value_divided_by_planned_external_value_before_rounding_at_least_0_90_each_arm_each_segment
+    - pooled_mean_B_minus_A_positive
+    - pooled_lower_95_positive
+    - pooled_mean_after_dropping_best_3_months_per_segment_positive
+    - realized_holdings_cash_and_fees_reconcile_net_difference
+  forward: separate_revision_and_first_independent_preopen_receipt
+  ep46_forward_primary: R1
