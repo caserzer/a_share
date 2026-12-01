@@ -1,0 +1,53 @@
+item,status,detail,evidence
+F0/universe,verified,Ridge/H5 common eligible stocks and signal-close clock,F0/coverage.csv
+F0/raw_liquidity,verified,Recomputed Amihud/ADV matched frozen records,F0/raw_features_parity.csv
+F0/unit_baselines,verified,"Three accounts, both segments",F0/unit_parity.csv
+F0/EP47_A_native,verified,"Three capital tiers and two segments, all original tables",F0/cny_parity.csv
+F0/EP48_A_engine,verified,"Six NAV, cash, custody and fee paths verified",F0/general_engine_A.csv
+F0/broker_examples,verified,"Registered tests, plus disjoint multi-day cash/dividend fixture in validate48.py",F0/tests.txt
+F0/EP46_RMB_mix,verified,Original five source tables per segment,F0/legacy_parity.csv
+F0/M2_RMB_bridge,verified,"15 sleeves, seven within-open bridge stages, independent cents/shares reconciliation",F0/bridge_gate.csv
+C1/B-A/2000000,evaluated,"67 paired months, bp=-11.959930 CI=[-24.747701,2.727571]",comparisons.csv
+C1/B-M2/2000000,evaluated,"67 paired months, bp=-0.214012 CI=[-18.269835,13.755306]",comparisons.csv
+C1/M2_liq-M2/2000000,evaluated,"67 paired months, bp=5.402198 CI=[-1.836018,13.397223]",comparisons.csv
+C1/B-A/5000000,evaluated,"67 paired months, bp=-7.841105 CI=[-24.445370,12.549181]",comparisons.csv
+C1/B-M2/5000000,evaluated,"67 paired months, bp=2.613187 CI=[-16.148484,17.786517]",comparisons.csv
+C1/M2_liq-M2/5000000,evaluated,"67 paired months, bp=4.775891 CI=[-3.542111,12.481906]",comparisons.csv
+S1/M2_liq_strict_top10_cash-M2_liq/5000000,evaluated,"67 paired months, bp=-4.067338 CI=[-12.335432,2.585367]",comparisons.csv
+S1/S1_adv_two_thirds-B/5000000,evaluated,"67 paired months, bp=-5.818403 CI=[-10.413835,-1.308691]",comparisons.csv
+S1/S1_low_only-B/5000000,evaluated,"67 paired months, bp=1.504066 CI=[-6.266687,8.322403]",comparisons.csv
+C1/B-A/10000000,evaluated,"67 paired months, bp=0.333408 CI=[-20.537906,27.367611]",comparisons.csv
+C1/B-M2/10000000,evaluated,"67 paired months, bp=2.819593 CI=[-17.256229,20.589147]",comparisons.csv
+C1/M2_liq-M2/10000000,evaluated,"67 paired months, bp=1.081219 CI=[-7.871094,10.050279]",comparisons.csv
+L1/B-A/20000000,evaluated,"67 paired months, bp=1.234999 CI=[-22.025701,31.283008]",comparisons.csv
+L1/B-B_exit5/20000000,evaluated,"67 paired months, bp=4.536964 CI=[-1.587522,12.800065]",comparisons.csv
+L1/B-B_lin/20000000,evaluated,"67 paired months, bp=25.495142 CI=[6.178597,49.384855]",comparisons.csv
+L1/B-B_unfilt/20000000,evaluated,"67 paired months, bp=10.173939 CI=[2.540933,19.439495]",comparisons.csv
+L1/B-H5_T10/20000000,evaluated,"67 paired months, bp=-1.498415 CI=[-112.937389,89.945673]",comparisons.csv
+L1/B-M2/20000000,evaluated,"67 paired months, bp=-1.409017 CI=[-21.076440,15.013241]",comparisons.csv
+L1/B_exit5-B_unfilt/20000000,evaluated,"67 paired months, bp=5.636975 CI=[-0.121495,10.332958]",comparisons.csv
+L1/B_unfilt-B_lin/20000000,evaluated,"67 paired months, bp=15.321203 CI=[-4.331319,38.296319]",comparisons.csv
+L1/M2_liq-M2/20000000,evaluated,"67 paired months, bp=2.104939 CI=[-7.266690,10.651458]",comparisons.csv
+S1/M2_liq_strict_top10_cash-M2_liq/20000000,evaluated,"67 paired months, bp=-2.341679 CI=[-11.550955,4.821772]",comparisons.csv
+S1/S1_adv_two_thirds-B/20000000,evaluated,"67 paired months, bp=-5.756418 CI=[-11.693160,-0.514965]",comparisons.csv
+S1/S1_low_only-B/20000000,evaluated,"67 paired months, bp=1.338046 CI=[-8.439929,9.742921]",comparisons.csv
+C1/A/total,evaluated,Minimum passing tested capital CNY 10000000,capacity.csv
+C1/A/tradable_rate,evaluated,Minimum passing tested capital CNY 5000000,capacity.csv
+C1/B/total,evaluated,Minimum passing tested capital CNY 10000000,capacity.csv
+C1/B/tradable_rate,evaluated,Minimum passing tested capital CNY 10000000,capacity.csv
+C1/B_lin/total,evaluated,Minimum passing tested capital CNY 5000000,capacity.csv
+C1/B_lin/tradable_rate,evaluated,Minimum passing tested capital CNY 5000000,capacity.csv
+C1/M2/total,evaluated,Minimum passing tested capital CNY 10000000,capacity.csv
+C1/M2/tradable_rate,evaluated,Minimum passing tested capital CNY 10000000,capacity.csv
+C1/M2_liq/total,evaluated,Minimum passing tested capital CNY 10000000,capacity.csv
+C1/M2_liq/tradable_rate,evaluated,Minimum passing tested capital CNY 10000000,capacity.csv
+M1/same_state_gate,evaluated,Historical diagnostic,M1_gate_counts.csv
+M1/replacement,evaluated,Historical diagnostic,M1_replacement_counts.csv
+M1/seat_returns,evaluated,Historical diagnostic,M1_windows.csv
+M1/realized_attribution,evaluated,Historical diagnostic,M1_pnl.csv
+M1/risk_and_beta,evaluated,Historical diagnostic,risk.csv
+M1/paired_risk_intervals,evaluated,Historical diagnostic,risk_intervals.csv
+M1/halfway_relay,evaluated,Historical diagnostic,relay_checks.csv
+L1/nomination,not_nominated,Conjunction of all preregistered gates,decision.json
+C1/5m,criterion_not_met,Both segments compared with same tier M2,decision.json
+Forward,not_started,Historical nomination failed,decision.json

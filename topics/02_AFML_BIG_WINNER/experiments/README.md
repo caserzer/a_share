@@ -17,11 +17,11 @@ Each experiment folder owns:
 Reusable code belongs in top-level `src/afml_big_winner/`, not inside an
 experiment folder.
 
-跨阶段研究报告：[EP40–EP45 选股实验复盘、经验与后续研究优先级](reviews/ep40_ep45/REPORT.md) · [完整报告与附录 PDF](reviews/ep40_ep45/EP40-EP45_研究复盘.pdf)。
+跨阶段研究报告：[EP40–EP45 选股实验复盘、经验与后续研究优先级](reviews/ep40_ep45/REPORT.md) · [完整报告与附录 PDF](reviews/ep40_ep45/EP40-EP45_研究复盘.pdf) · [EP48 执行结果评审与后续方向评估](reviews/ep48_post_execution/REVIEW.md)。
 
 Current pending experiments:
 
-- [EP48 剔除 Alpha101 高非流动性头部股与 Ridge78 单账融合](pending/48_ridge_alpha101_liquidity_fusion/README.md) 第 2 版已登记，待执行。2,000 万元十袖单账 B 与 70/30 双腿 M2 比较 67 个完整月的费后收益；500 万元成交瓶颈另行判定。本版补齐十五袖基线对账、成交率分母、半程卖款接力和 Ridge 重选归因。[修订说明](pending/48_ridge_alpha101_liquidity_fusion/REVISION_2.md) · [机器登记](pending/48_ridge_alpha101_liquidity_fusion/config.yaml) · [登记指纹](pending/48_ridge_alpha101_liquidity_fusion/registration.sha256)
+- [EP48 剔除 Alpha101 高非流动性头部股与 Ridge78 单账融合](pending/48_ridge_alpha101_liquidity_fusion/README.md) 已完成[第 2 版历史执行报告](pending/48_ridge_alpha101_liquidity_fusion/execution_r2/REPORT.md)与[结项评审](reviews/ep48_post_execution/REVIEW.md)。2,000 万元单账 B 相对双腿 M2 的 67 月费后差为 −1.41 bp/月（95% 区间 [−21.08, +15.01]），未过非劣提名门槛。相对线性融合改善 +25.50 bp/月；500 万元 B 两段的全计划成交率为 86.17%、85.81%。[修订说明](pending/48_ridge_alpha101_liquidity_fusion/REVISION_2.md) · [执行记录](pending/48_ridge_alpha101_liquidity_fusion/execution_r2/results/run_register.csv)
 
 - [EP47 沪深300选股的流动性特征与费后收益](pending/47_ridge_liquidity_csi300/README.md) [修订 2](pending/47_ridge_liquidity_csi300/REVISION_2.md)（[第 1 版原件](pending/47_ridge_liquidity_csi300/revisions/1/README.md)）已完成[历史执行报告](pending/47_ridge_liquidity_csi300/execution_r2/REPORT.md)。500 万元主账 67 个完整月 `B − A` 为 −2.29 bp/月（区间 `[−26.23, +18.02]`），中盘迁移与重训亦为负，未达前瞻提名条件；`H1` 揭示 `Alpha101 H5` 前十名中高非流动性组在后五日剧烈反转（`−35.23 bp`），低冲击组十日持续为正。[机器登记](pending/47_ridge_liquidity_csi300/config.yaml) · [论文原文](pending/47_ridge_liquidity_csi300/1-s2.0-S0304405X21003743-main.pdf)
 
