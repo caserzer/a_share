@@ -1,0 +1,137 @@
+experiment: EP46
+series: followup
+revision: 1
+registered_on: '2026-12-01'
+timezone: Asia/Shanghai
+status: registered_pending_execution
+protocol: FOLLOWUP_REGISTRATION.md
+parent_manifest: registration.sha256
+prior_results_manifest: execution_r2/artifact_sha256.csv
+statistics:
+  historical_use: [reject, attribute, nominate_for_new_forward_registration]
+  forward_primary: R1
+  forward_reviews_months: [24, 36, 60]
+  new_variant_clock: separate_revision_first_independent_preopen_receipt
+  csi300_endpoints: ['2021-01-11', '2025-03-03', '2026-10-12']
+  csi800_interruption: ['2023-06-15', '2023-06-19']
+  paired_months_in_original_csi300_comparison: 67
+  bootstrap: {method: paired_moving_calendar_month_blocks, months_per_block: 3, draws: 10000, seed: 4601, ci: 0.95}
+  drop_best_months_per_segment: 3
+  continuous_book: {draw_on: continuous_calendar, drop_best_total: 3, sensitivity: original_segment_slices}
+  hist_industry_primary: I2.heldout.B_minus_A
+  project_net_fees_bp: {buy: 10, sell: 20}
+  reference_net_fees_bp: {buy: 10, sell: 10}
+experiments:
+  E2:
+    accounts: [Rbuf, mix_H5]
+    capital_cny: [2000000, 5000000, 20000000]
+    anchor: original_fractional_open
+    main_account: externally_netted_one_broker_account_with_internal_sleeves
+    sensitivity: distinct_broker_accounts
+    buy_lots: {main_and_chinext_multiple: 100, star_minimum: 200, star_increment_above_minimum: 1}
+    fee_scenario: {commission_min_cny: 5, fallback_commission_bp: 3, statutory_charges: by_effective_date}
+    price_windows: [opening_auction, '09:30-09:35', '09:30-09:45']
+    benchmarks: [TWAP, VWAP]
+    main_fill: auction_then_first_15m_VWAP
+    participation_caps: {auction: 0.10, each_minute: 0.10}
+    operational_gate: {minimum_filled_value_fraction_each_segment: 0.90, self_financing: true, valued_full_segments: true}
+    outputs: [minimum_tested_operational_and_positive_excess_tiers, coverage, lot_residual, fees, early_session_shortfall, IR, cash]
+  M3:
+    accounts: [Rbuf, H5_T10, H10_T30, mix_H5, mix_H10, mix_index, mix_passive_beta]
+    initial_weights: [0.70, 0.30]
+    beta_controls: [ex_post_segment_OLS_diagnostic, lagged_60_paired_closes, funded_clone_if_covered]
+    outputs: [stage_means, within_stage_covariance, between_stage_mean_variance, active_IR, residual_IR, intercept_CI, tracking_error, relative_drawdown]
+  M4:
+    continuous_dates: ['2021-01-11', '2026-10-12']
+    diagnostic_cut: '2025-03-03'
+    weights: [0.70, 0.30]
+    variants: [drift, first_open_each_year, close_threshold_next_open]
+    ridge_weight_trigger_inclusive: [0.65, 0.75]
+    comparators: [original_cash_reset, rebalance_only_at_cut_keep_positions, passive_index_sleeve]
+    outputs: [actual_daily_weights, costs, segment_contributions, paired_net, IR, tracking_error, relative_drawdown]
+  B3:
+    score: B10_H5
+    holds_and_sleeves: [5, 10]
+    seats: [10, 30]
+    retention: 0.15
+    primary: Top10_hold10_minus_hold5
+    cohorts: [rank1_10, rank11_30, new_entry, buffered_incumbent]
+    payoff_days: [[1, 5], [6, 10]]
+    match: [industry, size, beta60, additional_return20]
+    uniform_extra_bp: [5, 10]
+    adverse_gap_cutpoints: [0, 0.03, 0.05]
+    near_directional_limit_fraction: 0.01
+    participation_cutpoints: [0.01, 0.05, 0.10]
+    scenario_costs_bp: {ordinary: 5, adverse_gt_3pct: 10, adverse_gt_5pct_or_near_limit: 20, participation_gt_5pct_surcharge: 5}
+    execution_dependency_for_measured_impact: E2
+    outputs: [width_hold_interaction, gross_fee_net, directional_fill, opportunity_pnl, gap_participation, matched_forward_returns]
+  B4:
+    pair: [B10_H5_T10, C1_H5_ref]
+    bridge: [C1_legacy_exact, B10_legacy_exact, B10_inventory_exact, B10_inventory_buffer15]
+    fees: [project, reference]
+    reproduce_seed: 4501
+    outputs: [paired_CI, drop3_with_dates, renewed_targets, gross_net_and_fees]
+  B5:
+    horizons: [10, 5]
+    primary_horizon: 10
+    selectors: [quarterly_static_top10, mature60_nearest30, mature120_nearest60]
+    inputs: [daily_factor_IC, stock_features, quarter_coefficients, states, mature_labels]
+    outputs: [walk_forward_daily_rankIC, paired_rankIC_deltas, IC, rankICIR, signal_overlap, fallback, dependence, nonoverlap_phases]
+  I2:
+    universe: historical_CSI800
+    classification: asof_SW_L1
+    heldout_exclusions: [银行, 非银金融, 医药生物]
+    intended_scope_counts: {heldout: 28, original: 3, all: 31}
+    calendars: {main: H10_ten_sleeves}
+    budget_unit: continuous_currency_by_sector
+    industry_head: 'max(1,ceil(0.20*n)) for n>0'
+    matrix:
+      A: [index_sector_weights, full_eligible_equal_weight]
+      B: [index_sector_weights, ridge_sector_head]
+      C: [ridge_native_sector_weights, full_eligible_equal_weight]
+      D: [ridge_native_sector_weights, ridge_sector_head]
+    paired_tracks: [fully_budgeted_broad_equal, strict_matched_budget_both_cash]
+    match: {rank_reference: full_eligible_CSI800, cap_and_adv20_calipers: [0.10, 0.10], seed_first: 4601, seed_last: 4700}
+    primary: heldout_B_minus_A
+    auxiliary: [C_minus_A, D_minus_C, interaction, full31, original3, sector_equal_aggregate, original_ETF_bridge, matched_cash]
+    outputs: [monthly_net_contrast, CI, drop3, actual_matched_capital, sector_coverage, sector_contributions]
+  I3:
+    parent: I2
+    comparison: [original_Ridge78, retrained_asof_industry_z_Ridge78]
+    minimum_for_nonconstant_stock_feature: 2
+    degenerate_feature_z: 0
+    market_common_features: preserve_original_transform
+    outputs: [within_sector_rankIC, paired_net, exposure, coverage, turnover]
+  M5:
+    ranks: average_ascending_rank_divided_by_N_plus_1_on_common_universe
+    weights: {Ridge78: 0.70, B10_H5: 0.30}
+    primary_executor: original_Rbuf_H10
+    primary_pair: rank_blend_minus_common_universe_M2
+    comparators: [original_Rbuf, common_Rbuf, original_M1, original_M2, common_M2]
+    timing_diagnostic: {entry_min_short_percentile: 0.50, extra_hold_short_rank_at_most: 10}
+    real_execution_dependency: E2
+    outputs: [rank_correlation, external_turnover, holdings_overlap, costs, paired_active_return, IR, relative_drawdown]
+  R2:
+    base: original_quarterly_Ridge78_Rbuf
+    label: H10_mature_before_quarter_start
+    models: [expanding_equal_weight, rolling_3_calendar_years, expanding_exponential]
+    half_life_calendar_years: 2
+    weight_sum_main: reference_fold_training_rows
+    penalty_and_executor: original_Ridge78_Rbuf
+    feature_family: 38_medium_term_features_from_EP42_A4_map
+    outputs: [yearly_training_weights, effective_n, coefficient_and_contribution_drift, rankIC, monthly_net, turnover, exposures]
+  D4:
+    stock_leg: Rbuf
+    hedge_protocol: EP45_C_HEDGE
+    initial_capital_cny: 10000000
+    initial_stock_futures_cash: [0.80, 0.20]
+    references: [old_H5_hedge, no_IF_80_20, realized_position_mirror, full_Rbuf, isolated_margin_stress]
+    independent_weak_years: [2022, 2023]
+    outputs: [net_each_weak_year, drawdowns, hedge_basis_roll_cost, margin_calls, funding, residual_beta]
+  D5:
+    pilot: {universe: CSI300, year: 2022, denominator: eligible_weak_market_known_beta_lt_0_7_stock_days}
+    next_year_on_pass: 2023
+    original_certified_threshold_per_year: 0.85
+    stop_on: [optimistic_coverage_below_gate, unavailable_first_publication_or_correction_chain_after_source_test]
+    alternatives: [authorized_commercial_PIT_sample, conclude_manual_parsing_pilot]
+    outputs: [certified_coverage, attainable_upper_bound, missing_fields_and_rights, effort_and_cost]
