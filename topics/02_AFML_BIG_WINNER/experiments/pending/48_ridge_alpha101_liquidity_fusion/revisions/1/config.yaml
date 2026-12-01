@@ -1,0 +1,178 @@
+experiment:
+  id: EP48
+  revision: 1
+  registered_on: '2026-12-01'
+  timezone: Asia/Shanghai
+  status: registered_pending_execution
+  primary: L1
+  protocol: README.md
+  fingerprint: registration.sha256
+  verifier: code/verify_registration.py
+  contract_tests: tests/test_registration.py
+
+motivation:
+  problem: single_book_fusion_of_Ridge78_and_Alpha101_B10_H5_without_dual_book_lot_fragmentation
+  prior_evidence:
+    ep46_m5_linear_blend_vs_m2_unit_bp_per_month: -22.67
+    ep46_m5_linear_blend_vs_m2_20m_cny_bp_per_month: -26.98
+    ep46_m5_timing_filter_vs_rbuf_unit_bp_per_month: -15.26
+    ep46_e2a_5m_cny_dual_book_fill_rates: [0.8632, 0.8655]
+    ep46_r2_seg2_rbuf_rankic_and_beta: {h10_rankic: 0.0583, portfolio_beta: 0.5975}
+    ep47_h1_top10_amihud_tertiles_pool_excess_bp:
+      low_first5_second5: [28.44, 20.60]
+      middle_first5_second5: [30.57, 5.87]
+      high_first5_second5: [9.11, -35.23]
+    ep47_h1_top10_realized_net_pnl_fraction_of_initial_capital:
+      low_impact_total: 0.4530
+      high_impact_total: -0.1417
+
+sources: # paths relative to this directory
+  ep46_protocol: ../46_forward_ridge_alpha101_h10/README.md
+  ep46_followup_protocol: ../46_forward_ridge_alpha101_h10/FOLLOWUP_REGISTRATION_V2.md
+  ep46_r2_report: ../46_forward_ridge_alpha101_h10/execution_r2/REPORT.md
+  ep46_followup_report: ../46_forward_ridge_alpha101_h10/followup_v2/REPORT.md
+  ep46_m5_books: ../46_forward_ridge_alpha101_h10/followup_v2/code/m5_books.py
+  ep46_yuan_books: ../46_forward_ridge_alpha101_h10/followup_v2/code/yuan_books.py
+  ep46_equity_accounts: ../46_forward_ridge_alpha101_h10/execution_r2/code/equity46.py
+  ep46_stepper: ../46_forward_ridge_alpha101_h10/execution_r2/code/stepping.py
+  ep46_statistics: ../46_forward_ridge_alpha101_h10/execution_r2/code/statistics46.py
+  frozen_h5_scores: ../46_forward_ridge_alpha101_h10/execution_r2/results/scores_h5.parquet
+  ep47_protocol: ../47_ridge_liquidity_csi300/README.md
+  ep47_revision_note: ../47_ridge_liquidity_csi300/REVISION_2.md
+  ep47_config: ../47_ridge_liquidity_csi300/config.yaml
+  ep47_manifest: ../47_ridge_liquidity_csi300/registration.sha256
+  ep47_report: ../47_ridge_liquidity_csi300/execution_r2/REPORT.md
+  ep47_features: ../47_ridge_liquidity_csi300/execution_r2/code/features47.py
+  ep47_broker: ../47_ridge_liquidity_csi300/execution_r2/code/broker47.py
+  ep47_h1_script: ../47_ridge_liquidity_csi300/execution_r2/code/h1.py
+  ep47_h1_summary: ../47_ridge_liquidity_csi300/execution_r2/results/h1_summary.csv
+  ep47_h1_attribution: ../47_ridge_liquidity_csi300/execution_r2/results/h1_actual_attribution.csv
+  frozen_ridge_scores: ../47_ridge_liquidity_csi300/execution_r2/results/scores_300.parquet
+  frozen_f0_liquidity_daily: ../47_ridge_liquidity_csi300/execution_r2/results/f0_300_daily.parquet
+  chooser_legacy: ../43_rank_blend_sessions_turnover_fundamentals/code/decision.hpp
+
+clock:
+  last_historical_date: '2026-10-12'
+  csi300_segments: [['2021-01-11', '2025-03-03'], ['2025-03-03', '2026-10-12']]
+  segment_expected_sessions: [1001, 391]
+  segment_start: independent_cash_and_empty_positions
+  score_at: signal_close_t
+  enter_at: next_open_e
+  primary_hold_sessions: 10
+  close_benchmark: H00300.CSI_total_return
+  cash_yield: 0
+
+F0:
+  role: preflight_and_parity
+  refit_models: false
+  joint_universe: intersection_of_finite_asof_CSI300_Ridge78_A_and_frozen_B10_H5_scores_at_signal_close_t
+  tie_breaking: score_desc_then_instrument_desc
+  seat_count_formula: floor_N_over_10
+  illiquidity_gate:
+    source_feature: amihud20_raw
+    window_sessions_including_t: 20
+    minimum_valid_days_per_stock: 15
+    resumption_day_policy: exclude_from_amihud_return_pair_if_prior_session_suspended_or_missing
+    cross_section_domain: joint_universe_U_t_with_finite_amihud20_raw
+    minimum_valid_cross_section: 30
+    rank_method: ascending_average_tie_rank_1_based
+    exact_liquid_predicate: 'N_ami >= 30 and isfinite(amihud20_raw) and (3 * rank_avg <= 2 * N_ami)'
+    excluded_strata: [high_above_two_thirds, missing_amihud20, thin_cross_section_below_30]
+    fallback_on_excluded_or_thin: vacate_alpha_slot_to_Ridge78_buffered_core_zero_idle_cash
+  parity_checks:
+    unit_book_ep46_m5:
+      arms: [common_Rbuf, blend, common_M2]
+      initial_nav: 1.0
+      buy_bp: 10
+      sell_bp: 20
+      nav_cash_abs_tolerance: 1.0e-8
+    cny_book_ep47_a:
+      tiers_CNY: [2000000, 5000000, 20000000]
+      nav_abs_tolerance: 0.0
+    dual_book_zero_cross_degeneracy: exact_sum_of_independent_subbooks_when_no_opposing_same_day_orders
+
+L1:
+  role: sole_historical_primary
+  universe: joint_universe_U_t
+  primary_initial_CNY_per_arm: 20000000
+  broker_execution:
+    engine_ref: sources.ep47_broker
+    account_boundary: one_broker_account_per_arm_internal_sleeve_netting_before_external_lots_and_fees
+    board_lots: {main_and_chinext_buy_lot: 100, star_min_buy: 200, star_increment: 1, odd_lot_full_clearance_on_sell: true}
+    fees: {commission_per_side: 0.0003, min_commission_CNY: 5.0, stamp_duty_sell_pre_20230828: 0.001, stamp_duty_sell_from_20230828: 0.0005, transfer_per_side_pre_20220429: 0.00002, transfer_per_side_from_20220429: 0.00001}
+    entitlements: record_date_entitlement_ex_date_receivable_pay_and_list_date_settlement
+  single_book_carveout_rule:
+    sleeves: 10
+    hold_sessions: 10
+    total_seats_K: floor_N_over_10
+    equal_target_weight_per_seat: '1 / K'
+    ridge_keep_bound_L_R: 'min(N, (135 * K + 99) // 100)'
+    alpha_keep_bound_L_H: 'min(N, max(10, (15 * N + 99) // 100))'
+    alpha_seat_cap_M: 'min(K, (3 * K + 5) // 10)'
+    step1_alpha_keep: 'held_in_sleeve and alpha_ok and (q <= 10 or (q <= L_H and r > L_R)) ordered by q asc up to M'
+    step1_alpha_new: 'not_held_in_sleeve and alpha_ok and q <= 10 ordered by q asc up to M - len(alpha_keep)'
+    step2_ridge_keep: 'held_in_sleeve and not_in_C_alpha and r <= L_R ordered by r asc up to K - len(C_alpha)'
+    step2_ridge_new: 'not_in_C_alpha_or_ridge_keep ordered by r asc up to remaining seats to reach exact K'
+  arms:
+    A: pure_Ridge78_buffered_10_sleeve_single_book
+    M2: dual_subbook_70pct_Rbuf_10sleeve_plus_30pct_B10_H5_5sleeve_T10_internal_netted_one_broker_account
+    B: single_book_10sleeve_carveout_with_exact_liquid_predicate_Liq_on_Alpha101
+  diagnostic_bridge_arms:
+    B_lin: ep46_m5_linear_rank_blend_0_70_Ridge_plus_0_30_H5_10sleeve_single_book
+    B_unfilt: single_book_10sleeve_carveout_unfiltered_alpha_ok_always_true
+    B_exit5: single_book_10sleeve_carveout_unfiltered_entry_with_5session_maturity_and_Ridge_relay_for_pure_high_illiquidity_alpha_lots
+    M2_liq: dual_subbook_70pct_Rbuf_plus_30pct_Liq_filtered_B10_H5_internal_netted_one_broker_account
+    H5_T10: standalone_B10_H5_5sleeve_T10_single_book_for_M1_IR_and_TE_bound
+  primary_contrast: B_minus_M2
+  co_anchored_contrasts: [B_minus_A, B_minus_B_lin]
+  mechanism_bridge_contrasts: [B_unfilt_minus_B_lin, B_minus_B_unfilt, B_exit5_minus_B_unfilt, B_minus_B_exit5, M2_liq_minus_M2]
+  statistics:
+    primary_unit: mean_paired_complete_calendar_month_net_return_difference_bp
+    reference_month_count: 67
+    segment_month_counts: [49, 18]
+    full_month: two_ordinary_month_end_closes_in_same_segment_excluding_terminal_liquidation
+    bootstrap: {blocks_within_each_segment: true, block_months: 3, draws: 10000, seed: 4601, confidence: 0.95, interval: percentile_two_sided, pool_by: valid_paired_month_counts}
+    drop_best_per_segment: 3
+    list_dropped_dates: true
+    paired_ir_and_te: month_block_resampling_on_paired_daily_active_returns_vs_H00300_total_return
+
+C1:
+  role: capacity_and_granularity_audit
+  tiers_CNY: [2000000, 5000000, 10000000, 20000000]
+  arms: [A, B, B_lin, M2, M2_liq]
+  fill_denominators:
+    fill_ratio_total: filled_cny_divided_by_planned_external_including_blocked_ep47_basis
+    fill_ratio_tradable: filled_cny_divided_by_planned_external_excluding_blocked_ep46_e2a_basis
+  gate_threshold: 0.90
+  outputs: [minimum_passing_tier_per_arm_and_basis, min_commission_5cny_trigger_rate, lot_residual_cny, mean_cash_fraction, mean_holdings, paired_B_minus_M2_and_B_minus_A_by_tier]
+
+M1:
+  role: diagnostic_only
+  seat_roles: [alpha_pure_carveout, shared_ridge_alpha_top, ridge_fallback_for_excluded_illiq_alpha, ridge_regular_core]
+  counterfactual_windows_from_e: [[0, 5], [5, 10]]
+  beta_audit:
+    rolling_window_paired_closes: 60
+    compare_arms: [A, B, B_lin, B_unfilt, M2, M2_liq]
+  outputs: [pnl_and_fee_by_seat_role, excluded_high_illiquidity_top10_counterfactual_path, rolling_and_realized_beta_by_segment, active_IR_TE_and_relative_MDD_table]
+
+S1:
+  role: diagnostic_only
+  tiers_CNY: [5000000, 20000000]
+  variants:
+    S1_low_only: 'N_ami >= 30 and isfinite(amihud20_raw) and (3 * rank_avg <= 1 * N_ami)'
+    S1_adv_two_thirds: 'N_adv >= 30 and isfinite(adv20_raw) and adv20_raw > 0 and (3 * rank_avg_inv_adv <= 2 * N_adv)'
+    M2_liq_strict_top10_cash: 'M2_liq satellite restricts new buys to q <= 10 and leaves unfilled satellite seats in cash'
+
+decision:
+  allow_historical_nomination_only_if:
+    - complete_self_financing_20m_CNY_books_for_B_A_B_lin_and_M2_both_segments
+    - fill_ratio_total_at_least_0_90_in_each_segment_for_20m_CNY_B_A_B_lin_and_M2
+    - pooled_mean_B_minus_B_lin_positive_and_95_lower_positive_and_drop3_positive
+    - full_period_active_IR_of_B_strictly_above_both_A_and_H5_T10_with_lower_TE_than_both_and_shallower_worst_relative_MDD_than_A
+    - pooled_mean_B_minus_M2_at_least_0_with_95_lower_above_minus_5_0_bp_and_pooled_mean_B_minus_A_at_least_0
+    - pooled_mean_B_minus_B_unfilt_positive_and_holdings_cash_dividends_fees_reconcile_to_zero
+  verdict_labels_on_pass:
+    strict_dual_book_superiority: pooled_95_lower_of_B_minus_M2_positive_and_drop3_positive
+    single_book_non_inferior_replacement: otherwise_when_all_nomination_gates_pass
+  forward: separate_revision_and_first_independent_preopen_receipt
+  ep46_forward_primary: R1
