@@ -1,0 +1,353 @@
+experiment:
+  id: EP50
+  revision: 1
+  registered_on: '2026-12-02'
+  timezone: Asia/Shanghai
+  status: registered_pending_execution
+  primary: L1_I
+  daily_execution_scenario_track: L1_D
+  prospective_shadow_track: P2
+  target_capital_tiers_CNY: [2000000, 5000000]
+  institutional_fidelity_anchor_CNY: 20000000
+  protocol: README.md
+  fingerprint: registration.sha256
+  verifier: code/verify_registration.py
+  contract_module: code/registration_contract.py
+  contract_tests: tests/test_registration.py
+  parity_tests: tests/test_parent_parity.py
+
+motivation:
+  problem: ep49_close_sealed_zero_sale_proceeds_and_flat_close_limit_deadlock_plus_ep48_prospective_shadow_isolation
+  prior_sealed_evidence:
+    ep48_m2_liq_20m:
+      fill_rates: [0.954355, 0.958204]
+      mean_cash: [0.046013, 0.053920]
+      min_comm_rate: [0.138802, 0.121301]
+      beta: [0.853082, 0.789212]
+      active_ir_all: 1.505057
+    ep48_m2_liq_5m:
+      fill_rates: [0.859886, 0.864332]
+      mean_cash: [0.132564, 0.141261]
+      min_comm_rate: [0.679318, 0.723542]
+      beta: [0.746960, 0.634827]
+      active_ir_all: 1.296201
+    ep48_m2_liq_2m:
+      fill_rates: [0.716884, 0.729063]
+      mean_cash: [0.274827, 0.278497]
+      min_comm_rate: [0.994112, 0.962896]
+      beta: [0.569769, 0.448914]
+      active_ir_all: 0.832598
+    ep49_c5_raw_5m_phase0:
+      fill_rates: [0.940252, 0.935257]
+      mean_cash: [0.063348, 0.076527]
+      min_comm_rate: [0.101412, 0.082813]
+      beta: [0.829056, 0.774030]
+      active_ir_all: 1.560888
+      paired_vs_5m_m2_liq_bp: 32.620049
+      paired_vs_20m_m2_liq_bp: 23.711545
+    ep49_c5_sub_minus_raw_5m_phase0:
+      paired_months: 67
+      mean_monthly_contribution_bp: {h5: -4.580679, ridge: -0.087832}
+      buffer_retention_mechanism: hypothesis_for_M1_2
+    ep49_c5_full_5m_phase0:
+      fill_rates: [0.427652, 0.431002]
+      mean_cash: [0.474239, 0.489594]
+      min_comm_rate: [0.181650, 0.159868]
+      beta: [0.452137, 0.416189]
+      active_ir_all: 0.546368
+      verdict: fail_fill_rate_gate
+    ep49_c2_sub_2m_phase0:
+      fill_rates: [0.946353, 0.951283]
+      mean_cash: [0.046546, 0.044691]
+      min_comm_rate: [0.103800, 0.081996]
+      beta: [0.824209, 0.808719]
+      active_ir_all: 1.148794
+      paired_vs_20m_m2_liq_bp: 1.458844
+    ep49_c2_full_2m_phase0:
+      fill_rates: [0.431213, 0.436186]
+      mean_cash: [0.468485, 0.480589]
+      min_comm_rate: [0.166074, 0.142765]
+      beta: [0.461164, 0.403180]
+      active_ir_all: 0.347347
+      verdict: fail_fill_rate_gate
+    ep48f_continuous_20m:
+      m2_liq_band_active_ir: 1.506116
+      m2_liq_drift_active_ir: 1.432422
+      m2_liq_annual_active_ir: 1.533452
+      band_minus_drift_68m_bp: 3.099969
+
+sources:
+  ep48_protocol: ../48_ridge_alpha101_liquidity_fusion/README.md
+  ep48_config: ../48_ridge_alpha101_liquidity_fusion/config.yaml
+  ep48_manifest: ../48_ridge_alpha101_liquidity_fusion/registration.sha256
+  ep48_report: ../48_ridge_alpha101_liquidity_fusion/execution_r2/REPORT.md
+  ep48_delivery: ../48_ridge_alpha101_liquidity_fusion/execution_r2/delivery.sha256
+  ep48_accounts_csv: ../48_ridge_alpha101_liquidity_fusion/execution_r2/results/accounts.csv
+  ep48_risk_csv: ../48_ridge_alpha101_liquidity_fusion/execution_r2/results/risk.csv
+  ep48_universe: ../48_ridge_alpha101_liquidity_fusion/execution_r2/results/F0/universe.parquet
+  ep48_followup_protocol: ../48_ridge_alpha101_liquidity_fusion/FOLLOWUP_REGISTRATION.md
+  ep48_followup_delivery: ../48_ridge_alpha101_liquidity_fusion/followup_r1/delivery.sha256
+  ep48_followup_report: ../48_ridge_alpha101_liquidity_fusion/followup_r1/results/REPORT.md
+  ep48_followup_accounts_csv: ../48_ridge_alpha101_liquidity_fusion/followup_r1/results/accounts.csv
+  ep48_followup_paired_csv: ../48_ridge_alpha101_liquidity_fusion/followup_r1/results/paired_statistics.csv
+  ep49_protocol: ../49_small_capital_sleeve_concentration/README.md
+  ep49_config: ../49_small_capital_sleeve_concentration/config.yaml
+  ep49_manifest: ../49_small_capital_sleeve_concentration/registration.sha256
+  ep49_report: ../49_small_capital_sleeve_concentration/execution_r1/REPORT.md
+  ep49_delivery: ../49_small_capital_sleeve_concentration/execution_r1/delivery.sha256
+  ep49_accounts_csv: ../49_small_capital_sleeve_concentration/execution_r1/results/accounts.csv
+  ep49_risk_csv: ../49_small_capital_sleeve_concentration/execution_r1/results/risk.csv
+  ep49_paired_csv: ../49_small_capital_sleeve_concentration/execution_r1/results/paired_statistics.csv
+  ep49_verdicts_json: ../49_small_capital_sleeve_concentration/execution_r1/results/verdicts.json
+  cross_review: ../../reviews/ep48_followup_ep49_execution/REVIEW.md
+  cross_review_recheck: ../../reviews/ep48_followup_ep49_execution/recheck.py
+  ep47_broker_code: ../47_ridge_liquidity_csi300/execution_r2/code/broker47.py
+  frozen_ridge_scores: ../47_ridge_liquidity_csi300/execution_r2/results/scores_300.parquet
+  frozen_f0_liquidity: ../47_ridge_liquidity_csi300/execution_r2/results/f0_300_daily.parquet
+  frozen_h5_scores: ../46_forward_ridge_alpha101_h10/execution_r2/results/scores_h5.parquet
+  frozen_static_h5_scores: ../48_ridge_alpha101_liquidity_fusion/followup_r1/results/R1_3/scores.parquet
+  frozen_calendar: ../48_ridge_alpha101_liquidity_fusion/followup_r1/results/R1_2/M2_liq_drift/daily.parquet
+  frozen_symbols: ../49_small_capital_sleeve_concentration/execution_r1/results/symbols.csv
+  stock_master: ../46_forward_ridge_alpha101_h10/followup_v2/results/sources/stock_basic.parquet
+
+clock:
+  last_historical_date: '2026-10-12'
+  csi300_segments: [['2021-01-11', '2025-03-03'], ['2025-03-03', '2026-10-12']]
+  segment_expected_sessions: [1001, 391]
+  continuous_span: ['2021-01-11', '2026-10-12']
+  continuous_expected_sessions: 1391
+  score_at: signal_close_t
+  ridge_hold_sessions: 10
+  h5_hold_sessions: 5
+  close_benchmark: H00300.CSI_total_return
+  cash_yield: 0
+
+F0:
+  role: preflight_parity_and_intraday_source_gate
+  refit_models: false
+  joint_universe_ref: sources.ep48_universe
+  exact_liquid_predicate: 'N_ami >= 30 and isfinite(amihud20_raw) and (3 * rank_avg <= 2 * N_ami)'
+  ep48_m2_liq_parity_gate:
+    tiers_CNY: [2000000, 5000000, 20000000]
+    external_share_tolerance: 0
+    order_amount_abs_tolerance_CNY: 1.0e-6
+    daily_money_abs_error_strictly_below_CNY: 0.005
+  intraday_source_gate:
+    required_for_track: L1_I
+    daily_tracks_unblocked_when_missing: [L1_D, M1_1, M1_2]
+    available_on_daily_scenarios: [S1_tariff_1_2bp_min5, S1_cont_band65_75]
+    intraday_tracks_blocked_when_missing: [L1_I, S1_intraday_participation_5pct]
+    coverage_columns: [capital, phase, segment, i, date, held_j, selected_j]
+    coverage_grid: all_segmented_phases_plus_phase_zero_continuous_for_each_tier
+    coverage_source: independent_account_opening_holdings_and_preconstraint_selections
+    required_book_level: L1_tick
+    diagnostic_book_level: 1m_bar
+    trade_fields: [ms, price_cents, shares]
+    trade_window: '[0,300000) milliseconds since 09:30 Shanghai, in exchange sequence'
+    arrival_reference_basis_priority: [best_ask, best_bid, last_trade, previous_close]
+    required_columns:
+      - i
+      - j
+      - date
+      - instrument
+      - call_open_px_cents
+      - call_volume_shares
+      - cont_ref_px_cents
+      - cont_ref_asof_ms
+      - cont_ref_basis
+      - early_exec_vwap_cents
+      - early_high_cents
+      - early_low_cents
+      - early_volume_shares
+      - book_level
+      - early_trades
+    forbid_daily_open_substitution_for_continuous_buy: true
+
+L1_I:
+  role: primary_intraday_two_step_verdict_track
+  tiers_CNY: [2000000, 5000000]
+  predesignated_primary_challenger_by_tier:
+    2000000: C2_sub_I2step
+    5000000: C5_scaled_nosub_I2step
+  primary_phase_index: 0
+  topup_enabled: false
+  step1_call_auction_sell:
+    window: '09:15-09:25'
+    scope: expiring_unretained_holdings_due_le_e
+    sell_limit_rule: statutory_down_limit_cents_known_pre_open
+    fill_price: call_open_px_cents
+    volume_participation_cap: 0.10
+    zero_call_volume_fills_zero: true
+    proceeds_credit_clock: '09:25:01_call_only_then_include_confirmed_carry_at_buy_arrival'
+    remainder: carry_submitted_unfilled_shares_until_cancel_ack
+    historical_cancel_request_ms_from_0930: 0
+    historical_cancel_ack_ms_from_0930: 1000
+    carry_interval_ms_inclusive: [0, 1000]
+    carry_fees: one_external_order_on_combined_call_and_carry_value
+    actual_order_validation: use_broker_fill_cancel_and_available_cash_receipts
+  step2_continuous_auction_buy:
+    window: '(09:30:01,09:35:00)'
+    arrival_ms_from_0930: 1000
+    funding_source: confirmed_cash_cents_only_zero_unconfirmed_proceeds
+    sizing_ref_price: cont_ref_px_cents
+    buy_limit_rule: dated_sse_szse_continuous_price_cage
+    fill_price: chronological_eligible_print_price
+    fill_quantity: increments_of_floor_cumulative_eligible_print_volume_times_cap
+    fee_reserve: full_external_fee_at_limit_per_participating_sleeve
+    lot_rule: legal_at_submission_integer_partial_fills
+    volume_participation_cap: 0.10
+    cross_time_netting_across_step1_and_step2: false
+  schedules:
+    C2_sub:
+      leg_weights: [0.70, 0.30]
+      enable_sub: true
+      single_name_cap_formula: '2.0 / K'
+      ridge: {sleeves: 2, hold_sessions: 10, rotation_stride: 5, seats_K: 15, keep_bound: 'min(N, 21)'}
+      h5_liq: {sleeves: 1, hold_sessions: 5, rotation_stride: 5, co_phased_with_ridge: true, seats_K: 10, keep_bound: 'min(N, max(10, (15 * 10 * N + 999) // 1000))'}
+      all_phases: [0, 1, 2, 3, 4]
+    C5_scaled_nosub:
+      leg_weights: [0.70, 0.30]
+      enable_sub: false
+      ridge: {sleeves: 5, hold_sessions: 10, rotation_stride: 2, seats_K: 15, keep_bound: 'min(N, 21)'}
+      h5_liq: {sleeves: 5, hold_sessions: 5, rotation_stride: 1, seats_K: 6, keep_bound: 'min(N, max(6, (15 * 6 * N + 999) // 1000))'}
+      all_phases: [0, 1]
+
+L1_D:
+  role: daily_bar_execution_timing_scenarios
+  tiers_CNY: [2000000, 5000000]
+  require_all_phases_and_continuous_1391: true
+  arms_by_tier:
+    2000000: [C2_sub_D_close, C2_sub_D_nextopen, C2_sub_raw_open]
+    5000000: [C5_scaled_nosub_D_close, C5_scaled_nosub_D_nextopen, C5_scaled_nosub_raw_open]
+  arm_aliases: {C2_sub_raw_upper: C2_sub_raw_open, C5_scaled_nosub_raw_upper: C5_scaled_nosub_raw_open}
+  clocks:
+    D_close:
+      step1_sell: 'session_e_daily_open_price_when_sellable_and_ge_down_limit'
+      step2_buy_sizing: 'session_e_post_open_using_confirmed_cash_and_open_cents'
+      step2_buy_limit: 'min(up_limit_e, round_half_up(open_e * 1.05))'
+      step2_buy_settle: 'session_e_close_when_close_le_buy_limit_and_not_limit_up'
+      due_session: 'e + H'
+    D_nextopen:
+      step1_sell: 'session_e_daily_open_price_when_sellable_and_ge_down_limit'
+      step2_buy_sizing: 'session_e_close_using_confirmed_cash_and_close_cents'
+      step2_buy_limit: 'min(up_limit_e_plus_1, round_half_up(close_e * 1.03))'
+      step2_buy_settle: 'session_e_plus_1_open_when_open_le_buy_limit_and_can_buy'
+      due_session: 'e + H'
+
+M1:
+  role: orthogonal_limit_split_and_keep_bound_diagnostics
+  M1_1_limit_and_cash_bridge:
+    tiers_CNY: [2000000, 5000000]
+    opening_arms:
+      sealed_pclose: {sell_limit: close_t, buy_limit: close_t}
+      sealed_sell_downlim: {sell_limit: down_limit_e, buy_limit: close_t}
+      sealed_both_wide: {sell_limit: down_limit_e, buy_limit: 'min(up_limit_e, round_half_up(close_t * 1.03))'}
+    single_clock_contrasts:
+      - sealed_sell_downlim_minus_sealed_pclose
+      - sealed_both_wide_minus_sealed_sell_downlim
+      - D_close_minus_D_close_no_reuse
+    close_cash_pair:
+      shared_execution: L1_D.clocks.D_close
+      shared_fields: [selection_rule, inventory_accounting, sell_clock, buy_clock, sizing_ref, buy_limit, fee_reserve, tariff, due]
+      D_close_no_reuse: min_opening_cash_and_post_sell_confirmed_cash_per_sleeve
+      D_close: post_sell_confirmed_cash_per_sleeve
+    combined_execution_comparisons: [D_close_no_reuse_minus_sealed_both_wide, raw_open_minus_D_close]
+  M1_2_buffer_and_schedule_matrix:
+    execution_scenario: raw_open
+    tier_5000000:
+      arms:
+        - C5_scaled_nosub
+        - C5_legacy45_nosub
+        - C5_scaled_sub
+        - C5_legacy45_sub
+      all_phases: [0, 1]
+    tier_2000000:
+      arms:
+        - C2_sub
+        - C2_nosub
+        - C5_k12_5_sub
+        - C5_scaled_sub
+      C5_k12_5_sub_spec:
+        ridge: {sleeves: 5, hold_sessions: 10, rotation_stride: 2, seats_K: 12, keep_bound: 'min(N, 17)'}
+        h5_liq: {sleeves: 5, hold_sessions: 5, rotation_stride: 1, seats_K: 5, keep_bound: 'min(N, max(5, (15 * 5 * N + 999) // 1000))'}
+        all_phases: [0, 1]
+
+S1:
+  role: diagnostic_sensitivity
+  variants:
+    S1_tariff_1_2bp_min5: {commission_per_side: 0.00012, min_commission_CNY: 5.0}
+    S1_intraday_participation_5pct: {call_volume_cap: 0.05, early_volume_cap: 0.05}
+    S1_cont_band65_75: {bandwidth_corridor_inclusive: [0.65, 0.75], target_ridge_share: 0.70}
+
+P2:
+  role: prospective_20m_continuous_dual_leg_shadow_protocol
+  governance_isolation:
+    alters_ep48_b_verdict: false
+    alters_ep49_verdicts: false
+    registration_date_floor: '2026-12-02'
+    protocol_acceptance: timestamped_receipt_of_current_registration_sha256
+    first_prospective_signal: first_common_session_close_strictly_after_acceptance_with_timely_sealed_inputs
+    signal_receipt_fields: [ridge, knn_h5, static_h5, universe_liquidity]
+    signal_seal_window: from_signal_close_until_before_next_session_0915_Asia_Shanghai
+    earlier_or_late_reconstruction: historical_replay_only
+    after_start: retain_calendar_and_record_missing_signals_and_unconfirmed_orders
+  capital_CNY: 20000000
+  initial_sleeve_cash_CNY:
+    ridge_10_sleeves_each: 1400000
+    h5_5_sleeves_each: 1200000
+  books:
+    - {book_id: S20_knn_band, h5_score_source: knn_60d_30n, rebalance_mode: band_65_75_to_70, liquidity_gate: amihud20_exact_top_two_thirds}
+    - {book_id: S20_staticQ_band, h5_score_source: quarter_static_top10, rebalance_mode: band_65_75_to_70, liquidity_gate: amihud20_exact_top_two_thirds}
+    - {book_id: S20_knn_drift, h5_score_source: knn_60d_30n, rebalance_mode: natural_drift, liquidity_gate: amihud20_exact_top_two_thirds}
+  orthogonal_contrasts:
+    knn_vs_static_same_band: S20_knn_band_minus_S20_staticQ_band
+    band_vs_drift_same_knn: S20_knn_band_minus_S20_knn_drift
+  historical_baseline_completion:
+    materialize_missing_68m_book: S20_staticQ_band
+    span: ['2021-01-11', '2026-10-12']
+    expected_daily_rows: 1391
+
+statistics:
+  intraday_fill_ratio_total:
+    key_within_book: [session, clock, security]
+    clocks: [sell, buy]
+    sell_plan: full_unretained_due_shares_before_tradability_volume_and_lots
+    sell_reference: signal_close_cents
+    sell_fills: call_and_pre_cancel_fills_once_per_original_order
+    buy_plan: positive_seat_target_shortfall_at_arrival_before_limit_lots_cash_and_volume_trimming
+    buy_reference: arrival_cont_ref_px_cents
+    numerator: sum_filled_shares_times_own_clock_reference
+    denominator: sum_original_planned_shares_times_own_clock_reference
+    empty_denominator: unevaluable
+  paired_complete_months: 67
+  continuous_complete_months: 68
+  segment_month_counts: [49, 18]
+  bootstrap: {blocks_within_each_segment: true, block_months: 3, draws: 10000, seed: 4601, confidence: 0.95}
+  drop_best_per_segment: 3
+
+decision:
+  pass_scope: historical_engineering_eligible_for_prospective_order_validation
+  require_baseline_replay_ok: true
+  require_intraday_source_ready: true
+  blocked_verdict_when_intraday_missing: blocked_missing_intraday_source
+  continuous_drift:
+    arm_by_tier: {2000000: C2_sub_I2step, 5000000: C5_scaled_nosub_I2step}
+    phase: 0
+    span: ['2021-01-11', '2026-10-12']
+    expected_daily_ledger_rows: 1391
+    accounting_required: true
+  independent_tier_verdict_gates:
+    intraday_source_ready: true
+    self_financing_and_zero_unexplained_accounting: true
+    continuous_drift_accounting_ok: true
+    fill_ratio_total_min_each_segment_primary_and_worst_phase: 0.90
+    mean_cash_max_each_segment: 0.10
+    max_min_commission_trigger_rate_by_tier:
+      2000000: 0.35
+      5000000: 0.25
+    same_tier_paired_mean_vs_ep48_m2_liq_min_bp: 0.0
+    same_tier_active_ir_strictly_above_ep48_m2_liq: true
+    fidelity_vs_20m_m2_liq:
+      pooled_mean_min_bp_per_month: -10.0
+      ci95_lower_above_bp_per_month: -30.0
+      max_abs_segment_beta_deviation: 0.10
