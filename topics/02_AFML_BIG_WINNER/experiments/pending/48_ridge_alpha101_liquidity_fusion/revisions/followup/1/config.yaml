@@ -1,0 +1,230 @@
+experiment:
+  id: EP48
+  series: followup
+  revision: 1
+  registered_on: '2026-12-02'
+  timezone: Asia/Shanghai
+  status: registered_pending_execution
+  role: diagnostic_attribution_and_missing_data_experiments
+  protocol: FOLLOWUP_REGISTRATION.md
+  fingerprint: revisions/followup/1/registration.sha256
+  verifier: code/verify_followup.py
+  contract_module: code/followup_contract.py
+  contract_tests: tests/test_followup_registration.py
+  parent_manifest: registration.sha256
+  parent_delivery_manifest: execution_r2/delivery.sha256
+  output_root: followup_r1/results
+
+motivation:
+  target_questions:
+    - profit_source_decomposition_of_20m_M2_and_M2_liq_IR_1_5
+    - macro_and_inner_state_regime_switching_stability
+    - explicit_remediation_of_missing_holdings_standalone_filtered_h5_sector_style_panel_and_continuous_books
+  sealed_ep48_facts:
+    m2_20m_active_ir: 1.4643351007122662
+    m2_liq_20m_active_ir: 1.5050571646096595
+    m2_liq_20m_te: 0.08276041646502023
+    m2_liq_20m_worst_rel_mdd: -0.11736789204983422
+    m2_liq_minus_m2_bp_by_tier:
+      2000000: {mean: 5.402198466692887, drop3: -0.6460561858764009}
+      5000000: {mean: 4.775890706795282, drop3: -1.0662339676106987}
+      10000000: {mean: 1.0812186061932039, drop3: -5.327122350197149}
+      20000000: {mean: 2.1049392660185147, drop3: -4.797038843124409}
+    identified_data_gaps:
+      - lfs_pointers_and_unmounted_external_caches_require_materialization_preflight
+      - holdings_parquet_and_leg_daily_missing_for_20m_M2_M2_liq_A_and_H5_T10_in_ep48
+      - standalone_20m_H5_liq_T10_single_leg_cny_book_not_run_in_ep48
+      - point_in_time_sw_l1_benchmark_weights_and_5factor_style_panel_absent_from_ep48_universe
+      - continuous_2021_to_2026_cny_books_and_h5_neighbor_distance_ood_books_not_run_in_ep48
+
+sources:
+  ep48_protocol: README.md
+  ep48_config: config.yaml
+  ep48_manifest: registration.sha256
+  ep48_report: execution_r2/REPORT.md
+  ep48_delivery: execution_r2/delivery.sha256
+  ep48_account_code: execution_r2/code/account48.py
+  ep48_mechanism_code: execution_r2/code/mechanism48.py
+  ep48_orders_code: execution_r2/code/orders48.py
+  ep48_accounts_csv: execution_r2/results/accounts.csv
+  ep48_annual_csv: execution_r2/results/annual.csv
+  ep48_comparisons_csv: execution_r2/results/comparisons.csv
+  ep48_risk_csv: execution_r2/results/risk.csv
+  ep48_risk_daily: execution_r2/results/risk_daily.parquet
+  ep48_universe: execution_r2/results/F0/universe.parquet
+  ep48_signal_coverage: execution_r2/results/F0/coverage.csv
+  trading_calendar: ../44_alpha_r1_daily_pit/outputs/account_summary/calendar_300.csv
+  review_v1: ../../reviews/ep48_post_execution/REVIEW.md
+  review_v2: ../../reviews/ep48_post_execution/SECOND_REVIEW.md
+  ep46_followup_protocol: ../46_forward_ridge_alpha101_h10/FOLLOWUP_REGISTRATION_V2.md
+  ep46_followup_report: ../46_forward_ridge_alpha101_h10/followup_v2/REPORT.md
+  ep46_industry_code: ../46_forward_ridge_alpha101_h10/followup_v2/code/industry_data.py
+  ep46_m3_code: ../46_forward_ridge_alpha101_h10/followup_v2/code/m3_stats.py
+  ep46_m4_code: ../46_forward_ridge_alpha101_h10/followup_v2/code/m4_continuous.py
+  ep46_transfers_code: ../46_forward_ridge_alpha101_h10/followup_v2/code/transfers.py
+  ep46_b5_code: ../46_forward_ridge_alpha101_h10/followup_v2/code/b5_select.py
+  sw2014_catalog: ../46_forward_ridge_alpha101_h10/followup_v2/results/sources/index_classify/SW2014.json.gz
+  frozen_h5_scores: ../46_forward_ridge_alpha101_h10/execution_r2/results/scores_h5.parquet
+  frozen_h5_neighbors: ../46_forward_ridge_alpha101_h10/execution_r2/results/neighbors_h5.parquet
+  frozen_h5_folds: ../46_forward_ridge_alpha101_h10/execution_r2/results/folds_h5.parquet
+  ep47_broker_code: ../47_ridge_liquidity_csi300/execution_r2/code/broker47.py
+  frozen_ridge_scores: ../47_ridge_liquidity_csi300/execution_r2/results/scores_300.parquet
+  frozen_f0_liquidity: ../47_ridge_liquidity_csi300/execution_r2/results/f0_300_daily.parquet
+  r78_states_4d: ../44_alpha_r1_daily_pit/outputs/features/r78/states.parquet
+  r78_csi300_features: ../44_alpha_r1_daily_pit/outputs/features/r78/300.parquet
+  alpha101_h5_daily_ic: ../44_alpha_r1_daily_pit/outputs/signals/alpha101/h5/daily_training_factor_ic.parquet
+
+F0_DATA:
+  F0_1_materialization_preflight:
+    verify_manifests: [registration.sha256, execution_r2/delivery.sha256]
+    external_mounts_audited: [../36_csi300_alpha_discovery_and_index_enhancement/private, ~/.cache/a_share/ep32]
+    forbid_synthetic_or_non_pit_backfill: true
+  F0_2_holdings_and_leg_reconstruction:
+    capital_CNY: 20000000
+    arms: [M2_liq, M2, A, H5_T10]
+    legs_by_arm:
+      M2_liq: &dual {ridge: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], h5: [10, 11, 12, 13, 14]}
+      M2: *dual
+      A: {ridge: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]}
+      H5_T10: &single_h5 {h5: [0, 1, 2, 3, 4]}
+      H5_liq_T10: *single_h5
+      H5_liq_strict_top10_cash: *single_h5
+    reconciliation_gate:
+      share_abs_error: 0
+      shares_and_pending_reference: daily_phase_security_arrays_from_isolated_original_engine_replay
+      sealed_daily_fields: [positions, cash, receivable, stock_value, fee, nav]
+      positions_definition: distinct_securities_with_shares_or_pending
+      terminal_mark: segment_final_open
+      cny_abs_error_max: 0.005
+  F0_3_standalone_filtered_h5_experiment:
+    new_arms: [H5_liq_T10, H5_liq_strict_top10_cash]
+    capital_CNY: 20000000
+    sleeves: 5
+    hold_sessions: 5
+    seats_per_sleeve: 10
+    retention_bound_formula: 'min(N, max(10, (15 * N + 99) // 100))'
+    liquid_predicate: 'N_ami >= 30 and isfinite(amihud20_raw) and (3 * rank_avg <= 2 * N_ami)'
+    paired_contrasts: [H5_liq_T10_minus_H5_T10]
+    separate_clearing_controls_CNY: {A: 14000000, H5_T10: 6000000, H5_liq_T10: 6000000}
+  F0_4_pit_sector_benchmark_and_style_panel:
+    signal_pool_rows_expected: 407372
+    panel_members: union_of_full_effective_index_constituents_previous_close_holdings_and_signal_pool
+    benchmark_weight_scope: full_index_including_names_outside_signal_pool
+    out_of_pool_style_ranks: apply_signal_pool_empirical_distribution_at_previous_close
+    signal_days_expected: 1389
+    attribution_dates: all_segment_ordinary_close_returns_in_sealed_risk_daily
+    missing_signal_pool: rebuild_asof_or_report_unattributed_dates_and_active_return
+    sector_schedule:
+      sw2014_through: '2021-11-30'
+      transition_carry_month: '2021-12'
+      sw2021_from: '2022-01-01'
+      macro_clusters: [Financials, Healthcare, TMT, Cyclical_Consumer_Other]
+    benchmark_weight_methods: [monthly_official_drifted_primary, free_float_cap_secondary]
+    style_ranks_centered: [size_rank, beta60_rank, mom20_rank, vol20_rank, illiq_rank]
+    minimum_held_value_coverage_each_segment: 0.99
+
+P1_ATTR:
+  role: diagnostic_only
+  capital_CNY: 20000000
+  arms: [M2_liq, M2, B, A, H5_T10, H5_liq_T10]
+  exact_additive_components:
+    - cash_and_receivable_drag
+    - active_stock_weight_times_previous_close_beta_times_benchmark_return
+    - sector_allocation_on_beta_adjusted_stock_returns
+    - within_sector_5style_exposure
+    - directly_weighted_security_residual
+    - trade_flows_marked_from_fill_to_close
+    - uncovered_active_positions
+    - benchmark_replication_difference
+    - static_custody_vs_constituent_return_valuation_difference
+    - minus_realized_external_fees
+  active_stock_weight: portfolio_nav_weight_minus_equity_share_times_full_index_weight
+  style_regression:
+    response: security_total_return_minus_previous_close_beta_times_official_benchmark_return
+    weights: previous_close_free_float_market_cap_in_complete_signal_pool
+    model: industry_dummies_and_five_style_ranks
+    require_full_style_rank: true
+  independent_closure_reference: sealed_gross_pnl_minus_fee_over_previous_nav_minus_official_benchmark_return
+  closure_abs_tolerance: 1.0e-10
+  leg_controls:
+    combined_CNY: 20000000
+    separately_cleared_CNY: {ridge: 14000000, satellite: 6000000}
+    same_open_inputs: [sleeve_cash, inventory, pending, claims, due_dates, order_intents, prices, restrictions]
+    same_open_contrasts: [joint_vs_separate_clearing, opposing_vs_same_side_net_intents]
+    drift_diagnostic: previous_close_weight_minus_initial_weight_times_leg_active_returns
+    separate_path_feedback: true
+  concentration_audit:
+    drop_top_active_days_pct: [0.01, 0.03, 0.05]
+    drop_best_months_per_segment: [3, 6]
+    top_winner_stocks_k: [5, 10, 20]
+
+R1_REGIME:
+  R1_1_macro_four_quadrants:
+    role: diagnostic_only
+    trend_axis: {benchmark: H00300.CSI_total_return, lookback_sessions: 60, bull_if_ge: 0.0}
+    activity_axis: {metric: pool_mean_positive_turnover_value_over_rolling_median, median_window_sessions: 120, high_if_gt: 1.0}
+    secondary_dispersion_axis: {metric: cross_sectional_vol20_median_over_rolling_median, median_window_sessions: 120}
+    quadrants: [Q1_Bull_HighAct, Q2_Bull_LowAct, Q3_Bear_HighAct, Q4_Bear_LowAct]
+    return_calendar: all_parent_matched_ordinary_close_returns_per_segment
+    warmup: same_pit_eligibility_prestart_60_benchmark_returns_and_120_valid_activity_values
+    missing_signal_or_incomplete_warmup: UNKNOWN
+    coverage_check: four_quadrants_plus_unknown_reconcile_count_and_active_return_sum
+    post_switch_windows_sessions: [[1, 5], [6, 20]]
+    event_day_1: next_execution_session_after_signal_close_switch
+    event_end: before_next_switch_or_unknown_and_no_later_than_last_segment_close_or_lag_20
+    stratification: [segment, origin_quadrant, destination_quadrant, lag_window]
+    estimand: mean_within_event_then_equal_events_with_observed_days
+    uncertainty: resample_clusters_of_overlapping_potential_20_session_windows_within_segment
+    lag_control:
+      clone: prior_close_full_account_state
+      paired_arms: [registered_rotation, refresh_all_sleeves_on_event_open_once]
+      refresh_due: next_original_sleeve_rotation
+      constraints: [same_scores_and_gate, same_broker_and_market_constraints, self_financing, unchanged_phase_clock]
+      output: [gross_difference, actual_fee_difference, net_difference, turnover_difference]
+  R1_2_continuous_regime_transition_books:
+    role: diagnostic_experiment
+    capital_CNY: 20000000
+    continuous_span: ['2021-01-11', '2026-10-12']
+    expected_ledger_days: 1391
+    expected_ordinary_closes: 1390
+    expected_paired_daily_returns: 1389
+    expected_paired_months: 68
+    boundary_audit_dates: ['2025-02-28', '2025-03-03']
+    arms:
+      M2_liq_cont_drift: continuous_no_rebalance_across_20250303
+      M2_liq_cont_cut_only: fork_cont_drift_after_20250228_close_issue_one_70_30_instruction_for_20250303_open
+      M2_liq_cont_band65_75: progressive_expiry_cash_withholding_when_ridge_share_le_0_65_or_ge_0_75_to_0_70
+      M2_liq_cont_annual: progressive_expiry_cash_withholding_on_first_session_each_year_to_0_70
+      M2_cont_band65_75: unfiltered_M2_continuous_bandwidth_comparator
+    bandwidth_corridor_inclusive: [0.65, 0.75]
+    rebalance_target_ridge_share: 0.70
+    forbid_forced_mid_horizon_sale: true
+    boundary_comparison:
+      pair: [M2_liq_cont_cut_only, M2_liq_cont_drift]
+      require_identical_before_instruction: [inventory, due_dates, sleeve_phase, sleeve_cash, receivables, pending_shares, dividend_and_swap_records, leg_nav, combined_nav, earmarks, outstanding_instruction]
+      compare_reset_separately_as: total_restart_including_capital_inventory_and_phase
+    settlement:
+      independent_earmark_ledgers: {ridge: 10, h5: 5}
+      opening_order: [release_prior_earmarks_for_active_recipient_sleeves, withhold_eligible_donor_free_cash, credit_new_earmarks]
+      release_once: next_eligible_recipient_rotation_strictly_after_credit
+      cancel_or_reverse: cancel_unsent_instruction_only_preserve_both_earmark_ledgers
+      daily_invariants: [donor_debit_equals_recipient_credits_to_cent, leg_cash_includes_earmarks_once, combined_nav_unchanged_by_transfer]
+  R1_3_inner_4d_state_neighbor_stability:
+    role: diagnostic_experiment
+    capital_CNY: 20000000
+    ood_quantile_threshold_pre_quarter: 0.90
+    ood_shrinkage_weight_on_static: 0.50
+    distance_threshold_comparison: strictly_greater_than_finite_prequarter_q90
+    nonfinite_distance_or_threshold: {status: UNKNOWN, score: quarterly_static_top10, include_in_ood_or_normal_counts: false}
+    arms:
+      M2_liq: baseline_60d_domain_30_neighbors
+      M2_liq_staticQ: quarterly_static_top10_factors_no_daily_state_switching
+      M2_liq_long120: 120d_mature_domain_60_neighbors
+      M2_liq_ood_guard: shrink_50_50_to_static_top10_only_when_mean_neighbor_distance_exceeds_prequarter_q90
+
+statistics:
+  segmented_paired_months: 67
+  segment_month_counts: [49, 18]
+  continuous_paired_months: 68
+  bootstrap: {block_months: 3, draws: 10000, seed: 4601, confidence: 0.95}
+  preserve_parent_artifacts_read_only: true
