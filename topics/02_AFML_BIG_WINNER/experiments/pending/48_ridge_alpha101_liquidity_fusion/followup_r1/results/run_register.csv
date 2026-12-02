@@ -1,0 +1,11 @@
+item,status,detail,evidence
+F0.1,通过，另列权重源缺口,实体 SHA-256、LFS OID、封存清单逐项验收,F0_data/source_inventory.csv
+F0.2,通过,四个指定账户按袖按证券与父引擎核平，另核对 B 及新增账,F0_data/reconciliation.csv
+F0.3,完成,"两个 2,000 万元门控单腿和三组同本金对照，两段分别起账",paired_statistics.csv
+F0.4,部分可估,信号、行业和风格已重建。调样权重或成分收益缺失日已登记，历史快照的发布时间未获独立签收,F0_data/attribution_panel.parquet
+P1.1,覆盖日完成，全期不可估,逐日十项独立核平。另列两种权重、实际费用、分项区间及遗漏日期,P1_1/coverage.csv
+P1.2,完成,腿净值漂移、同开盘联合及分腿清算、同本金独立全路径,P1_2/summary.csv
+P1.3,完成,时间删减、全持仓损益及超额名单、Top10 同池等权替换,P1_3/counterfactual.csv
+R1.1,完成,事前双轴、四象限及未知日、事件簇区间与即时响应影子账,R1_1/quadrants.csv
+R1.2,完成,五本连续账、断点状态与独立价格桥、逐笔调拨及待投入余额核验,R1_2/transfer_validation.csv
+R1.3,完成,四维距离、季前阈值与三种选择规则的人民币实账,R1_3/geometry.parquet

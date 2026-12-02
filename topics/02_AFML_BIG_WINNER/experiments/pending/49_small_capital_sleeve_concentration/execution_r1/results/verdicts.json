@@ -1,0 +1,104 @@
+[
+  {
+    "arm": "C2_full",
+    "verdict": "fail_fill_rate_gate",
+    "gates": [
+      true,
+      false,
+      false,
+      false,
+      false
+    ],
+    "capital_cny": 2000000,
+    "self_financing_ok": true,
+    "continuous_accounting_ok": true,
+    "phase_fill_rates": {
+      "0": [
+        0.43121342174466476,
+        0.43618645677919626
+      ],
+      "1": [
+        0.42591461586675267,
+        0.4290512694251831
+      ],
+      "2": [
+        0.4263094877039285,
+        0.4250850625370759
+      ],
+      "3": [
+        0.4336449646207289,
+        0.42895857770963197
+      ],
+      "4": [
+        0.4210017153670892,
+        0.43797482465622056
+      ]
+    },
+    "mean_cash_segments": [
+      0.4684850309410218,
+      0.4805887274248166
+    ],
+    "min_comm_rates": [
+      0.16607414931437278,
+      0.14276485788113696
+    ],
+    "paired_mean_vs_same_tier_bp": -34.26955593524711,
+    "active_ir_all": 0.3473467408160018,
+    "ep48_same_tier_active_ir": 0.8325977222494262,
+    "paired_mean_vs_20m_bp": -63.75370497505339,
+    "ci95_lower_vs_20m_bp": -121.0655640078278,
+    "realized_betas": [
+      0.4611642218324733,
+      0.40318049319463384
+    ],
+    "anchor_20m_betas": [
+      0.8530823396633708,
+      0.7892123735919893
+    ]
+  },
+  {
+    "arm": "C5_full",
+    "verdict": "fail_fill_rate_gate",
+    "gates": [
+      true,
+      false,
+      false,
+      false,
+      false
+    ],
+    "capital_cny": 5000000,
+    "self_financing_ok": true,
+    "continuous_accounting_ok": true,
+    "phase_fill_rates": {
+      "0": [
+        0.42765213592939477,
+        0.43100158137474337
+      ],
+      "1": [
+        0.42952392233743425,
+        0.4302449569256699
+      ]
+    },
+    "mean_cash_segments": [
+      0.47423866614642,
+      0.4895941406760554
+    ],
+    "min_comm_rates": [
+      0.18165048543689322,
+      0.15986825437040791
+    ],
+    "paired_mean_vs_same_tier_bp": -40.41480919055487,
+    "active_ir_all": 0.5463678320718363,
+    "ep48_same_tier_active_ir": 1.2962014925974876,
+    "paired_mean_vs_20m_bp": -49.32331366590805,
+    "ci95_lower_vs_20m_bp": -104.063075118767,
+    "realized_betas": [
+      0.4521372484999787,
+      0.4161890594253599
+    ],
+    "anchor_20m_betas": [
+      0.8530823396633708,
+      0.7892123735919893
+    ]
+  }
+]
