@@ -1,0 +1,8 @@
+id: EP52-P
+stage: registered_after_core_execution_before_parking_returns
+phases: [0, 1]
+arms:
+  P00: {funds: {}, label: 动态留现原样持有现金}
+  P01: {funds: {511010.SH: 1.0}, label: 动态留现转入五年国债ETF}
+  P02: {funds: {511360.SH: 1.0}, label: 动态留现转入短融ETF}
+  P03: {funds: {518880.SH: 1.0}, label: 动态留现转入黄金ETF}

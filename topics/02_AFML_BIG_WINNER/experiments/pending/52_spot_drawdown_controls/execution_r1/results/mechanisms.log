@@ -1,0 +1,41 @@
+Traceback (most recent call last):
+  File "/home/xiaolv/code/a_share/topics/02_AFML_BIG_WINNER/.venv/lib/python3.11/site-packages/pandas/core/arrays/datetimelike.py", line 1006, in _cmp_method
+    other = self._validate_comparison_value(other)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/xiaolv/code/a_share/topics/02_AFML_BIG_WINNER/.venv/lib/python3.11/site-packages/pandas/core/arrays/datetimelike.py", line 565, in _validate_comparison_value
+    raise InvalidComparison(other)
+pandas.errors.InvalidComparison: None
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/xiaolv/code/a_share/topics/02_AFML_BIG_WINNER/experiments/pending/52_spot_drawdown_controls/code/run_controls.py", line 25, in <module>
+    inputs=signals52.Inputs(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/xiaolv/code/a_share/topics/02_AFML_BIG_WINNER/experiments/pending/52_spot_drawdown_controls/code/signals52.py", line 90, in __init__
+    self.sectors=sector_panel(days,m.symbols)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/xiaolv/code/a_share/topics/02_AFML_BIG_WINNER/experiments/pending/52_spot_drawdown_controls/code/signals52.py", line 25, in sector_panel
+    used=(days>start) & (pd.isna(end) | (days<end))
+                                         ^^^^^^^^
+  File "/home/xiaolv/code/a_share/topics/02_AFML_BIG_WINNER/.venv/lib/python3.11/site-packages/pandas/core/ops/common.py", line 76, in new_method
+    return method(self, other)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/xiaolv/code/a_share/topics/02_AFML_BIG_WINNER/.venv/lib/python3.11/site-packages/pandas/core/arraylike.py", line 48, in __lt__
+    return self._cmp_method(other, operator.lt)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/xiaolv/code/a_share/topics/02_AFML_BIG_WINNER/.venv/lib/python3.11/site-packages/pandas/core/indexes/base.py", line 7263, in _cmp_method
+    result = op(self._values, other)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/xiaolv/code/a_share/topics/02_AFML_BIG_WINNER/.venv/lib/python3.11/site-packages/pandas/core/ops/common.py", line 76, in new_method
+    return method(self, other)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/xiaolv/code/a_share/topics/02_AFML_BIG_WINNER/.venv/lib/python3.11/site-packages/pandas/core/arraylike.py", line 48, in __lt__
+    return self._cmp_method(other, operator.lt)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/xiaolv/code/a_share/topics/02_AFML_BIG_WINNER/.venv/lib/python3.11/site-packages/pandas/core/arrays/datetimelike.py", line 1008, in _cmp_method
+    return invalid_comparison(self, other, op)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/xiaolv/code/a_share/topics/02_AFML_BIG_WINNER/.venv/lib/python3.11/site-packages/pandas/core/ops/invalid.py", line 40, in invalid_comparison
+    raise TypeError(f"Invalid comparison between dtype={left.dtype} and {typ}")
+TypeError: Invalid comparison between dtype=datetime64[ns] and NoneType

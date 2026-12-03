@@ -21,6 +21,8 @@ experiment folder.
 
 Current pending experiments:
 
+- [EP52　500 万元现货账户的回撤控制](pending/52_spot_drawdown_controls/README.md) 已完成两相位的 224 本主登记账户与 8 本动态留现补充账户。覆盖双腿股票预算、选股与排期、账户水线、独立现金及场内国债、短融和黄金 ETF。[补充登记](pending/52_spot_drawdown_controls/PARKING_REGISTRATION.md) · [完整结果](pending/52_spot_drawdown_controls/execution_r1/REPORT.md) · [核验回执](pending/52_spot_drawdown_controls/execution_r1/results/completion.json) · [静态留现、动态减仓与 P00 划款评审](reviews/ep52_cash_drawdown/REVIEW.md)
+
 - [EP51　500 万元 H5 目标仓位、调权带宽与第一段回撤](pending/51_h5_weight_bandwidth_and_drawdown/README.md) 第 1 版已登记，待执行。H5 目标仓位与走廊半宽双轴均从 0 扫至 50。比较固定、周度自动带宽和自然漂移，并用纯 Ridge 排期、同预算 H5 与父账昨收仓位对照追查第一段回撤。[机器配置](pending/51_h5_weight_bandwidth_and_drawdown/config.yaml) · [登记指纹](pending/51_h5_weight_bandwidth_and_drawdown/registration.sha256)
 
 - [EP50 小本金两步自筹执行、日线执行情景与 2,000 万连续双腿前瞻影子协议](pending/50_two_step_execution_and_shadow_book/README.md) 已完成[首轮执行报告](pending/50_two_step_execution_and_shadow_book/execution_r1/REPORT.md)、[后续登记](pending/50_two_step_execution_and_shadow_book/FOLLOWUP_REGISTRATION.md)、[后续 500 万元收盘两步执行报告](pending/50_two_step_execution_and_shadow_book/followup_r1/REPORT.md)与[完整评审](reviews/ep50_and_followup_execution/REVIEW.md)。首轮 200 万元和 500 万元早盘两步的正式状态均为 `blocked_missing_intraday_source`。评审建议降低 200 万元档后续投入的优先级。2,000 万元 P2 前瞻协议已签收。续作 500 万元收盘两步日线代理在漂移和带宽下均通过五项登记门控，主相位终值分别为 985.56 万元和 1,028.11 万元。真实尾盘执行仍待逐券回执验证。

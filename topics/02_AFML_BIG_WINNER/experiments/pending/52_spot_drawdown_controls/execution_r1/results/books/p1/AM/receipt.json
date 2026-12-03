@@ -1,0 +1,42 @@
+{
+  "name": "AM",
+  "phase": 1,
+  "registration": "c7d86f8d7435d8cc5eaca35726b06e6583d25a18b23197cf18dfb6811d99b8c3",
+  "spec": {
+    "budget": "index_vol",
+    "seats": "top",
+    "allocation": "regime",
+    "label": "波动及截面离散度调双腿"
+  },
+  "dependencies": {
+    "run_controls.py": "8b43b6e09e7be413b45b366e4498cca42b8db6d7b2033f75ea2ccb9f353f11fc",
+    "runtime52.py": "f58b5ec3459715d0af5bf7f93760d37253abc6c82695b6d3ced030349ffcdd16",
+    "signals52.py": "673c6fa6eaf877ad9c87a5e7b7dfdff1789f3fe063b8e7f2ccd79a292dc4760c",
+    "controls52.py": "1288059947cd47eddc0a45e7105b773503b8899e51535520ed4c1f810e3344d1"
+  },
+  "files": {
+    "daily.parquet": "d2e7cc73751ab28e686362733cd2617bc37d288a134109f4b697f203ac783c9b",
+    "sleeves.parquet": "2dee5701979a1e71bb4242e320938f2ebd8e1c4fd2bd012b367bd7ef07b78bf1",
+    "orders.parquet": "5679c566949770870d4a3b91a382465e71d1e4388989ea9cecd528025be0850c",
+    "flows.parquet": "754a69bcf1f28763ae5f06357ae2a6f1bb4369c93ab6191b72454828634db03f",
+    "custody.parquet": "bcf4288c858ebf29c09b50262513f7a3f8c40da295520d1c6dfd3fdb006a9292",
+    "actions.parquet": "5c849cf877985d4bec8bb7d2b1e8756fa811959fcd1dd67a629dc1011e943c38",
+    "transfers.parquet": "47a15de6f9f397f82d12827b36f31c4b4e4b5081d0e52bc4bc57c0b1cffc5e3b",
+    "budgets.parquet": "6042cd3b41e376fa44579b8899266d0674a0cf7a2c1fa9a6f2ae1fbd32b753bb",
+    "selections.parquet": "ce47b2486bcb03b78c8e79bf68c783af314bf1ef440348141e30f432d83a07f1",
+    "corridor.parquet": "83195900581adae35bd48375008c01f1359ca5cf87f88a3e4065e41d3ad4fab0",
+    "caps.parquet": "69ccb1725bd17719ab414a2635784f0ca785388bafcbf81704a3e1c5ba03a39c",
+    "control.parquet": "3f55ab75c543efb0d983612543ed3b5c684afec188991bbb8c1fb330e77579ae",
+    "decisions.parquet": "89adc40be98e6c50561146614875ae389340047b0785f17f9895353dc89ec2d0"
+  },
+  "stock_audit": {
+    "shares": 0.0,
+    "cash": 9.313225746154785e-10,
+    "claims": 4.547473508864641e-13,
+    "stock": 2.3283064365386963e-10,
+    "fees": 2.842170943040401e-14,
+    "nav": 1.862645149230957e-09
+  },
+  "ep51_exact": [],
+  "days": 1391
+}

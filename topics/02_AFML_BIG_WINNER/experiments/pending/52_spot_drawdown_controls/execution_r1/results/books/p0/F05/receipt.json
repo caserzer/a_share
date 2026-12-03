@@ -1,0 +1,46 @@
+{
+  "name": "F05",
+  "phase": 0,
+  "registration": "c7d86f8d7435d8cc5eaca35726b06e6583d25a18b23197cf18dfb6811d99b8c3",
+  "spec": {
+    "reserve": 0.2,
+    "funds": {
+      "511010.SH": 1.0
+    },
+    "fund_band": true,
+    "label": "五年国债ETF占比15%至25%带宽"
+  },
+  "dependencies": {
+    "run_funds.py": "0e4028094a43714bfdb1cf73ca8ca52610ddf1cd616fbf4a89ba0ff99608e266",
+    "runtime52.py": "f58b5ec3459715d0af5bf7f93760d37253abc6c82695b6d3ced030349ffcdd16",
+    "funds52.py": "514ba6d714d788aa3fecef877149ff74cbc9de082a737e4984c9db49a558b54c"
+  },
+  "files": {
+    "daily.parquet": "99276b9dfaa06f6bff3a6f2b33b27725cdb4bf3b56272505dd9c0e220d20ee54",
+    "sleeves.parquet": "4abff951a40d384f9afc0e6a5c59ce5746607411e5ee81c11bf743dddbeaf3ed",
+    "orders.parquet": "6189a72bd419d959e2614d829187a8eec1d32cff0dbf4f19f5b12b305a93a807",
+    "flows.parquet": "cd3b9feaebf96bfbcfd75380cb9bf52f9498b22aa3678b2ad4495e964947d0b8",
+    "custody.parquet": "b0c4843de2359ee854ac199f164fe584d7b16763dbadddc248172767bc2aaf31",
+    "actions.parquet": "eb68eefbf65709169a3669887006b0ca9af50ac7996bcbda00a4a9fa7ac3bde8",
+    "transfers.parquet": "bd318250b1f68aba048f01b0f74b634cd56ee669523618be44237a27404ca8e2",
+    "budgets.parquet": "a296e1f1535f3bdf237025083206d67216a12ea678804b4e2764c272f886908b",
+    "selections.parquet": "bd665695f2803a3c08d71e1d9631da336667b67ce8056d97c9b8dc11a7c1f888",
+    "corridor.parquet": "c78ee94c871b35c8d8679790e6001173cffa42a21e337e6f01865d6e53f2c9e2",
+    "treasury.parquet": "4e19c6fce204e133e772058e57292865b72c1daf5fb1e64fe145ca2c299d0f8f",
+    "treasury_orders.parquet": "b6ed58f9ee60b2b0ecef054e3c37c9ea84c20bef976ba9b460b0218da6e7a646",
+    "treasury_positions.parquet": "e6fc8f4d2c259e09ba4a1b6c934f061bb9a45220592401134531e16966d96068",
+    "treasury_transfers.parquet": "0ed258f40d2635babb450fa3875621f9666cd968a83b5de1d0e08bd98ed5c554",
+    "treasury_events.parquet": "4b59d628d98cfcc961f7dae99a1b90830a5eea899ccdd38376c4ac55982c07b7",
+    "stock_daily.parquet": "42cccc0816d924d5c4ca058193069e87e13eb5023a9fef98798f0f02cd62eb48"
+  },
+  "stock_audit": {
+    "shares": 0.0,
+    "cash": 9.313225746154785e-10,
+    "claims": 9.094947017729282e-13,
+    "stock": 2.3283064365386963e-10,
+    "fees": 2.842170943040401e-14,
+    "nav": 2.7939677238464355e-09
+  },
+  "ep51_exact": [],
+  "days": 1391
+}

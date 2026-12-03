@@ -1,0 +1,62 @@
+id: EP52
+revision: 1
+registered_on: 2026-12-03
+capital: 5000000
+clock: C_2step_proxy
+phases: [0, 1]
+start: '2021-01-11'
+terminal_open: '2026-10-12'
+benchmark: H00300.CSI
+fixed_cap_percent: {first: 40, last: 100, step: 1}
+arms:
+  C00: {reference: drift, label: 双腿自然漂移}
+  C01: {reference: band, label: 双腿固定30/5}
+  C02: {reference: parentcap, label: 双腿父账昨收上限}
+  C03: {reference: ridgecash, label: 350万Ridge及150万独立现金}
+  C04: {reserve: 0.20, label: 双腿初始56/24及20%独立现金}
+  C05: {reserve: 0.30, label: 双腿初始49/21及30%独立现金}
+  V12: {budget: index_vol, vol: 0.12, label: 指数20日波动目标12%}
+  V13: {budget: index_vol, vol: 0.13, label: 指数20日波动目标13%}
+  V14: {budget: index_vol, vol: 0.14, label: 指数20日波动目标14%}
+  VD: {budget: downside, label: 指数20日下行半波动}
+  VS: {budget: shadow, label: 同相位双腿影子20日波动}
+  VT: {budget: index_vol, seats: top, label: 波动预算及按排名减席}
+  VE: {budget: index_vol, seats: spread, label: 波动预算及分散留席}
+  AH: {budget: index_vol, seats: top, allocation: h5_first, label: 优先缩H5}
+  AR: {budget: index_vol, seats: top, allocation: ridge_first, label: 优先缩Ridge}
+  AI: {budget: index_vol, seats: top, allocation: inverse, label: 两腿逆波动}
+  AT: {budget: index_vol, seats: top, allocation: tilt, label: 围绕70/30相对波动倾斜}
+  AM: {budget: index_vol, seats: top, allocation: regime, label: 波动及截面离散度调双腿}
+  W12: {budget: water, window: 120, seats: top, label: 实账120日滚动水线}
+  W18: {budget: water, window: 180, seats: top, label: 实账180日滚动水线}
+  WP: {budget: water, window: 10000, seats: top, label: 实账永久高水位对照}
+  WC: {budget: core, seats: top, label: 常驻一半股票预算加机动份额}
+  WR: {budget: reentry, seats: top, label: 波动降仓及分批恢复}
+  WH: {budget: shadow_reentry, seats: top, label: 影子净值恢复后分批加回}
+  B01: {budget: breadth, label: 下跌广度与下行联动}
+  B02: {budget: stress, label: 持仓市场与行业压力预算}
+  B03: {budget: illiquid, label: 昨收持仓可卖性预算}
+  B04: {budget: residual, seats: top, label: 市场与影子账剩余损失分解}
+  S01: {stagger: true, label: Ridge十袖逐日交替7及8席}
+  S02: {stock_cap: 0.04, label: 整户单券新增市值上限4%}
+  S03: {pick: diversify, label: 近排名按与持仓相关性替换}
+  S04: {sector_flow: true, label: 五日同业累计新增预算}
+  S05: {pick: cluster, label: 跨行业共跌持仓限额}
+  S06: {pick: opportunity, label: 同腿成熟排名组费后机会空席}
+  S07: {pick: renewal, label: 限制边缘重复续持}
+  S08: {pick: event, label: 原件已知的一月解禁事件空席}
+  G01: {pick: veto, label: 高波或急跌否决后空席}
+  G02: {pick: replace, label: 同一否决顺延递补}
+  G03: {pick: placebo, label: 同当日本袖否决数量机械空席}
+  G04: {industry_cap: 0.12, label: 整户申万二级新增上限12%}
+  G05: {industry_cap: 0.15, label: 整户申万二级新增上限15%}
+  G06: {pick: two_sector, label: 本袖同一行业最多两席}
+  J01: {budget: index_vol, seats: top, allocation: regime, pick: veto, industry_cap: 0.15, label: 动态双腿减席及否决行业上限}
+  J02: {pick: veto, industry_cap: 0.15, label: 否决及行业上限}
+  F01: {reserve: 0.20, funds: {511010.SH: 1.0}, label: 双腿及20%五年国债ETF}
+  F02: {reserve: 0.20, funds: {518880.SH: 1.0}, label: 双腿及20%黄金ETF}
+  F03: {reserve: 0.20, funds: {511360.SH: 1.0}, label: 双腿及20%短融ETF}
+  F04: {reserve: 0.20, funds: {511010.SH: 0.5, 518880.SH: 0.5}, label: 双腿及各10%国债和黄金}
+  F05: {reserve: 0.20, funds: {511010.SH: 1.0}, fund_band: true, label: 五年国债ETF占比15%至25%带宽}
+  F06: {reserve: 0.20, funds: {511010.SH: 0.5, 518880.SH: 0.5}, fund_band: true, label: 国债黄金合计15%至25%带宽}
+  F07: {reserve: 0.20, fund_band: true, label: 独立现金15%至25%带宽}

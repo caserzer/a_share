@@ -1,0 +1,41 @@
+{
+  "name": "WR",
+  "phase": 1,
+  "registration": "c7d86f8d7435d8cc5eaca35726b06e6583d25a18b23197cf18dfb6811d99b8c3",
+  "spec": {
+    "budget": "reentry",
+    "seats": "top",
+    "label": "波动降仓及分批恢复"
+  },
+  "dependencies": {
+    "run_controls.py": "8b43b6e09e7be413b45b366e4498cca42b8db6d7b2033f75ea2ccb9f353f11fc",
+    "runtime52.py": "f58b5ec3459715d0af5bf7f93760d37253abc6c82695b6d3ced030349ffcdd16",
+    "signals52.py": "673c6fa6eaf877ad9c87a5e7b7dfdff1789f3fe063b8e7f2ccd79a292dc4760c",
+    "controls52.py": "1288059947cd47eddc0a45e7105b773503b8899e51535520ed4c1f810e3344d1"
+  },
+  "files": {
+    "daily.parquet": "310532ec273193cbf64fe65cbdeb7cbf99add652ae02afd5ec9d67d064c2b74f",
+    "sleeves.parquet": "da3cc1b67a806fc21c8513d233a1ad647cdf79cc67dde6b0b064ee3b6dedfe0b",
+    "orders.parquet": "2e2b1b49aa515f5dd4da850122916059ca37ab825df25be8bb3ec7ca6c2c36c0",
+    "flows.parquet": "6f2454e70e20e4ba0379da587045163a002e501b613e34df1e90af4008f60188",
+    "custody.parquet": "0678298cfcaa4311131b20f09a72d33a65628bd32463ca90259f3eb40b4a2353",
+    "actions.parquet": "d20d702f7d2bb5acd0694692b1adf0bf82da1a6551e894be530dbbdf24a7331f",
+    "transfers.parquet": "47a15de6f9f397f82d12827b36f31c4b4e4b5081d0e52bc4bc57c0b1cffc5e3b",
+    "budgets.parquet": "a550c397e38c8d614688d68f0cb051c1b5a208f5867c202f75741222700465d2",
+    "selections.parquet": "e96476e053b90a2fb9a0bf6bda877ce87e1d546063d28971c39819803ef14bd8",
+    "corridor.parquet": "d7a4a9dc656701f1b62753fafb8156ecfc7595532d970a06d586fd936029a2c7",
+    "caps.parquet": "e828f7ab81bfb5af432f6516cefddb687e7415370d4d1e620601f8b9a80e2388",
+    "control.parquet": "a4dc1c515419bc84428ce8b2f0453f87b75bbf1d2277ecdc242b0def41e5f0cc",
+    "decisions.parquet": "f8104ed10b3cbcdd160ec7e052ceb0eba70b5bb9107182ce23e0758ec98fd244"
+  },
+  "stock_audit": {
+    "shares": 0.0,
+    "cash": 9.313225746154785e-10,
+    "claims": 9.094947017729282e-13,
+    "stock": 2.3283064365386963e-10,
+    "fees": 2.842170943040401e-14,
+    "nav": 1.862645149230957e-09
+  },
+  "ep51_exact": [],
+  "days": 1391
+}

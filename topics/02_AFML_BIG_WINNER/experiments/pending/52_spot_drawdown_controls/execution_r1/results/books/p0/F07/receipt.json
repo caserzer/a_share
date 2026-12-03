@@ -1,0 +1,42 @@
+{
+  "name": "F07",
+  "phase": 0,
+  "registration": "c7d86f8d7435d8cc5eaca35726b06e6583d25a18b23197cf18dfb6811d99b8c3",
+  "spec": {
+    "reserve": 0.2,
+    "fund_band": true,
+    "label": "独立现金15%至25%带宽"
+  },
+  "dependencies": {
+    "run_funds.py": "0e4028094a43714bfdb1cf73ca8ca52610ddf1cd616fbf4a89ba0ff99608e266",
+    "runtime52.py": "f58b5ec3459715d0af5bf7f93760d37253abc6c82695b6d3ced030349ffcdd16",
+    "funds52.py": "514ba6d714d788aa3fecef877149ff74cbc9de082a737e4984c9db49a558b54c"
+  },
+  "files": {
+    "daily.parquet": "129aefd3263f684bed2377c1918bba069b345603fa1ce72def2dc3bbc1c01e44",
+    "sleeves.parquet": "d7d70cc60b00c377172295fc7c15143e4a9c703ac4fbcca38031bd9cec4f98ac",
+    "orders.parquet": "8be1e02514b4a1bf7b33e41510577bf6f01104cf5acc1de13efdaf603a15672f",
+    "flows.parquet": "03987fbd75c886ec8d5101f5a64dc48d388b4509ce12088fecbaaff9a74d4675",
+    "custody.parquet": "741654503bcd4b8e6a0997dda4398fe6da0df05dd38b83d3c6a5dbf018a9545f",
+    "actions.parquet": "2d2dda315550941d3fcdc399e7c9cacb6882b1efd7ddbea18003c3f2bd82835c",
+    "transfers.parquet": "cee1ae821c5ce8fa4bd6796c1572925872c785c1d5027c2376855afb6d43708c",
+    "budgets.parquet": "cfbc4e3233440f412ce4b98e84b8d9516ce9c58c2dd5b29ab44d7b81790b9c4d",
+    "selections.parquet": "2cebdd6f328bc50be2a2a30fb4bbb430c6397eecaa5db6c23ce47d6a32add131",
+    "corridor.parquet": "e286579804ec98ff4e18643b9f737326b1a60793f59ac5a2f1ce6e1579db4872",
+    "treasury.parquet": "88198e7a587543f76d2b947f8e474e34446119113f5444ebe84ba51a477c4f06",
+    "treasury_positions.parquet": "f8f3eed2911e7d4ffa4fd6ea2d637fbe12f17bf0fffe4794f6d64dcb824ceff9",
+    "treasury_transfers.parquet": "98f0a315c326335b76908b2a0bdce96c949c3927366f6ea4fbb6bf353968e756",
+    "treasury_events.parquet": "59f781a8750252011db85e7723e657bbde113158edaeff3897756ca4568dca5a",
+    "stock_daily.parquet": "8c01dd64de153dc0b6bffd45633087cd8ec86c291ae294c7e166a334fe1d1180"
+  },
+  "stock_audit": {
+    "shares": 0.0,
+    "cash": 9.313225746154785e-10,
+    "claims": 9.094947017729282e-13,
+    "stock": 2.3283064365386963e-10,
+    "fees": 1.4210854715202004e-14,
+    "nav": 1.862645149230957e-09
+  },
+  "ep51_exact": [],
+  "days": 1391
+}

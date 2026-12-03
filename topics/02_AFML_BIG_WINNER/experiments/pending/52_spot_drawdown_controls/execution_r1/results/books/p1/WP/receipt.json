@@ -1,0 +1,42 @@
+{
+  "name": "WP",
+  "phase": 1,
+  "registration": "c7d86f8d7435d8cc5eaca35726b06e6583d25a18b23197cf18dfb6811d99b8c3",
+  "spec": {
+    "budget": "water",
+    "window": 10000,
+    "seats": "top",
+    "label": "实账永久高水位对照"
+  },
+  "dependencies": {
+    "run_controls.py": "8b43b6e09e7be413b45b366e4498cca42b8db6d7b2033f75ea2ccb9f353f11fc",
+    "runtime52.py": "f58b5ec3459715d0af5bf7f93760d37253abc6c82695b6d3ced030349ffcdd16",
+    "signals52.py": "673c6fa6eaf877ad9c87a5e7b7dfdff1789f3fe063b8e7f2ccd79a292dc4760c",
+    "controls52.py": "1288059947cd47eddc0a45e7105b773503b8899e51535520ed4c1f810e3344d1"
+  },
+  "files": {
+    "daily.parquet": "eed8dd0a4f323caf9706a644b4f198f031a7db9b76914198b507429fe7f7848c",
+    "sleeves.parquet": "818a1922415e1503c0d0f1a29dc87b27f337f3e41260e0abbf707d5f52ede59d",
+    "orders.parquet": "f6f0a9c4ad8fec40cfaf39aafb9548f8eb483cfded2ddc1d2b1bfb265cc7972e",
+    "flows.parquet": "3522c85403e1eab9fb19dfa60d08e0db4317b259eb7061de6c277cbc0528036a",
+    "custody.parquet": "a7ff6f916a27f42083e4a06282b78697e905104cf5acd9a499959c4e1351be6e",
+    "actions.parquet": "853ff9bb19a94983f94f85a0ead9ad6b6d0733b0fc7e2b8d89b35c57716d3ade",
+    "transfers.parquet": "47a15de6f9f397f82d12827b36f31c4b4e4b5081d0e52bc4bc57c0b1cffc5e3b",
+    "budgets.parquet": "01e79c482929c0264eb93b240ecb5d04630f6926b51fa7e5be3c8d4b813a6cc8",
+    "selections.parquet": "6d6803957eee1c39de851bfceec9f1c401454a2c7b306c363eb228ae2a42e20a",
+    "corridor.parquet": "72339192932cbec8760b1e60fc7c7b739370872dc1e5c2052e976707187c07de",
+    "caps.parquet": "dc43762cb3631c4873513373e731036315b7cd5384bff532daa838796cf8f8f4",
+    "control.parquet": "da3be5b150a14b95ca7399999bc767cbc864b03c10449a3b6ce099804e08952a",
+    "decisions.parquet": "e5bf5fc5fbefa882b8af3e351c84cfff32933d6f4cfa1233816fcbc302bbae0f"
+  },
+  "stock_audit": {
+    "shares": 0.0,
+    "cash": 9.313225746154785e-10,
+    "claims": 1.3642420526593924e-12,
+    "stock": 2.3283064365386963e-10,
+    "fees": 2.842170943040401e-14,
+    "nav": 1.862645149230957e-09
+  },
+  "ep51_exact": [],
+  "days": 1391
+}

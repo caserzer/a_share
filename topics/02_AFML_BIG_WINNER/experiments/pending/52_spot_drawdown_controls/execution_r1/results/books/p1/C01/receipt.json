@@ -1,0 +1,46 @@
+{
+  "name": "C01",
+  "phase": 1,
+  "registration": "c7d86f8d7435d8cc5eaca35726b06e6583d25a18b23197cf18dfb6811d99b8c3",
+  "spec": {
+    "reference": "band",
+    "label": "双腿固定30/5"
+  },
+  "dependencies": {
+    "run_plain.py": "c3e93068c3ad45edd540b70a46babd48be16e79a31e1aea9684a74beace3497b",
+    "runtime52.py": "f58b5ec3459715d0af5bf7f93760d37253abc6c82695b6d3ced030349ffcdd16"
+  },
+  "files": {
+    "daily.parquet": "1486fcf195e4a5934680789480cc37d9950bccb8a71d817f8ac267eb5805ac6c",
+    "sleeves.parquet": "83a3a2974d11c8a6463dd7f51cf3bb5a32591308e9e4872f660b11e8fa423adb",
+    "orders.parquet": "418ebf4b3e721eb82d0ca7db71515161b50075581e3b7dfb94f989b179d4a072",
+    "flows.parquet": "654151b55a9792d0ec18a061adaa31cb2ad416462f66f05fa1b701f16bedcc0e",
+    "custody.parquet": "a56658813931d63fe0cc18d5ccc27ebd68905df34da93031644d45461dd48908",
+    "actions.parquet": "0e41998310f055354daabaa5067ba249da059f1b9c48585079b915e2be6e7a83",
+    "transfers.parquet": "f974fe45f1bad8f542eaed1eee7ed6c00fcb7dacf5eab1c9a3c22b92826b1378",
+    "budgets.parquet": "c2fc9fcdeff6491464ba43e73d7b4296290f50b33a5e3a8395deba5753ae1e41",
+    "selections.parquet": "8e0d8ae35afbcd6dac31f5bb9d42eb7087b5ae3239c5e559658a9f090ee46640",
+    "corridor.parquet": "5d43b83180ef55cbc85cda5ba4693b4f83f22ebdb04ba3f9db3448d3be1b0ddc"
+  },
+  "stock_audit": {
+    "shares": 0.0,
+    "cash": 9.313225746154785e-10,
+    "claims": 1.1368683772161603e-12,
+    "stock": 2.3283064365386963e-10,
+    "fees": 2.842170943040401e-14,
+    "nav": 3.725290298461914e-09
+  },
+  "ep51_exact": [
+    "daily",
+    "sleeves",
+    "orders",
+    "flows",
+    "custody",
+    "actions",
+    "transfers",
+    "budgets",
+    "selections",
+    "corridor"
+  ],
+  "days": 1391
+}

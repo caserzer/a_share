@@ -1,0 +1,41 @@
+{
+  "name": "VE",
+  "phase": 1,
+  "registration": "c7d86f8d7435d8cc5eaca35726b06e6583d25a18b23197cf18dfb6811d99b8c3",
+  "spec": {
+    "budget": "index_vol",
+    "seats": "spread",
+    "label": "波动预算及分散留席"
+  },
+  "dependencies": {
+    "run_controls.py": "8b43b6e09e7be413b45b366e4498cca42b8db6d7b2033f75ea2ccb9f353f11fc",
+    "runtime52.py": "f58b5ec3459715d0af5bf7f93760d37253abc6c82695b6d3ced030349ffcdd16",
+    "signals52.py": "673c6fa6eaf877ad9c87a5e7b7dfdff1789f3fe063b8e7f2ccd79a292dc4760c",
+    "controls52.py": "1288059947cd47eddc0a45e7105b773503b8899e51535520ed4c1f810e3344d1"
+  },
+  "files": {
+    "daily.parquet": "9ad48ff4aabcfa316af6a18ff8d16384626142201f6ec19c79f96f608465a9cc",
+    "sleeves.parquet": "bf9d54477e6899d6dc0b7b1a21cbe7f6b8b57feff8acd93be52eca66fb031575",
+    "orders.parquet": "7acb8e711cd37e4d5b859d17c265cac94d23c3066f6b9af656cf569a2096f0b0",
+    "flows.parquet": "b32cf0ce66ce03dc583b6b3a90f19948ec3adfd5548c4efd6a40562d754f1f99",
+    "custody.parquet": "ebff91017607d7462f60452ea0c4f7f52512881c84fc3de301996ef057fbf8b3",
+    "actions.parquet": "0f2b7662f75dec95611a4f2ba1d79f0dab7b7e7f249e487195680b03450273ca",
+    "transfers.parquet": "47a15de6f9f397f82d12827b36f31c4b4e4b5081d0e52bc4bc57c0b1cffc5e3b",
+    "budgets.parquet": "4208cc369f377847277dfe4abe20f22ca7bb249c9580cb27f627ad8b3d4d3687",
+    "selections.parquet": "c31aaf395900a1a4f2b280c5310d605e43c537e9ae23d4662929667a86750246",
+    "corridor.parquet": "55d47e7394ebe06c95da4f16592d6bac1addcb88a4c9c305df00af8180765a5f",
+    "caps.parquet": "ddc565b4780d1fff3bb03bcee07fd6d7ad2db02af30cd4cfdc625bd7ab29f471",
+    "control.parquet": "0444b93a5e9e3511d3d7e665d4460055cf530979b2e78d9163974f5ca64074dc",
+    "decisions.parquet": "dfb402d018cb019547fc5247c84814f42db2eae0fb73a1bba06410eafc3e0f6d"
+  },
+  "stock_audit": {
+    "shares": 0.0,
+    "cash": 9.313225746154785e-10,
+    "claims": 9.094947017729282e-13,
+    "stock": 2.3283064365386963e-10,
+    "fees": 2.842170943040401e-14,
+    "nav": 2.7939677238464355e-09
+  },
+  "ep51_exact": [],
+  "days": 1391
+}

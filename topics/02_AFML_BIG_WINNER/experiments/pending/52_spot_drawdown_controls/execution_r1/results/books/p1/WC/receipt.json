@@ -1,0 +1,41 @@
+{
+  "name": "WC",
+  "phase": 1,
+  "registration": "c7d86f8d7435d8cc5eaca35726b06e6583d25a18b23197cf18dfb6811d99b8c3",
+  "spec": {
+    "budget": "core",
+    "seats": "top",
+    "label": "常驻一半股票预算加机动份额"
+  },
+  "dependencies": {
+    "run_controls.py": "8b43b6e09e7be413b45b366e4498cca42b8db6d7b2033f75ea2ccb9f353f11fc",
+    "runtime52.py": "f58b5ec3459715d0af5bf7f93760d37253abc6c82695b6d3ced030349ffcdd16",
+    "signals52.py": "673c6fa6eaf877ad9c87a5e7b7dfdff1789f3fe063b8e7f2ccd79a292dc4760c",
+    "controls52.py": "1288059947cd47eddc0a45e7105b773503b8899e51535520ed4c1f810e3344d1"
+  },
+  "files": {
+    "daily.parquet": "6b7b8233fd08442dd737d1d5ae8eaa2ca6bee7caaedc15fd869920ea8af3a13c",
+    "sleeves.parquet": "129a717a0020166a07c6432267627b751d7d6d09e2f2a9d46ccdd756afa55a79",
+    "orders.parquet": "3c737b92fda341c3e700eb49d5c5959eaa420584599a5699cf0c1536881b5d0e",
+    "flows.parquet": "6b49efb8c212b328d12c0bcc93c7e5e164d47e0ed2eda2da3e70ae93d9007768",
+    "custody.parquet": "5312d666ebdf58c01251862dfed25fcfffa56038cc3b1860c011685cf6cae839",
+    "actions.parquet": "3582247e6882623618413e67a5fa75ebfd1188a2afe9a85a3d0a27fc450d96c9",
+    "transfers.parquet": "47a15de6f9f397f82d12827b36f31c4b4e4b5081d0e52bc4bc57c0b1cffc5e3b",
+    "budgets.parquet": "3291a96df1e71b0a6a147323f9a86ffebd43db9fb0cd79e01af918fe4afea03d",
+    "selections.parquet": "a8c736b0fd8779ff3b4da71d977987dc37bb4cdfe82d690dfd3bdd0d3523e272",
+    "corridor.parquet": "12232d24922b9117fd4ce7ba4fd0726ee94f2e4b779ab000736bbbf48ab4cb7a",
+    "caps.parquet": "b1eafe401bb424915708396d5b32e3bd5b087488cd3b0da68415a1401560fc75",
+    "control.parquet": "408cb0951c3ad89e1a275428ced9d82a2011af6c9c75d8b330c2676a277cc8bf",
+    "decisions.parquet": "df27ce3622883fb21b3f60c22d5a7b1874ef8f209d680f5b707aada1b7ea976f"
+  },
+  "stock_audit": {
+    "shares": 0.0,
+    "cash": 9.313225746154785e-10,
+    "claims": 9.094947017729282e-13,
+    "stock": 2.3283064365386963e-10,
+    "fees": 2.842170943040401e-14,
+    "nav": 2.7939677238464355e-09
+  },
+  "ep51_exact": [],
+  "days": 1391
+}

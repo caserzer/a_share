@@ -1,0 +1,47 @@
+{
+  "name": "P03",
+  "phase": 1,
+  "registration": "c7d86f8d7435d8cc5eaca35726b06e6583d25a18b23197cf18dfb6811d99b8c3",
+  "spec": {
+    "funds": {
+      "518880.SH": 1.0
+    },
+    "label": "动态留现转入黄金ETF"
+  },
+  "dependencies": {
+    "run_parking.py": "8185c772a631426e6665d46f996302206f31c8c365f57018e7e667c50b78a037",
+    "runtime52.py": "f58b5ec3459715d0af5bf7f93760d37253abc6c82695b6d3ced030349ffcdd16",
+    "funds52.py": "514ba6d714d788aa3fecef877149ff74cbc9de082a737e4984c9db49a558b54c",
+    "parking.yaml": "430b9ececd50abc0039fb985b12939d15223b3a0484038b92f8fe88147672f43",
+    "parking-registration.sha256": "f9765846d3c7cbc52e599865d1a6ca07c3b8bc4baf3da19a4764aa9d78ed285e"
+  },
+  "files": {
+    "daily.parquet": "1baf5753a3c9cf6b00c00cc41a4992a8708f470a2d359d1e6d78452cc60f9939",
+    "sleeves.parquet": "496ca8620ffbb1a4b77eed7198552c3e12781de6055c5473df222a54dedb699b",
+    "orders.parquet": "e24215ffec626bfe00bbfc3a42441a1b043ba40a8df0972bb3cbfc6ada194181",
+    "flows.parquet": "7669bcfb3528f5572969ff8a42912e4880f885ebde7d8f09cd9fabcf333a69e2",
+    "custody.parquet": "55790f25b3f71f1cd298b47f6dfcc3f4e0eb34654f3cd214dca9a1b8c7308afe",
+    "actions.parquet": "3947addbe7e5f43a4ba7e34a0ab00020ad4e2468e07c67b3120a13e6c38e3020",
+    "transfers.parquet": "9a76a999aaa13025be58601f1dda6ced43e41f8f3e7514edcd6d33d4c3ce67b7",
+    "budgets.parquet": "edda5b33f01f2ab77167efe819fe89b0d2d56f643c0d518d1164e67647f7dbe8",
+    "selections.parquet": "346f1350c63733f6286b667e61140cce2f138d27f71271182b23dab7bea21876",
+    "corridor.parquet": "93f1ce488d9ac66cae160552eae1237d8fdcd42f7971feff9a6a5378e823f0f1",
+    "treasury.parquet": "93d0e9d85b0d8dd671363eb9019568fde1ae2d739c5bafb1a61752144a852754",
+    "treasury_orders.parquet": "f26fe1070577017ae7b94ed6528948cff234d699cec48bfbc64c153cb765f621",
+    "treasury_positions.parquet": "92326000993b97e1e975043abc002e56eb964b2fd14b5ae75ec0c27b0da31578",
+    "treasury_transfers.parquet": "dbe63659395589694e8fda85295915cb9a3a2325dc58131d2d8f9c803c795469",
+    "treasury_events.parquet": "59f781a8750252011db85e7723e657bbde113158edaeff3897756ca4568dca5a",
+    "stock_daily.parquet": "aab8d06fe3e809d8c9f36f664f91da6e8863633f03188f69f28cbeb38cc99860",
+    "control.parquet": "fa6877cdffd58459b2dc7e2edf18b7e4a5b3c0dcb4896222b85cd20664fd38f6"
+  },
+  "stock_audit": {
+    "shares": 0.0,
+    "cash": 9.313225746154785e-10,
+    "claims": 9.094947017729282e-13,
+    "stock": 4.656612873077393e-10,
+    "fees": 2.842170943040401e-14,
+    "nav": 3.725290298461914e-09
+  },
+  "ep51_exact": [],
+  "days": 1391
+}

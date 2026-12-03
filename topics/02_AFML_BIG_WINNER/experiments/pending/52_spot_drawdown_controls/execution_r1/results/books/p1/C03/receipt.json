@@ -1,0 +1,46 @@
+{
+  "name": "C03",
+  "phase": 1,
+  "registration": "c7d86f8d7435d8cc5eaca35726b06e6583d25a18b23197cf18dfb6811d99b8c3",
+  "spec": {
+    "reference": "ridgecash",
+    "label": "350万Ridge及150万独立现金"
+  },
+  "dependencies": {
+    "run_plain.py": "c3e93068c3ad45edd540b70a46babd48be16e79a31e1aea9684a74beace3497b",
+    "runtime52.py": "f58b5ec3459715d0af5bf7f93760d37253abc6c82695b6d3ced030349ffcdd16"
+  },
+  "files": {
+    "daily.parquet": "ce04a82e6e7a5836a091cb8a2bbbb70793a50efd97fcd6411f327be8fb279525",
+    "sleeves.parquet": "95e7b697eede598efb2f2f243b18c8c57634d5c2b05813b01be8e653d98d1b0f",
+    "orders.parquet": "93093a06862be282727d714bcaf07df2e536418b5903286b6e240c8906783f64",
+    "flows.parquet": "35235682681cf77423c4701598edd551673f5c9d224ba36db7cccf89c31c59e7",
+    "custody.parquet": "7e20356982b0a66bc30bbe28ca08316a1803098a528a981907d313b456d5c50b",
+    "actions.parquet": "0e4703ec8c4775e091815ea71c1eca77aea2f5d3e1e4ae910cab64e2d1d031d4",
+    "transfers.parquet": "47a15de6f9f397f82d12827b36f31c4b4e4b5081d0e52bc4bc57c0b1cffc5e3b",
+    "budgets.parquet": "a0ad00a15f48177c34a41ea1b95b06460c554f1d33f98e48ed855b261d6e6555",
+    "selections.parquet": "82099618f5a0889bf45783eda1c6a0230cb70b2c905f2738de6da169fe0c90d2",
+    "corridor.parquet": "9b585983ae2181063d5f30a51ad189a320a2356f31df714d2c4fe9e3cbd201b7"
+  },
+  "stock_audit": {
+    "shares": 0.0,
+    "cash": 9.313225746154785e-10,
+    "claims": 9.094947017729282e-13,
+    "stock": 2.3283064365386963e-10,
+    "fees": 1.4210854715202004e-14,
+    "nav": 1.862645149230957e-09
+  },
+  "ep51_exact": [
+    "daily",
+    "sleeves",
+    "orders",
+    "flows",
+    "custody",
+    "actions",
+    "transfers",
+    "budgets",
+    "selections",
+    "corridor"
+  ],
+  "days": 1391
+}
