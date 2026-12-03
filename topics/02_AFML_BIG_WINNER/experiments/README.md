@@ -21,6 +21,8 @@ experiment folder.
 
 Current pending experiments:
 
+- [EP51　500 万元 H5 目标仓位、调权带宽与第一段回撤](pending/51_h5_weight_bandwidth_and_drawdown/README.md) 第 1 版已登记，待执行。H5 目标仓位与走廊半宽双轴均从 0 扫至 50。比较固定、周度自动带宽和自然漂移，并用纯 Ridge 排期、同预算 H5 与父账昨收仓位对照追查第一段回撤。[机器配置](pending/51_h5_weight_bandwidth_and_drawdown/config.yaml) · [登记指纹](pending/51_h5_weight_bandwidth_and_drawdown/registration.sha256)
+
 - [EP50 小本金两步自筹执行、日线执行情景与 2,000 万连续双腿前瞻影子协议](pending/50_two_step_execution_and_shadow_book/README.md) 已完成[首轮执行报告](pending/50_two_step_execution_and_shadow_book/execution_r1/REPORT.md)、[后续登记](pending/50_two_step_execution_and_shadow_book/FOLLOWUP_REGISTRATION.md)、[后续 500 万元收盘两步执行报告](pending/50_two_step_execution_and_shadow_book/followup_r1/REPORT.md)与[完整评审](reviews/ep50_and_followup_execution/REVIEW.md)。首轮 200 万元和 500 万元早盘两步的正式状态均为 `blocked_missing_intraday_source`。评审建议降低 200 万元档后续投入的优先级。2,000 万元 P2 前瞻协议已签收。续作 500 万元收盘两步日线代理在漂移和带宽下均通过五项登记门控，主相位终值分别为 985.56 万元和 1,028.11 万元。真实尾盘执行仍待逐券回执验证。
 
 - [EP49 小本金袖浓缩、高价替补与昨收封单执行](pending/49_small_capital_sleeve_concentration/README.md) 已完成[首轮执行报告](pending/49_small_capital_sleeve_concentration/execution_r1/REPORT.md)与[跨实验复评](reviews/ep48_followup_ep49_execution/REVIEW.md)。昨收封单禁回用同场卖款使两档成交率降至约 43% 未过验收；同开盘消融验证 500 万元 C5 浓缩可消除低佣磨损并满足机构账保真度门槛。

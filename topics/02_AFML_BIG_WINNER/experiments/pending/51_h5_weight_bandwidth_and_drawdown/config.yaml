@@ -1,0 +1,207 @@
+experiment:
+  id: EP51
+  revision: 1
+  registered_on: '2026-12-03'
+  timezone: Asia/Shanghai
+  status: registered_pending_execution
+  scope: historical_account_replay
+  protocol: README.md
+  manifest: registration.sha256
+  local_signed_files: [.gitattributes, README.md, config.yaml, code/band51.py, code/accounting51.py, code/verify_registration.py, tests/test_ep51_registration.py, tests/test_ep51_execution_contracts.py]
+  future_delivery: execution_r1
+
+sources:
+  ep50_protocol: ../50_two_step_execution_and_shadow_book/FOLLOWUP_REGISTRATION.md
+  ep50_r1_registration: ../50_two_step_execution_and_shadow_book/registration.sha256
+  ep50_r1_delivery: ../50_two_step_execution_and_shadow_book/execution_r1/delivery.sha256
+  ep50_followup_registration: ../50_two_step_execution_and_shadow_book/revisions/followup/1/registration.sha256
+  ep50_followup_delivery: ../50_two_step_execution_and_shadow_book/followup_r1/delivery.sha256
+  ep50_inputs: ../50_two_step_execution_and_shadow_book/followup_r1/results/F0/input_hashes.csv
+  ep50_contract: ../50_two_step_execution_and_shadow_book/code/registration_contract.py
+  ep50_clock_contract: ../50_two_step_execution_and_shadow_book/code/followup50_contract.py
+  ep50_verifier: ../50_two_step_execution_and_shadow_book/code/verify_followup.py
+  ep50_book: ../50_two_step_execution_and_shadow_book/followup_r1/code/accounts50f.py
+  ep50_issue_event: ../50_two_step_execution_and_shadow_book/followup_r1/code/runtime50f.py
+  ep49_targets_and_clear: ../49_small_capital_sleeve_concentration/execution_r1/code/portfolio49.py
+  ep48_cash_feedback: ../48_ridge_alpha101_liquidity_fusion/execution_r2/code/orders48.py
+  ep47_pooled_lots: ../47_ridge_liquidity_csi300/execution_r2/code/broker47.py
+  ep50_transfers: ../50_two_step_execution_and_shadow_book/execution_r1/code/books50.py
+  ep50_statistics: ../50_two_step_execution_and_shadow_book/followup_r1/code/statistics50f.py
+  daily: ../50_two_step_execution_and_shadow_book/followup_r1/results/daily_accounts.parquet
+  drawdowns: ../50_two_step_execution_and_shadow_book/followup_r1/results/M2/drawdowns.csv
+  attribution: ../50_two_step_execution_and_shadow_book/followup_r1/results/M2/drawdown_attribution.csv
+  corridor: ../50_two_step_execution_and_shadow_book/followup_r1/results/M2/daily_corridor.parquet
+  proxy_band_sleeves_0: ../50_two_step_execution_and_shadow_book/followup_r1/results/books/C_2step_proxy_band_0_base/sleeves.parquet
+  proxy_band_sleeves_1: ../50_two_step_execution_and_shadow_book/followup_r1/results/books/C_2step_proxy_band_1_base/sleeves.parquet
+  transfers: ../50_two_step_execution_and_shadow_book/followup_r1/results/M2/transfer_ledger.parquet
+  parent_5m: ../50_two_step_execution_and_shadow_book/followup_r1/results/F0/M2_liq_5000000_drift_daily.parquet
+  ep48_delivery: ../48_ridge_alpha101_liquidity_fusion/execution_r2/delivery.sha256
+  ep48_corridor: ../48_ridge_alpha101_liquidity_fusion/code/followup_contract.py
+  ep48_old_summary: ../48_ridge_alpha101_liquidity_fusion/return_curves/summary.csv
+  ep48_old_curves: ../48_ridge_alpha101_liquidity_fusion/return_curves/account_curves.parquet
+  ep48_old_native: ../48_ridge_alpha101_liquidity_fusion/execution_r2/results/books/A/5000000/1/daily.parquet
+  universe: ../48_ridge_alpha101_liquidity_fusion/execution_r2/results/F0/universe.parquet
+  ridge_scores: ../47_ridge_liquidity_csi300/execution_r2/results/scores_300.parquet
+  liquidity: ../47_ridge_liquidity_csi300/execution_r2/results/f0_300_daily.parquet
+  h5_scores: ../46_forward_ridge_alpha101_h10/execution_r2/results/scores_h5.parquet
+  symbols: ../49_small_capital_sleeve_concentration/execution_r1/results/symbols.csv
+  ep50_review: ../../reviews/ep50_and_followup_execution/REVIEW.md
+  paired_ir: ../../reviews/ep50_and_followup_execution/recheck.py
+  industry_receipt: ../32_industry_rotation_cycle_observation/outputs/audits/industry_acquisition.json
+  industry_intervals: ../32_industry_rotation_cycle_observation/src/observe.py
+
+account:
+  capital_cny: 5000000
+  span: ['2021-01-11', '2026-10-12']
+  last_ordinary_close: '2026-10-09'
+  session_count: 1391
+  ordinary_closes: 1390
+  ordinary_close_returns: 1389
+  complete_month_return_days: 1373
+  complete_months: ['2021-02', '2026-09', 68]
+  segment_close_windows: [['2021-01-11', '2025-02-28'], ['2025-03-03', '2026-10-09']]
+  common_peak_trough: ['2021-02-19', '2022-04-26']
+  benchmark: H00300.CSI_total_return
+  terminal: eligible_open_actions_then_open_valuation
+  signals: frozen_EP48_common_universe_Ridge78_and_Liq_H5
+  main_clock: C_2step_proxy
+  diagnosis_clocks: [raw_open, C_2step_proxy]
+  broker: EP50_base_single_broker_lots_corporate_actions_and_fees
+  commission_rate: 0.0003
+  minimum_commission_cny: 5
+  cash_yield: 0
+  ridge: {sleeves: 5, holding_days: 10, stride: 2, seats: 15, retention: 'min(N,ceil(1.35*K))'}
+  h5: {sleeves: 5, holding_days: 5, stride: 1, seats: 6, retention: 'min(N,max(6,ceil(0.09*N)))'}
+  single_name_weight_limit: '2/K per sleeve'
+  substitute_and_remainder_topup: false
+  primary_phase: 0
+  reported_phases: [0, 1]
+  reestimate_scores: false
+
+matrix:
+  target_h5_pct: {first: 0, last: 50, step: 1}
+  base_half_width_pp: {first: 0, last: 50, step: 1}
+  realized_weight_cap_at_50pct: false
+  bounds_pct: ['max(0, target - effective_width)', 'min(100, target + effective_width)']
+  trigger: inclusive_boundaries_except_zero_rounded_deviation
+  target_zero: funded_Ridge_only_no_H5_orders_or_transfers
+  width_zero: check_deviation_at_every_ordinary_close
+  policies: [drift, fixed, adaptive]
+  initial_leg_capital: actual_target_split_in_cents_equal_per_sleeve
+  transfer_state: EP48_evaluate_corridor_close_and_EP50_concentrated_book_tranches
+  corridor_cents: sum_float64_sleeve_wealth_in_sleeve_id_order_per_leg_then_round_half_even
+  corridor_total_cents: ridge_cents_plus_h5_cents
+  alias_policy: only_pure_Ridge_all_policies_and_adaptive_zero_width_to_fixed_zero
+  nominal_rows: {drift: 102, fixed: 5202, adaptive: 5202, total: 10506}
+  canonical_grid_accounts: 10202
+
+adaptive:
+  common_reference_book: C_2step_proxy_drift_0_base
+  input: ordinary_close_h5_net_return_minus_ridge_net_return_from_zero_flow_legs
+  asof: last_ordinary_exchange_close_before_first_session_of_local_week
+  cadence: exchange_week_Monday_to_Sunday
+  short_sessions: 20
+  long_sessions: 120
+  std_ddof: 1
+  width_pp: 'min(50, base_width_pp * sigma20 / sigma120)'
+  warmup_and_zero_long_variance_multiplier: 1
+  missing_observation_after_warmup: block_affected_calculation
+  carry_pending_instruction_across_width_updates: true
+  primary_cell: {target_pct: 30, base_width_pp: 5, phase: 0}
+  common_reference_for_both_phases: true
+  frequency_control:
+    accounts: 2
+    target_pct: 30
+    comparison: adaptive_base_width_5
+    initial_width_pp: 5
+    update: first_session_of_year_using_previous_complete_calendar_year
+    calibration: fixed_0_to_50_same_phase_uninterrupted_shadow_accounts
+    tie_order: [abs_trigger_day_count_gap, abs_withheld_turnover_gap, abs_width_minus_5, smaller_width]
+    trigger_days: ordinary_close_new_instruction_EP50_issue_event
+    turnover: sum_daily_newly_withheld_cny_over_own_previous_ordinary_close_nav
+    first_denominator: own_initial_capital_then_continuous_across_year_boundaries
+    carry_own_positions_cash_and_unfinished_directives: true
+
+diagnostics:
+  D1:
+    budget_cny: {ridge: 5000000, h5: 0, reserve: 0}
+    sleeves_and_phases: {10: [0], 5: [0, 1]}
+    ridge_seat_rules: [pool_div_10, '15']
+    retention: 'min(N,ceil(1.35*K))'
+    clocks: [raw_open, C_2step_proxy]
+    nominal: 12
+  D2:
+    layout: EP50_5_plus_5
+    budget_legs_and_locked_cash_cny:
+      R500: [5000000, 0, 0]
+      R350_cash150: [3500000, 0, 1500000]
+      R350_H150: [3500000, 1500000, 0]
+    policy: drift
+    nominal: 12
+  D3:
+    apply_to: unique_D1_and_D2_accounts
+    controls_each_capped_and_uncapped: 20
+    reference: M2_liq_5000000_drift
+    cap_weight: parent_previous_ordinary_close_stock_value_over_nav
+    first_reference: {stock_cny: 0, nav_cny: 5000000}
+    limit_cents: floor_candidate_freeze_nav_cents_times_parent_prev_stock_cents_over_parent_prev_nav_cents
+    limit_input_rounding: round_each_whole_fund_CNY_aggregate_to_cents_half_even
+    freeze_nav: {raw_open: before_pooled_open_clearing, C_2step_proxy: after_confirmed_sales_before_buy_freeze}
+    inventory: listed_plus_pending_at_same_clock_mark
+    raw_open_sells: all_original_negative_targets_including_retained_reductions_capped_at_signal_and_current_listed
+    raw_open_buy_basis: native_post_cash_feedback_tradable_positive_float_intents
+    raw_open_test: final_account_stock_at_frozen_open_after_single_pool_clearing
+    proxy_buy_basis: native_quoted_2K_and_confirmed_cash_funded_step2_orders
+    proxy_identity_test: retained_plus_all_native_orders_at_frozen_close_mark_within_limit
+    proxy_binding_test: protected_principal_within_headroom_and_sleeve_reserves_within_confirmed_cash
+    search_scale_pct: {first: 100, last: 0, step: -1}
+    identity: return_native_clearing_or_frozen_orders_when_native_stock_within_limit
+    breach: zero_buys_if_sell_only_retained_stock_still_exceeds_limit_report_passive_excess
+    original_fill_denominator: original_uncapped_plan_including_unfunded_and_unquotable_demand
+    audit: [limit_cents, scale_pct, eligible_buy_principal_cents, selected_buy_principal_cents, native_stock_cents, selected_stock_cents, passive_excess_cents, unused_cents, raw_preview_and_final_sold_by_security, actual_exposure_gap]
+  industry:
+    levels: [SW2021_L2, SW2021_L3]
+    quality: Historical-proxy
+    membership_cache_relative_to_home: .cache/a_share/ep32/industry_v1/members.parquet
+    checksum_from: industry_receipt
+    boundary: in_date_strictly_before_day_and_out_date_missing_or_strictly_after_day
+    missing_or_ambiguous: UNKNOWN_kept_in_full_pnl
+
+historical_anchors:
+  ep48_5m_A_seg1_mdd_pct: 21.65
+  ep50_5m_parent_seg1_mdd_pct: 20.48
+  ep50_20m_parent_seg1_mdd_pct: 24.80
+  raw_open_seg1_mdd_pct: [24.72, 26.31]
+  proxy_seg1_mdd_pct: [25.00, 26.27]
+  first_proxy_band_trigger: ['2023-05-05', '2023-04-27']
+  first_proxy_band_withholding: ['2023-05-08', '2023-04-28']
+  first_proxy_band_instruction_cents: [27913618, 26499035]
+  proxy_band_new_instruction_days: [6, 5]
+  proxy_band_outside_days: [20, 18]
+  proxy_band_withholding_days: [55, 62]
+  phase0_proxy_minus_5m_parent_common_pp: {total: 4.52, ridge: 3.58, h5: 0.93, ridge_rate: 3.48, ridge_weight: 0.10}
+
+evaluation:
+  primary_questions: [current_layout_pure_Ridge_MDD, extra_drawdown_remaining_after_lagged_cap, adaptive_minus_fixed_net_increment_at_30_5]
+  primary_monthly_contrasts: [adaptive_minus_fixed, adaptive_minus_drift, fixed_minus_drift]
+  intervals: {method: paired_moving_blocks_within_complete_months, block_months: 3, draws: 10000, seed: 4601, confidence: 0.95}
+  sensitivity: {segment_month_counts: [49, 19], drop_best_positive_month_counts: [3, 6]}
+  screen: historical_sensitivity_and_tradeoffs_only
+  absolute_mdd: actual_initial_capital_then_ordinary_closes_then_terminal_eligible_open
+  full_absolute_valuation_count: 1392
+  segmented_mdd: ordinary_closes_only
+  relative_mdd: positive_depth_fund_NAV_divided_by_benchmark_on_common_closes
+  attribution:
+    buckets: [ridge, h5, reserve]
+    pnl: closing_balance_minus_opening_balance_minus_internal_net_inflows
+    window_base: each_accounts_own_opening_fund_nav
+    daily_weight: previous_leg_balance_over_own_window_opening_fund_nav
+    both_funded: symmetric_rate_and_weight_effects
+    zero_opening_capital: own_return_missing_zero_rate_effect_assign_funded_side_to_weight
+    intraperiod_funding: disclose_zero_opening_legs_actual_pnl_as_separate_residual
+    return_gap: candidate_minus_reference
+    extra_depth: negative_of_common_window_return_gap
+  share_error_allowed: 0
+  currency_error_strictly_below_cny: 0.005
+  expected_outputs: [run_register, weekly_widths, grid_metrics, paired_contrasts, equity_curves, drawdowns, exposure_gaps, security_attribution, industry_attribution, rotation_attribution, accounting_audit, report, delivery_manifest]
+  live_status: blocked_missing_intraday_execution_evidence
