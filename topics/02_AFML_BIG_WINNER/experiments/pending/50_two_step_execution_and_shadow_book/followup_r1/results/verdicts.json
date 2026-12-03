@@ -1,0 +1,71 @@
+{
+  "drift": {
+    "daily_proxy_verdict": "pass_daily_proxy_gates",
+    "inputs": {
+      "rebalance_mode": "drift",
+      "parent_5m_continuous_ok": true,
+      "self_financing_ok": true,
+      "strict_accounting_ok": true,
+      "phase_fill_rates": {
+        "0": 0.9382560475276245,
+        "1": 0.9337264901860083
+      },
+      "phase_mean_cash": {
+        "0": 0.06141165414793318,
+        "1": 0.06319064480474021
+      },
+      "phase_min_comm_rates": {
+        "0": 0.04852863302821696,
+        "1": 0.05039093187684711
+      },
+      "phase_active_irs": {
+        "0": 1.3642507432072375,
+        "1": 1.293436496310639
+      },
+      "phase_realized_betas": {
+        "0": 0.8064345612951719,
+        "1": 0.8181058608521077
+      },
+      "paired_68m_mean_vs_5m_m2_liq_bp": 21.316603171872888,
+      "same_mode_5m_m2_liq_active_ir": 1.2610830763596066,
+      "paired_68m_mean_vs_20m_bp": 14.368904816889152,
+      "ci95_lower_68m_vs_20m_bp": -12.380364129619332,
+      "same_mode_20m_realized_beta": 0.8310015962434355
+    }
+  },
+  "band": {
+    "daily_proxy_verdict": "pass_daily_proxy_gates",
+    "inputs": {
+      "rebalance_mode": "band",
+      "parent_5m_continuous_ok": true,
+      "self_financing_ok": true,
+      "strict_accounting_ok": true,
+      "phase_fill_rates": {
+        "0": 0.9410489627423366,
+        "1": 0.9366730381193216
+      },
+      "phase_mean_cash": {
+        "0": 0.06177702610971233,
+        "1": 0.06402660850660102
+      },
+      "phase_min_comm_rates": {
+        "0": 0.05028860301052552,
+        "1": 0.05104746256394936
+      },
+      "phase_active_irs": {
+        "0": 1.4797475938993119,
+        "1": 1.4412450482996966
+      },
+      "phase_realized_betas": {
+        "0": 0.8197222316658886,
+        "1": 0.82716108209919
+      },
+      "paired_68m_mean_vs_5m_m2_liq_bp": 23.80063360686958,
+      "same_mode_5m_m2_liq_active_ir": 1.3490643114534524,
+      "paired_68m_mean_vs_20m_bp": 17.769200663725112,
+      "ci95_lower_68m_vs_20m_bp": -8.4938355462075,
+      "same_mode_20m_realized_beta": 0.8346383975347368
+    }
+  },
+  "intraday_execution": "blocked_missing_intraday_execution_evidence"
+}

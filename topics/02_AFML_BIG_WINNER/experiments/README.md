@@ -17,9 +17,13 @@ Each experiment folder owns:
 Reusable code belongs in top-level `src/afml_big_winner/`, not inside an
 experiment folder.
 
-跨阶段研究报告：[EP40–EP45 选股实验复盘、经验与后续研究优先级](reviews/ep40_ep45/REPORT.md) · [完整报告与附录 PDF](reviews/ep40_ep45/EP40-EP45_研究复盘.pdf) · [EP48 执行结果评审与后续方向评估](reviews/ep48_post_execution/REVIEW.md)。
+跨阶段研究报告：[EP40–EP45 选股实验复盘、经验与后续研究优先级](reviews/ep40_ep45/REPORT.md) · [完整报告与附录 PDF](reviews/ep40_ep45/EP40-EP45_研究复盘.pdf) · [EP48 执行结果评审与后续方向评估](reviews/ep48_post_execution/REVIEW.md) · [EP48 后续与 EP49 复评](reviews/ep48_followup_ep49_execution/REVIEW.md) · [EP50 与 EP50 后续实验完整评审](reviews/ep50_and_followup_execution/REVIEW.md)。
 
 Current pending experiments:
+
+- [EP50 小本金两步自筹执行、日线执行情景与 2,000 万连续双腿前瞻影子协议](pending/50_two_step_execution_and_shadow_book/README.md) 已完成[首轮执行报告](pending/50_two_step_execution_and_shadow_book/execution_r1/REPORT.md)、[后续登记](pending/50_two_step_execution_and_shadow_book/FOLLOWUP_REGISTRATION.md)、[后续 500 万元收盘两步执行报告](pending/50_two_step_execution_and_shadow_book/followup_r1/REPORT.md)与[完整评审](reviews/ep50_and_followup_execution/REVIEW.md)。首轮 200 万元和 500 万元早盘两步的正式状态均为 `blocked_missing_intraday_source`。评审建议降低 200 万元档后续投入的优先级。2,000 万元 P2 前瞻协议已签收。续作 500 万元收盘两步日线代理在漂移和带宽下均通过五项登记门控，主相位终值分别为 985.56 万元和 1,028.11 万元。真实尾盘执行仍待逐券回执验证。
+
+- [EP49 小本金袖浓缩、高价替补与昨收封单执行](pending/49_small_capital_sleeve_concentration/README.md) 已完成[首轮执行报告](pending/49_small_capital_sleeve_concentration/execution_r1/REPORT.md)与[跨实验复评](reviews/ep48_followup_ep49_execution/REVIEW.md)。昨收封单禁回用同场卖款使两档成交率降至约 43% 未过验收；同开盘消融验证 500 万元 C5 浓缩可消除低佣磨损并满足机构账保真度门槛。
 
 - [EP48 剔除 Alpha101 高非流动性头部股与 Ridge78 单账融合](pending/48_ridge_alpha101_liquidity_fusion/README.md) 已完成[第 2 版历史执行报告](pending/48_ridge_alpha101_liquidity_fusion/execution_r2/REPORT.md)与[结项评审](reviews/ep48_post_execution/REVIEW.md)。2,000 万元单账 B 相对双腿 M2 的 67 月费后差为 −1.41 bp/月（95% 区间 [−21.08, +15.01]），未过非劣提名门槛。相对线性融合改善 +25.50 bp/月；500 万元 B 两段的全计划成交率为 86.17%、85.81%。[修订说明](pending/48_ridge_alpha101_liquidity_fusion/REVISION_2.md) · [执行记录](pending/48_ridge_alpha101_liquidity_fusion/execution_r2/results/run_register.csv)
 

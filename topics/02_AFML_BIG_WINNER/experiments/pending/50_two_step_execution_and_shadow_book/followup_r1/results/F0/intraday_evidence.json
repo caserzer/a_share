@@ -1,0 +1,296 @@
+{
+  "registered_intraday_status": "blocked_missing_intraday_execution_evidence",
+  "registered_requirements": [
+    "ordered_sell_order_and_fill",
+    "confirmed_sleeve_cash_asof",
+    "later_prebuy_quote",
+    "buy_submission_and_fill_or_cancellation"
+  ],
+  "registered_sources_examined": [
+    {
+      "source": "ep50_r1_accounts_csv",
+      "path": "execution_r1/results/accounts.csv",
+      "fields": [
+        "capital",
+        "spec",
+        "clock",
+        "phase",
+        "segment",
+        "variant",
+        "days",
+        "end_nav",
+        "net",
+        "fill",
+        "mean_cash",
+        "min_rate",
+        "trades",
+        "fees",
+        "buy",
+        "sell",
+        "IR",
+        "beta",
+        "TE"
+      ]
+    },
+    {
+      "source": "ep50_r1_risk_all_csv",
+      "path": "execution_r1/results/risk_all.csv",
+      "fields": [
+        "capital",
+        "spec",
+        "clock",
+        "phase",
+        "variant",
+        "IR",
+        "beta",
+        "TE"
+      ]
+    },
+    {
+      "source": "ep50_r1_paired_csv",
+      "path": "execution_r1/results/paired_statistics.csv",
+      "fields": [
+        "capital",
+        "phase",
+        "comparison",
+        "stage",
+        "n",
+        "bp",
+        "lower",
+        "upper",
+        "drop3",
+        "dropped"
+      ]
+    },
+    {
+      "source": "ep50_r1_verdicts_json",
+      "path": "execution_r1/results/verdicts.json",
+      "fields": [
+        "2000000",
+        "5000000"
+      ]
+    },
+    {
+      "source": "ep50_r1_p2_acceptance",
+      "path": "execution_r1/results/P2/acceptance.json",
+      "fields": [
+        "accepted_at",
+        "registration_sha256"
+      ]
+    },
+    {
+      "source": "ep50_r1_p2_historical_csv",
+      "path": "execution_r1/results/P2/historical_summary.csv",
+      "fields": [
+        "book",
+        "days",
+        "end_nav",
+        "net",
+        "fees",
+        "IR",
+        "beta",
+        "TE"
+      ]
+    },
+    {
+      "source": "seg1_drawdowns",
+      "path": "segment1_drawdown_review/drawdowns.csv",
+      "fields": [
+        "book",
+        "mdd_pct",
+        "peak",
+        "trough",
+        "recovery",
+        "anchor_same_dates_pct",
+        "benchmark_same_dates_pct",
+        "extra_depth_pp"
+      ]
+    },
+    {
+      "source": "seg1_leg_gap",
+      "path": "segment1_drawdown_review/leg_gap_decomposition.csv",
+      "fields": [
+        "leg",
+        "unit_return_effect_pp",
+        "weight_drift_effect_pp",
+        "net_difference_pp"
+      ]
+    },
+    {
+      "source": "ep49_5m_seg1_daily",
+      "path": "../49_small_capital_sleeve_concentration/execution_r1/results/books/M2_liq/5000000/1/daily.parquet",
+      "fields": [
+        "i",
+        "date",
+        "nav",
+        "cash",
+        "receivable",
+        "stock_value",
+        "positions",
+        "fee",
+        "buy",
+        "sell",
+        "plan",
+        "tradable",
+        "matched",
+        "cash_trim",
+        "lot_difference",
+        "off_plan",
+        "trades",
+        "min_triggers",
+        "unpriced",
+        "gross_pnl"
+      ]
+    },
+    {
+      "source": "ep48_universe",
+      "path": "../48_ridge_alpha101_liquidity_fusion/execution_r2/results/F0/universe.parquet",
+      "fields": [
+        "signal_date",
+        "instrument",
+        "entry_idx",
+        "A",
+        "score",
+        "amihud20_raw",
+        "adv20_raw",
+        "r",
+        "q",
+        "N",
+        "n_ami",
+        "rank_ami",
+        "ami_ok",
+        "n_adv",
+        "rank_adv",
+        "adv_ok",
+        "stratum"
+      ]
+    },
+    {
+      "source": "ep48f_20m_drift_daily",
+      "path": "../48_ridge_alpha101_liquidity_fusion/followup_r1/results/R1_2/M2_liq_drift/daily.parquet",
+      "fields": [
+        "i",
+        "date",
+        "nav",
+        "prior_nav",
+        "cash",
+        "stock_value",
+        "receivable",
+        "ridge_nav",
+        "fee",
+        "buy",
+        "sell",
+        "gross_pnl",
+        "earmarked",
+        "remaining_cents"
+      ]
+    },
+    {
+      "source": "ep48f_20m_band_daily",
+      "path": "../48_ridge_alpha101_liquidity_fusion/followup_r1/results/R1_2/M2_liq_band/daily.parquet",
+      "fields": [
+        "i",
+        "date",
+        "nav",
+        "prior_nav",
+        "cash",
+        "stock_value",
+        "receivable",
+        "ridge_nav",
+        "fee",
+        "buy",
+        "sell",
+        "gross_pnl",
+        "earmarked",
+        "remaining_cents"
+      ]
+    },
+    {
+      "source": "frozen_ridge_scores",
+      "path": "../47_ridge_liquidity_csi300/execution_r2/results/scores_300.parquet",
+      "fields": [
+        "signal_date",
+        "instrument",
+        "entry_idx",
+        "h10",
+        "m10",
+        "mom20",
+        "ret_lag0",
+        "turnover_rel20",
+        "amihud20",
+        "A",
+        "B",
+        "B_raw",
+        "A_level"
+      ]
+    },
+    {
+      "source": "frozen_f0_liquidity",
+      "path": "../47_ridge_liquidity_csi300/execution_r2/results/f0_300_daily.parquet",
+      "fields": [
+        "signal_date",
+        "instrument",
+        "amount_sd20_raw",
+        "turnover_sd20_raw",
+        "amihud20_raw",
+        "adv20_raw",
+        "turnover_mean20_raw",
+        "free_cap",
+        "turnover_sd20_free",
+        "suspended",
+        "missing_quote",
+        "confirmed_zero",
+        "missing_action_return",
+        "n_amount",
+        "n_turn",
+        "n_return",
+        "amount_sd20",
+        "turnover_sd20",
+        "amihud20",
+        "adv20_rank",
+        "turnover_mean20_rank"
+      ]
+    },
+    {
+      "source": "frozen_h5_scores",
+      "path": "../46_forward_ridge_alpha101_h10/execution_r2/results/scores_h5.parquet",
+      "fields": [
+        "signal_date",
+        "instrument",
+        "entry_idx",
+        "score"
+      ]
+    },
+    {
+      "source": "frozen_symbols",
+      "path": "../49_small_capital_sleeve_concentration/execution_r1/results/symbols.csv",
+      "fields": [
+        "j",
+        "instrument"
+      ]
+    },
+    {
+      "source": "stock_master",
+      "path": "../46_forward_ridge_alpha101_h10/followup_v2/results/sources/stock_basic.parquet",
+      "fields": [
+        "ts_code",
+        "market",
+        "list_date",
+        "delist_date",
+        "instrument"
+      ]
+    }
+  ],
+  "sealed_prior_parquet_catalog_counts": {
+    "/home/xiaolv/code/a_share/topics": 38780,
+    "/home/xiaolv/.cache/a_share": 190797,
+    "/home/xiaolv/code/golden_loop_artifacts": 0,
+    "/home/xiaolv/code/a_share_explore": 11
+  },
+  "prior_candidates": [],
+  "evidence_basis": "Registered inputs include daily prices, limits, simulated orders and an acceptance receipt. No registered broker sell fill, cash confirmation, later buy quote, and buy submission/fill chain was supplied.",
+  "registered_tail_receipt_chains": 0,
+  "submission_to_broker": false,
+  "registration_sha256": "750a14b28122095d3658aff3c5a007cc4d4cd4734cfd29f6c50fcaf59c68c3d5",
+  "execution_source_git_head": "37393d3cc7632dd05fd80f6ba8907404c46f5cf6"
+}
