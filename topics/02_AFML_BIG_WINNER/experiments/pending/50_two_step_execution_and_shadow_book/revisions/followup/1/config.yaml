@@ -1,0 +1,328 @@
+experiment:
+  id: EP50
+  series: followup
+  revision: 1
+  registered_on: '2026-12-03'
+  timezone: Asia/Shanghai
+  status: registered_pending_execution
+  role: 5m_continuous_daily_close_execution_and_timing_contrasts
+  protocol: FOLLOWUP_REGISTRATION.md
+  fingerprint: revisions/followup/1/registration.sha256
+  verifier: code/verify_followup.py
+  contract_module: code/followup50_contract.py
+  contract_tests: tests/test_followup_registration.py
+  parent_manifest: registration.sha256
+  parent_delivery_manifest: execution_r1/delivery.sha256
+  output_root: followup_r1/results
+
+governance_and_scope:
+  refit_models: false
+  alters_ep48_or_ep49_verdicts: false
+  alters_ep50_v1_verdicts: false
+  alters_p2_shadow_acceptance_receipt: false
+  tier_disposition:
+    2000000:
+      status: outside_followup_scope
+      sealed_primary_verdict: blocked_missing_intraday_source
+      sealed_basis:
+        - ep49_m2_liq_min_comm_rate_99_41pct_and_cash_27_48pct
+        - ep50_m1_2_5sleeve_schedules_fail_90pct_fill_gate_86_95_to_89_51pct
+        - ep50_c2_sub_phase_span_27_92_to_32_94pp_seg1_mdd_minus_32_52pct_and_20m_ci95_lower_minus_41_80bp_in_raw_open
+    5000000:
+      status: active_target_tier
+      schedule: C5_scaled_nosub
+  evaluation_horizon_policy:
+    independent_segment_restarts_in_primary: false
+    unified_continuous_horizon: true
+    continuous_span: ['2021-01-11', '2026-10-12']
+    continuous_expected_sessions: 1391
+    ordinary_close_return_sessions: 1390
+    last_ordinary_close: '2026-10-09'
+    terminal_open_valuation_session: '2026-10-12'
+    complete_months: 68
+  rebalance_experimental_factors: [drift, band]
+  intraday_minute_tick_data_status: blocked_missing_intraday_execution_evidence
+
+motivation:
+  sealed_ep50_r1_facts:
+    primary_v1_verdicts: {2000000: blocked_missing_intraday_source, 5000000: blocked_missing_intraday_source}
+    ep50_5m_continuous_phase0_drift:
+      raw_open: {end_nav_CNY: 10316542.32, net: 1.063308, fill: 0.945311, mean_cash: 0.058781, min_comm: 0.091032, active_ir: 1.462465}
+      D_close: {end_nav_CNY: 8266150.02, net: 0.653230, fill: 0.915722, mean_cash: 0.092056, min_comm: 0.048384, active_ir: 1.003574}
+      D_nextopen: {end_nav_CNY: 8759813.02, net: 0.751963, fill: 0.928912, mean_cash: 0.155672, min_comm: 0.049872, active_ir: 1.110405}
+    ep50_20m_p2_continuous_1391:
+      knn_band: {end_nav_CNY: 36638892.07, net: 0.831945, active_ir: 1.506116, beta: 0.834638, te: 0.082343}
+      knn_drift: {end_nav_CNY: 35880151.90, net: 0.794008, active_ir: 1.432422, beta: 0.831002, te: 0.083941}
+      staticQ_band: {end_nav_CNY: 34040845.38, net: 0.702042, active_ir: 1.278862, beta: 0.834750, te: 0.086953}
+    seg1_mdd_signed_pct: {EP49_20m_M2_liq: -24.80, 2000000_raw_open_p0: -32.52, 5000000_raw_open_p0: -24.72, 5000000_D_close_p0: -23.15, 5000000_D_nextopen_p0: -24.19}
+    seg1_2m_minus_20m_leg_contribution_pp: {ridge: -5.65, h5: -2.07}
+    sale_proceeds_reuse_m1_1_5m_bp_per_month: 46.27
+    raw_open_minus_d_close_5m_67m_bp_per_month: 35.94
+    knn_band_minus_drift_20m_68m_bp_per_month: 3.10
+  target_questions:
+    - measure_why_5m_tier_is_sensitive_to_execution_timing_across_ridge_and_h5_legs
+    - evaluate_symmetric_close_two_step_self_financing_with_close_reference_and_prefunded_open_reference_over_1391_sessions
+    - compare_band_65_75_vs_natural_drift_across_full_continuous_68_month_span
+
+sources:
+  ep50_v1_protocol: README.md
+  ep50_v1_config: config.yaml
+  ep50_v1_manifest: registration.sha256
+  ep50_v1_contract: code/registration_contract.py
+  ep50_v1_verifier: code/verify_registration.py
+  ep50_r1_report: execution_r1/REPORT.md
+  ep50_r1_delivery: execution_r1/delivery.sha256
+  ep50_r1_accounts_csv: execution_r1/results/accounts.csv
+  ep50_r1_risk_all_csv: execution_r1/results/risk_all.csv
+  ep50_r1_paired_csv: execution_r1/results/paired_statistics.csv
+  ep50_r1_verdicts_json: execution_r1/results/verdicts.json
+  ep50_r1_p2_acceptance: execution_r1/results/P2/acceptance.json
+  ep50_r1_p2_historical_csv: execution_r1/results/P2/historical_summary.csv
+  seg1_drawdowns: segment1_drawdown_review/drawdowns.csv
+  seg1_leg_gap: segment1_drawdown_review/leg_gap_decomposition.csv
+  ep50_r1_books_code: execution_r1/code/books50.py
+  ep49_report: ../49_small_capital_sleeve_concentration/execution_r1/REPORT.md
+  ep49_delivery: ../49_small_capital_sleeve_concentration/execution_r1/delivery.sha256
+  ep49_5m_seg1_daily: ../49_small_capital_sleeve_concentration/execution_r1/results/books/M2_liq/5000000/1/daily.parquet
+  ep48_universe: ../48_ridge_alpha101_liquidity_fusion/execution_r2/results/F0/universe.parquet
+  ep48f_delivery: ../48_ridge_alpha101_liquidity_fusion/followup_r1/delivery.sha256
+  ep48f_corridor_contract: ../48_ridge_alpha101_liquidity_fusion/code/followup_contract.py
+  ep48f_state_books_code: ../48_ridge_alpha101_liquidity_fusion/followup_r1/code/state_books.py
+  ep48f_20m_drift_daily: ../48_ridge_alpha101_liquidity_fusion/followup_r1/results/R1_2/M2_liq_drift/daily.parquet
+  ep48f_20m_band_daily: ../48_ridge_alpha101_liquidity_fusion/followup_r1/results/R1_2/M2_liq_band/daily.parquet
+  ep47_broker_code: ../47_ridge_liquidity_csi300/execution_r2/code/broker47.py
+  frozen_ridge_scores: ../47_ridge_liquidity_csi300/execution_r2/results/scores_300.parquet
+  frozen_f0_liquidity: ../47_ridge_liquidity_csi300/execution_r2/results/f0_300_daily.parquet
+  frozen_h5_scores: ../46_forward_ridge_alpha101_h10/execution_r2/results/scores_h5.parquet
+  frozen_symbols: ../49_small_capital_sleeve_concentration/execution_r1/results/symbols.csv
+  stock_master: ../46_forward_ridge_alpha101_h10/followup_v2/results/sources/stock_basic.parquet
+
+clock:
+  continuous_span: ['2021-01-11', '2026-10-12']
+  continuous_expected_sessions: 1391
+  ordinary_close_sessions: 1390
+  complete_months: 68
+  score_at: signal_close_t
+  ridge_hold_sessions: 10
+  h5_hold_sessions: 5
+  close_benchmark: H00300.CSI_total_return
+  cash_yield: 0
+  last_ordinary_close: '2026-10-09'
+  terminal_cutoff: after_eligible_open_fills_before_any_close_activity
+  terminal_price: open_only
+  terminal_close_due: carry_listed_and_pending_mark_at_open_report_unsatisfied_by_sleeve_security
+  entry_when_due_on_terminal: allowed_before_cutoff
+  entry_when_due_after_terminal: suppressed
+  terminal_close_orders_fees_turnover_fill_denominator: excluded
+  complete_month_labels: ['2021-02', '2026-09']
+
+F0_CONT:
+  F0_1_manifest_gate:
+    verify_manifests:
+      - registration.sha256
+      - execution_r1/delivery.sha256
+      - revisions/followup/1/registration.sha256
+  F0_2_parent_5m_continuous_books:
+    capital_CNY: 5000000
+    arm: M2_liq
+    layout: {ridge_sleeves: 10, ridge_seats: 'N // 10', h5_sleeves: 5, h5_seats: 10}
+    rebalance_modes: [drift, band]
+    same_end_drift_segment: {sessions: 1001, from: '2021-01-11', through_terminal_open: '2025-03-03'}
+    seg1_ordinary_prefix_sessions: 991
+    seg1_ordinary_prefix_through: '2025-02-17'
+    seg1_winddown_sessions: ['2025-02-18', '2025-02-19', '2025-02-20', '2025-02-21', '2025-02-24', '2025-02-25', '2025-02-26', '2025-02-27', '2025-02-28']
+    seg1_winddown_audit: daily_continuous_minus_segment_fields_buy_sell_and_rolls_due_after_segment_end
+    parity_fields_20m: [nav, cash, stock_value, receivable, ridge_nav, fee, buy, sell, earmarked]
+    parity_fields_5m: [nav, cash, receivable, stock_value, fee]
+    initial_cash_per_sleeve_CNY: {ridge: 350000, h5: 300000}
+    custody_by_mode: {engine_sleeves: sleeves, engine_holdings: positions, independent_event_journal: events}
+    event_kinds: [trade, share_entitlement, listing, conversion, dividend_entitlement, dividend_payment, transfer_out, earmark_in, release]
+    holdings_key: [i, sleeve, j]
+    sleeve_key: [i, sleeve]
+    valuation_source: ep48_parent_market_close_or_terminal_open
+    reconciliation_gate:
+      engine_20m_parity_abs_tolerance_CNY: 1.0e-6
+      amount_abs_error_strictly_below_CNY: 0.005
+      share_reconstruction_abs_error: 0
+      sleeve_cash_nonnegative: true
+      parent_float_roundoff_CNY: 1.0e-7
+
+L1_C:
+  role: 5m_continuous_daily_close_two_step_execution_matrix
+  capital_CNY: 5000000
+  schedule_id: C5_scaled_nosub
+  schedule_spec:
+    leg_weights: [0.70, 0.30]
+    initial_sleeve_cash_CNY: {ridge_5_sleeves_each: 700000, h5_5_sleeves_each: 300000}
+    enable_sub: false
+    topup_enabled: false
+    single_name_cap_formula: '2.0 / K'
+    ridge: {sleeves: 5, hold_sessions: 10, rotation_stride: 2, seats_K: 15, keep_bound: 'min(N, 21)'}
+    h5_liq: {sleeves: 5, hold_sessions: 5, rotation_stride: 1, seats_K: 6, keep_bound: 'min(N, max(6, (15 * 6 * N + 999) // 1000))'}
+    all_phases: [0, 1]
+    primary_phase: 0
+  rebalance_modes:
+    drift: {policy: natural_drift}
+    band: {policy: band_65_75_to_70, lower_trigger_le: 0.65, upper_trigger_ge: 0.75, target_ridge_share: 0.70}
+  predesignated_primary_clock: C_2step_proxy
+  prefunded_open_reference_clock: C_2step_strict
+  primary_book_count: 20
+  original_plan:
+    key_within_book: [session, side, security]
+    ratio: sum_filled_at_reference_over_sum_original_at_same_reference
+    buy: positive_seat_shortfall_before_limits_lots_funding_or_tradability
+    sell: expiring_unretained_listed_shares_at_signal_close_reference
+    missing_limit_with_reference: keep_plan_zero_fill
+    missing_plan_reference_or_zero_denominator: unevaluable
+    sell_obligations: frozen_at_signal_close_capped_by_available_inventory_only_on_submission
+  terminal_cutoff: clock.terminal_cutoff
+  clocks:
+    C_2step_proxy:
+      role: primary_daily_close_proxy
+      proxy_disclosure: same_final_close_for_sale_sizing_and_fill_no_last_minutes_quote_path
+      step1_sell: session_e_daily_close_when_tradable_and_strictly_above_down_limit_e
+      step2_buy_sizing_ref: close_e_cents_with_confirmed_post_sell_cash
+      step2_buy_limit_and_reserve: 'min(up_limit_e, round_half_up(close_e * 1.01))'
+      step2_buy_settle: session_e_daily_close_when_tradable_and_strictly_below_up_limit_e
+      cross_step_netting: false
+      due_session: 'e + H (close-to-close)'
+    C_2step_strict:
+      role: buy_frozen_at_open_before_close_sale
+      step1_sell: session_e_daily_close_when_tradable_and_strictly_above_down_limit_e
+      buy_freeze: before_close_sell_result_using_opening_listed_inventory_cash_and_known_claims
+      buy_budget: settled_spendable_cash_at_open_after_scheduled_transfers
+      sell_fee_buffer: unreserved_cash_only_after_buy_reservation
+      step2_buy_sizing_ref: open_e_cents
+      step2_buy_limit_and_reserve: 'min(up_limit_e, round_half_up(open_e * 1.05))'
+      step2_buy_settle: session_e_daily_close_when_tradable_and_le_buy_limit_and_strictly_below_up_limit_e
+      cross_step_netting: false
+      due_session: 'e + H (close-to-close)'
+    D_close:
+      role: ep50_v1_asymmetric_open_sell_close_buy_reference
+      step1_sell: session_e_daily_open_when_sellable_and_ge_down_limit_e
+      step2_buy_sizing_ref: open_e_cents_with_confirmed_post_sell_cash
+      step2_buy_limit_and_reserve: 'min(up_limit_e, round_half_up(open_e * 1.05))'
+      step2_buy_settle: session_e_daily_close_when_tradable_and_le_buy_limit_and_strictly_below_up_limit_e
+      cross_step_netting: false
+      due_session: 'e + H (close-to-open, H-1 daytimes + H overnights)'
+    raw_close:
+      role: symmetric_close_single_pool_netting_anchor
+      clearing: pooled_at_close_with_directional_limit_permissions_internal_cross_needs_both
+      due_session: 'e + H (close-to-close)'
+    raw_open:
+      role: symmetric_open_single_pool_netting_anchor
+      clearing: session_e_daily_open_pooled_net_order
+      due_session: 'e + H (open-to-open)'
+
+M1_TIMING:
+  role: paired_execution_clock_contrasts_and_fixed_cohort_diagnostics
+  monthly_clock_contrasts_bp:
+    - C_2step_strict_minus_D_close
+    - C_2step_proxy_minus_C_2step_strict
+    - raw_close_minus_C_2step_proxy
+    - raw_open_minus_raw_close
+  total_identity: raw_open_minus_D_close
+  closure_abs_tolerance_bp: 1.0e-10
+  leg_attribution: [total_account, ridge_leg_contribution, h5_leg_contribution]
+  leg_contribution: (end_nav - start_nav - signed_net_transfer_in) / beginning_account_nav
+  transfer_ownership: receiver_on_irrevocable_earmark_allocation
+  holding_day_decay_profile:
+    fixed_cohort_source: raw_open_drift_signal_close_nonincumbent_selections_by_leg_and_phase
+    cohort_key: [signal_date, sleeve, security]
+    initial_weights: equal_within_signal_date_leg_phase
+    benchmark: frozen_signal_date_eligible_universe_equal_weight
+    horizons_by_leg: {ridge: 10, h5: 5, post_expiry_check_day: [11, 6]}
+    components: [open_to_close, close_to_next_open, open_to_next_open, excess_vs_fixed_universe]
+    coverage: [eligible_count, observed_common_count, observed_initial_weight, missing_reason]
+  nextopen_diagnostic:
+    continuous_books: 4
+    clock: D_nextopen
+    modes: [drift, band]
+    phases: [0, 1]
+    matched_pairs: [D_nextopen_minus_D_close, D_nextopen_minus_raw_open]
+    freeze: close_e_after_open_sale_proceeds_and_known_payments
+    limit: 'min(up_limit_next, round_half_up(close_e * 1.03))'
+    fill: open_e_plus_1_when_buyable_and_within_limit
+    due: e_plus_H_at_open
+    outputs: [paired_68m_net, leg_contributions, fixed_cohort_first_overnight, inventory_and_cash_exposure, fills_and_fees]
+  limit_rejection_audit:
+    compare_clocks: [D_close, C_2step_strict, C_2step_proxy, D_nextopen]
+    metrics: [original_demand, no_limit, no_submission_by_lot_or_cash, submitted_buy_orders, rejected_by_lock, rejected_by_limit, rejected_rate_among_submitted, rejected_return_distribution]
+
+M2_BAND_DRIFT:
+  role: within_family_and_clock_paired_continuous_rebalance_comparison
+  parents: {capital_CNY: [20000000, 5000000], sleeves_by_leg: [10, 5], phases: [0], policy_source: ep48f_state_books_code}
+  concentrated: {capital_CNY: 5000000, sleeves_by_leg: [5, 5], phases: [0, 1], policy_source: ep50_r1_books_code}
+  primary_clocks: [C_2step_proxy, C_2step_strict, D_close, raw_close, raw_open]
+  band_parent: release_on_eligible_rotation_then_provisional_clear_reduce_source_buys_if_needed_reclear_withhold_realized_cash
+  band_concentrated: release_then_withhold_pretrade_settled_cash_net_of_reserves_on_eligible_mature_source_rotation
+  trigger: ordinary_close_at_or_beyond_65_75_target_70_next_eligible_rotation
+  transfer_split: equally_to_all_receiver_sleeves_remainder_cents_in_sleeve_index_order
+  cancel_unsent_when_target_reached_or_crossed: true
+  outputs:
+    - paired_68m_band_minus_drift_with_block_ci_and_drop3_drop6
+    - daily_ridge_weight_trigger_withhold_earmark_to_receiver_and_release_ledger
+    - two_phases_and_equal_weight_paired_monthly_difference_for_concentrated_only
+    - absolute_and_benchmark_relative_mdd_and_parent_same_window_drawdown
+  drawdown:
+    decision_role: mandatory_disclosure
+    windows: [full_continuous, original_segment1_dates, original_segment2_dates]
+    overlay: inherited_continuous_holdings_and_cash
+    metrics: [peak_date, trough_date, recovery_date_or_unrecovered, absolute_mdd_depth, benchmark_relative_mdd, extra_depth_same_window_vs_each_parent, leg_contributions, peak_leg_weights, transfer_and_exposure]
+    segment1_ordinary_closes: ['2021-01-11', '2025-02-28']
+    segment2_ordinary_closes: ['2025-03-03', '2026-10-09']
+    common_window_leg_gap: average_weight_times_leg_pnl_rate_gap_plus_average_leg_pnl_rate_times_weight_gap
+    historical_common_fall: ['2021-02-19', '2022-04-26']
+
+S1:
+  role: negotiated_tariff_sensitivity_on_close_two_step_books
+  additional_book_count: 8
+  tariff_1_2bp_min5:
+    commission_per_side: 0.00012
+    min_commission_CNY: 5.0
+    clocks: [C_2step_proxy, C_2step_strict, raw_close, raw_open]
+    rebalance_modes: [drift, band]
+    phase: 0
+
+statistics:
+  complete_months: 68
+  primary_bootstrap:
+    block_months: 3
+    contiguous_across_68_months: true
+    draws: 10000
+    seed: 4601
+    confidence: 0.95
+  supplemental_stratified_bootstrap:
+    boundary_month: '2025-03'
+    strata_month_counts: [49, 19]
+    block_months: 3
+    draws: 10000
+    seed: 4601
+  extreme_month_trimming: [drop3_full_68m, drop6_full_68m]
+
+decision:
+  target_capital_CNY: 5000000
+  evaluated_rebalance_modes: [drift, band]
+  predesignated_primary_challenger: C_2step_proxy
+  accounting_comparator: C_2step_strict
+  success_label: pass_daily_proxy_gates
+  live_execution_status: blocked_missing_intraday_execution_evidence
+  intraday_evidence: [ordered_sell_order_and_fill, confirmed_sleeve_cash_asof, later_prebuy_quote, buy_submission_and_fill_or_cancellation]
+  mdd_role: mandatory_disclosure
+  primary_phase: 0
+  required_operational_phases: [0, 1]
+  same_mode_anchors:
+    drift: {same_tier_5m: M2_liq_5000000_drift, institutional_20m: S20_knn_drift}
+    band: {same_tier_5m: M2_liq_5000000_band, institutional_20m: S20_knn_band}
+  gates:
+    parent_5m_continuous_reconciled: true
+    self_financing_and_zero_unexplained_accounting_on_proxy_and_strict: true
+    fill_ratio_total_min_all_phases_1391d: 0.90
+    mean_cash_max_all_phases_1391d: 0.10
+    min_commission_trigger_rate_strictly_below_all_phases_1391d: 0.25
+    same_tier_68m_paired_mean_min_bp: 0.0
+    same_tier_active_ir_strictly_above_same_mode_5m_m2_liq: true
+    fidelity_vs_same_mode_20m_continuous:
+      paired_68m_mean_min_bp_per_month: -10.0
+      ci95_lower_68m_above_bp_per_month: -30.0
+      max_abs_beta_deviation_all_phases: 0.10

@@ -1,0 +1,36 @@
+{
+  "as_of": "2026-12-03T09:40:34.994268+08:00",
+  "status": "pending_first_timely_common_signal",
+  "books": [
+    {
+      "book_id": "S20_knn_band",
+      "h5_score_source": "knn_60d_30n",
+      "rebalance_mode": "band_65_75_to_70",
+      "liquidity_gate": "amihud20_exact_top_two_thirds"
+    },
+    {
+      "book_id": "S20_staticQ_band",
+      "h5_score_source": "quarter_static_top10",
+      "rebalance_mode": "band_65_75_to_70",
+      "liquidity_gate": "amihud20_exact_top_two_thirds"
+    },
+    {
+      "book_id": "S20_knn_drift",
+      "h5_score_source": "knn_60d_30n",
+      "rebalance_mode": "natural_drift",
+      "liquidity_gate": "amihud20_exact_top_two_thirds"
+    }
+  ],
+  "eligible_sealed_signals": 0,
+  "orders": 0,
+  "initial_cash_per_book": 20000000,
+  "initial_sleeve_cash": {
+    "ridge_10_sleeves_each": 1400000,
+    "h5_5_sleeves_each": 1200000
+  },
+  "initial_shares": 0,
+  "first_possible_close": "2026-12-03T15:00:00+08:00",
+  "seal_before": "2026-12-04T09:15:00+08:00",
+  "calendar_sha256": "bdb91a1181693a035061e1b1878d80d0f37baac0fd58771519012833f9f66359",
+  "calendar_source": "experiments/pending/46_forward_ridge_alpha101_h10/execution_r2/forward/input_checks/2026-11-30/trade_cal-e05d55cd9d3025b23c7ade0a158016716df92bdd9b8654160ce67a5fdc0208f1.json.gz"
+}
