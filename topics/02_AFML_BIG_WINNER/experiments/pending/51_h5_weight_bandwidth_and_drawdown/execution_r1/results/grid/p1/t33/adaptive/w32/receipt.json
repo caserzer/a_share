@@ -1,0 +1,34 @@
+{
+  "key": "grid/p1/t33/adaptive/w32",
+  "params": {
+    "clock": "C_2step_proxy",
+    "phase": 1,
+    "target": 33,
+    "policy": "adaptive",
+    "width": 32
+  },
+  "registration": "3077b795e7ffc54f8910fae1bee4439c67f289661814781ccd2a8b50f9156239",
+  "inputs": "d113457ae1087eea2e91a64f8f698227ffa0c0b4739d21c61f8b127f394d107f",
+  "audit": {
+    "shares": 0.0,
+    "cash": 7.712515071034431e-10,
+    "claims": 1.3642420526593924e-12,
+    "stock": 2.3283064365386963e-10,
+    "fees": 2.842170943040401e-14,
+    "nav": 3.725290298461914e-09
+  },
+  "files": {
+    "daily.parquet": "d109d3557fc999e1be22a43828459044c33ebb5e938bf9d74dda033d1b2f1981",
+    "sleeves.parquet": "3bec9f99209d235338c44864def072775ff49611f51e7d853072e02bb39f15fa",
+    "custody.parquet": "e92d870d551dd16d137e5105db3b9019a78aee208cd5c7e39e8d697da5221871",
+    "orders.parquet": "2b8b033223640d902f7986b51230000b654391f58f7fc7261a2641175daf6ecb",
+    "flows.parquet": "b0630763baaa254f439c29c65e64969f4fe8fa4451b86c0906f26209e454fcde",
+    "selections.parquet": "260c60ac458bb946f6d5b79df3b39d77becc7c40caa64e0f68a1aaef864c33c6",
+    "actions.parquet": "cdd208582ac216f07c8fc642029db1e6225090b722d03fac2a304381ba1b2245",
+    "transfers.parquet": "47a15de6f9f397f82d12827b36f31c4b4e4b5081d0e52bc4bc57c0b1cffc5e3b",
+    "budgets.parquet": "525f12b19d50fa286763350dff4f9821224062777c1529a9f8b319a435ecee20",
+    "corridor.parquet": "0ae6dccb26681c6fbe8af7ff61056ed1fa8c52d048887c7719b881bddf78f0a6"
+  },
+  "ledger_source": "grid/p1/t33/drift/drift",
+  "identical_ledger_proof": "all 1390 ordinary closes checked independently; zero inclusive boundary touches"
+}

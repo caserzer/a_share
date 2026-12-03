@@ -1,0 +1,29 @@
+A 5000000 1 1001 complete
+native Traceback (most recent call last):
+  File "/home/xiaolv/code/a_share/topics/02_AFML_BIG_WINNER/experiments/pending/51_h5_weight_bandwidth_and_drawdown/execution_r1/code/run51.py", line 39, in job
+    old_native()
+  File "/home/xiaolv/code/a_share/topics/02_AFML_BIG_WINNER/experiments/pending/51_h5_weight_bandwidth_and_drawdown/execution_r1/code/run51.py", line 32, in old_native
+    pd.testing.assert_frame_equal(pd.read_parquet(file),pd.read_parquet(got/file.name),check_exact=True)
+                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/xiaolv/code/a_share/topics/02_AFML_BIG_WINNER/.venv/lib/python3.11/site-packages/pandas/io/parquet.py", line 669, in read_parquet
+    return impl.read(
+           ^^^^^^^^^^
+  File "/home/xiaolv/code/a_share/topics/02_AFML_BIG_WINNER/.venv/lib/python3.11/site-packages/pandas/io/parquet.py", line 258, in read
+    path_or_handle, handles, filesystem = _get_path_or_handle(
+                                          ^^^^^^^^^^^^^^^^^^^^
+  File "/home/xiaolv/code/a_share/topics/02_AFML_BIG_WINNER/.venv/lib/python3.11/site-packages/pandas/io/parquet.py", line 141, in _get_path_or_handle
+    handles = get_handle(
+              ^^^^^^^^^^^
+  File "/home/xiaolv/code/a_share/topics/02_AFML_BIG_WINNER/.venv/lib/python3.11/site-packages/pandas/io/common.py", line 882, in get_handle
+    handle = open(handle, ioargs.mode)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/xiaolv/code/a_share/topics/02_AFML_BIG_WINNER/experiments/pending/51_h5_weight_bandwidth_and_drawdown/execution_r1/results/F0/ep48_native/books/A/5000000/1/order_stages.parquet'
+
+diagnostics/raw_open/p1/s5_15_R350_H150/original ok
+diagnostics/raw_open/p0/s5_15_R350_H150/original ok
+grid/p0/t30/adaptive/w05 ok
+grid/p0/t30/drift/drift ok
+grid/p0/t30/fixed/w05 ok
+grid/p1/t30/adaptive/w05 ok
+grid/p1/t30/drift/drift ok
+grid/p1/t30/fixed/w05 ok

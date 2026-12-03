@@ -1,0 +1,35 @@
+{
+  "status": "registered_pending_execution",
+  "sha256": "3077b795e7ffc54f8910fae1bee4439c67f289661814781ccd2a8b50f9156239",
+  "manifests": {
+    "EP51": 46,
+    "ep50_r1_registration": 38,
+    "ep50_r1_delivery": 1766,
+    "ep50_followup_registration": 36,
+    "ep50_followup_delivery": 460,
+    "ep48_delivery": 582
+  },
+  "materialized_inputs": 1528,
+  "industry": "Historical-proxy",
+  "matrix": {
+    "nominal": {
+      "drift": 102,
+      "fixed": 5202,
+      "adaptive": 5202,
+      "total": 10506
+    },
+    "canonical": 10202,
+    "D3_pairs": 20
+  },
+  "anchors": {
+    "native_Ridge_days": 1001,
+    "historical_control_books": 8,
+    "weekly_reference_dates": 294,
+    "complete_month_return_days": 1373,
+    "recomputed_band_instruction_counts": [
+      6,
+      5
+    ],
+    "terminal_inclusive_drawdown_books": 36
+  }
+}
