@@ -1,0 +1,33 @@
+arm,phase,control,gate,decision,status,reason,detail,receipt
+LAG10,0,P_LEG,timing,GATE_NOT_MET,GATE_NOT_MET,D3,{},
+LAG10,1,P_LEG,timing,GATE_NOT_MET,GATE_NOT_MET,D3,{},
+SEMI20,0,P_LEG,downside,ELIGIBLE,EXECUTED,D3,{},d35ceb81ab72827adb021357f2caaac7994b84706e813137e1a6b45b3614fd58
+SEMI20,1,P_LEG,downside,ELIGIBLE,EXECUTED,D3,{},3055a322b4bd547d061a4b1a0f79eb1dc310347405f026c7fb03cb1c86f9ac70
+RIDGE_ONLY,0,P_LEG,asymmetric,GATE_NOT_MET,GATE_NOT_MET,D3,{},
+RIDGE_ONLY,1,P_LEG,asymmetric,GATE_NOT_MET,GATE_NOT_MET,D3,{},
+POSTSALE,0,P00,sale_cash,ELIGIBLE,EXECUTED,D4,{},cc3f860996f9c485acbefe3d8c560bd3afe00d0794b8a1d8d35165f86270e0e2
+POSTSALE,1,P00,sale_cash,ELIGIBLE,EXECUTED,D4,{},f8efed50b2eee81aadf0597078e0b4492a818ffc0de6092bd51acb8c61510a51
+DONOR_MEAN,0,P_LEG,donor_opportunity,ELIGIBLE,EXECUTED,D5,{},808bbfb22095ff6627fef49e4d27b587a156f6f51aa9773da81924556da62e11
+DONOR_MEAN,1,P_LEG,donor_opportunity,ELIGIBLE,EXECUTED,D5,{},29faa40bab0698d05a8c51d74eadcc67bae85488526388b4400430ba8d33c7c9
+INTRA_BAND,0,P_LEG,internal_opportunity,ELIGIBLE,EXECUTED,D5,{},13ee544782313a5a115ec6207c8f03b6d9b26499996e5fd3895aa63a04dc8e05
+INTRA_BAND,1,P_LEG,internal_opportunity,ELIGIBLE,EXECUTED,D5,{},dac8dd150e730df6ce5ff03cee24e895bf80af9e6608e25e791b024725a92d1b
+TEN_DRIFT,0,P_LEG,primary_reconciled,ELIGIBLE,EXECUTED,primary_reconciled,{},bbd32ac738a64d0e4701dbb315b0f0f066391edec41a52977c63a23be04350f8
+TEN_DRIFT,1,P_LEG,primary_reconciled,ELIGIBLE,EXECUTED,primary_reconciled,{},6f5b9253313ff2f24f15a157303056d1fe16f0e5b4fec91100c8896f4ea689a9
+TEN_CORRIDOR,0,TEN_DRIFT,control_reconciled,ELIGIBLE,EXECUTED,control_reconciled,{},7737fe62ed936bf62277e9b0769d2a0a693cc3ccc05b40bdae60a13f066aa50d
+TEN_CORRIDOR,1,TEN_DRIFT,control_reconciled,ELIGIBLE,EXECUTED,control_reconciled,{},2a364ee213f21095453302d75a7f9e2fe4a67f94f14e5de63a78edeb2617c178
+TEN_CAP,0,TEN_CORRIDOR,cap_transfer,ELIGIBLE,EXECUTED,credit,"{""five_sleeve"": [47176002, 49987164], ""reference"": [116755147, 111397238]}",60d3a90f70459044de98550610bc4dfc041c30391e05342707c8f7757b4a9475
+TEN_CAP,1,TEN_CORRIDOR,cap_transfer,ELIGIBLE,EXECUTED,credit,"{""five_sleeve"": [47176002, 49987164], ""reference"": [116755147, 111397238]}",e19ae6221411e517af04f68dabff102051304343f511c2c5dcb94ca4b6543d91
+TEN_DONOR,0,TEN_CORRIDOR,donor_transfer,ELIGIBLE,EXECUTED,concentration,"{""five_sleeve"": [1.2079986163738048, 1.2075930440511842], ""reference"": [2.1686468938124768, 2.386976396721693]}",b7c86db97d0fca513825e56fb3e5bb2dcbd7cc38e5e5a97c802d8fb415b71221
+TEN_DONOR,1,TEN_CORRIDOR,donor_transfer,ELIGIBLE,EXECUTED,concentration,"{""five_sleeve"": [1.2079986163738048, 1.2075930440511842], ""reference"": [2.1686468938124768, 2.386976396721693]}",1c40ac41b6ed23a44fe68901a3dffc8d45a3820158b4ec90db4635e4fb9206d9
+TEN_INTRA,0,TEN_CORRIDOR,internal_transfer,ELIGIBLE,EXECUTED,concentration,"{""five_sleeve"": [1.4993492376277906, 1.518906443332385], ""reference"": [2.1686468938124768, 2.386976396721693]}",586269bfda11648a303e53ee40689859213418c11d78802dacc51f6b937a08f6
+TEN_INTRA,1,TEN_CORRIDOR,internal_transfer,ELIGIBLE,EXECUTED,concentration,"{""five_sleeve"": [1.4993492376277906, 1.518906443332385], ""reference"": [2.1686468938124768, 2.386976396721693]}",c8cb7069603e6c6937dcbf149934197aa8062c58bd27cc2380c3761505ea718b
+TEN_SEMI,0,TEN_CORRIDOR,downside,ELIGIBLE,EXECUTED,D3,{},4b6900a65475ff5c8857d0f7f1da15dab8719a1cf8206eafc8db832a0d91e467
+TEN_SEMI,1,TEN_CORRIDOR,downside,ELIGIBLE,EXECUTED,D3,{},638d93483a343b03380eee681c96270a8896c11ad1b1591447535819aad03527
+TEN_RIDGE,0,TEN_CORRIDOR,asymmetric,GATE_NOT_MET,GATE_NOT_MET,prerequisite_RIDGE_ONLY,{},
+TEN_RIDGE,1,TEN_CORRIDOR,asymmetric,GATE_NOT_MET,GATE_NOT_MET,prerequisite_RIDGE_ONLY,{},
+TEN_BOND,0,TEN_CORRIDOR,fund_inputs,ELIGIBLE,EXECUTED,price_volume_distributions_reconciled,"{""coverage"": {""code"": ""511010.SH"", ""days"": 1392, ""distribution_events"": 5, ""explained_factor_changes"": 5, ""zero_volume_days"": 0}}",f4b561c850335168f623eb472b800bbaaf13c9707cb57b15290425768eafd875
+TEN_BOND,1,TEN_CORRIDOR,fund_inputs,ELIGIBLE,EXECUTED,price_volume_distributions_reconciled,"{""coverage"": {""code"": ""511010.SH"", ""days"": 1392, ""distribution_events"": 5, ""explained_factor_changes"": 5, ""zero_volume_days"": 0}}",4bf72828999265dd7e15546e72a2451e10f809873bc473652bb6c3b2e5aed678
+TEN_CREDIT,0,TEN_CORRIDOR,fund_inputs,ELIGIBLE,EXECUTED,price_volume_distributions_reconciled,"{""coverage"": {""code"": ""511360.SH"", ""days"": 1392, ""distribution_events"": 0, ""explained_factor_changes"": 0, ""zero_volume_days"": 0}}",d9d10418338434a2a7e32b584cc91cea99be3d13f765441faf543f7e17b08dd9
+TEN_CREDIT,1,TEN_CORRIDOR,fund_inputs,ELIGIBLE,EXECUTED,price_volume_distributions_reconciled,"{""coverage"": {""code"": ""511360.SH"", ""days"": 1392, ""distribution_events"": 0, ""explained_factor_changes"": 0, ""zero_volume_days"": 0}}",00ec442de6098f4ee5f1be1b023fa9961cf912c2e909bed9d4f1f739b4e4cffa
+TEN_CAP_BOND,0,TEN_BOND,cap_transfer,ELIGIBLE,EXECUTED,credit,"{""five_sleeve"": [47176002, 49987164], ""reference"": [116755147, 111397238]}",7d250d9b060a5f8479d2afb9ef938a8d990651ba5ccfc5e47695d7e27cfe1b0a
+TEN_CAP_BOND,1,TEN_BOND,cap_transfer,ELIGIBLE,EXECUTED,credit,"{""five_sleeve"": [47176002, 49987164], ""reference"": [116755147, 111397238]}",2061a80a525c13039c408d6856515102351e45fd156fa7dce1ea9afd149ba6d7

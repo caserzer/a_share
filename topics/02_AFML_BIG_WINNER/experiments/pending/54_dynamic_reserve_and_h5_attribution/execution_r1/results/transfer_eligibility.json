@@ -1,0 +1,82 @@
+{
+  "TEN_CAP": {
+    "gate": "cap_transfer",
+    "direct_control": "TEN_CORRIDOR",
+    "status": "ELIGIBLE",
+    "reason": "credit",
+    "five_sleeve": [
+      47176002,
+      49987164
+    ],
+    "reference": [
+      116755147,
+      111397238
+    ]
+  },
+  "TEN_DONOR": {
+    "gate": "donor_transfer",
+    "direct_control": "TEN_CORRIDOR",
+    "status": "ELIGIBLE",
+    "reason": "concentration",
+    "five_sleeve": [
+      1.2079986163738048,
+      1.2075930440511842
+    ],
+    "reference": [
+      2.1686468938124768,
+      2.386976396721693
+    ]
+  },
+  "TEN_INTRA": {
+    "gate": "internal_transfer",
+    "direct_control": "TEN_CORRIDOR",
+    "status": "ELIGIBLE",
+    "reason": "concentration",
+    "five_sleeve": [
+      1.4993492376277906,
+      1.518906443332385
+    ],
+    "reference": [
+      2.1686468938124768,
+      2.386976396721693
+    ]
+  },
+  "TEN_SEMI": {
+    "gate": "downside",
+    "direct_control": "TEN_CORRIDOR",
+    "status": "ELIGIBLE",
+    "reason": "D3"
+  },
+  "TEN_RIDGE": {
+    "gate": "asymmetric",
+    "direct_control": "TEN_CORRIDOR",
+    "status": "GATE_NOT_MET",
+    "reason": "prerequisite_RIDGE_ONLY"
+  },
+  "TEN_BOND": {
+    "gate": "fund_inputs",
+    "direct_control": "TEN_CORRIDOR",
+    "status": "ELIGIBLE",
+    "reason": "price_volume_distributions_reconciled",
+    "coverage": {
+      "code": "511010.SH",
+      "days": 1392,
+      "distribution_events": 5,
+      "explained_factor_changes": 5,
+      "zero_volume_days": 0
+    }
+  },
+  "TEN_CREDIT": {
+    "gate": "fund_inputs",
+    "direct_control": "TEN_CORRIDOR",
+    "status": "ELIGIBLE",
+    "reason": "price_volume_distributions_reconciled",
+    "coverage": {
+      "code": "511360.SH",
+      "days": 1392,
+      "distribution_events": 0,
+      "explained_factor_changes": 0,
+      "zero_volume_days": 0
+    }
+  }
+}

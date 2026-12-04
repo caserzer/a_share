@@ -1,0 +1,213 @@
+id: EP54
+revision: 2
+registered_on: '2026-12-04'
+timezone: Asia/Shanghai
+status: REGISTERED_PENDING_EXECUTION
+source_review_commit: 354d683f627ab7e836e5bb68e7c8eccbf7c375fa
+previous_registration: {revision: 1, manifest: revisions/1/registration.sha256, sha256: ecb1d3b0d53157a004bda76896899d88d2e37ba5e5207e4c525b0b635dbe6745}
+amendment_review_sha256: 5367e75ed721ada09f2efc06dc2325054879c6d3018519bd37dffcda02832b13
+
+history:
+  first: '2021-01-11'
+  segments: [['2021-01-11', '2025-02-28'], ['2025-03-03', '2026-10-09']]
+  ordinary_closes: 1390
+  terminal_open: '2026-10-12'
+  terminal_action: mark_only_censor_unpaid
+  capital_cny: 5000000
+  initial_leg_cny: {ridge: 3500000, h5: 1500000}
+  initial_reserve_cny: 0
+  phases: [0, 1]
+  clock: C_2step_proxy
+  benchmark: H00300.CSI
+  ridge_r5: {seats: [15, 15, 15, 15, 15], stride: 2, phase_offsets: [0, 1], hold: 10}
+  ridge_r10: {seats_p0: [7, 8, 7, 8, 7, 8, 7, 8, 7, 8], seats_p1: [8, 7, 8, 7, 8, 7, 8, 7, 8, 7], stride: 1, hold: 10}
+  h5: {seats: [6, 6, 6, 6, 6], stride: 1, phase_offset: 0, hold: 5}
+  expected_new_books: {primary: 8, conditional_max: 32, historical_max: 40}
+
+sealed_diagnostics:
+  D1: {books: [P_LEG, P_SLEEVE], unit: [phase, leg, sleeve, instrument, actual_entry], pnl: fifo_fees_actions_open_marks,
+       cuts: ['2025-02-28', '2026-10-09', '2026-10-12'], sensitivity: drop_largest_absolute_contribution_entry_month}
+  D2: {books: [C00, P_LEG, P_SLEEVE], leg: h5, seats: 6, neighbor_seats: 6, horizon: 5,
+       groups: [positive, zero, negative], group_key: P_SLEEVE_minus_P_LEG_actual_gross_buy_cny, reference: H00300.CSI}
+  D3: {books: [C00], signals: [sym20, lag10, semi20], changes: [one_to_below_one, below_one_to_one, material_tightening],
+       material: {windows_sessions: [1, 5], min_target_drop_pp: 10, inclusive: true, episode: first_false_to_true_of_union},
+       lead_alignment: first_scheduled_rotation_at_or_after_event, horizon: {h5: 5, ridge: 10},
+       event_window: event_rotation_and_full_horizon_inside_same_segment,
+       primary_metric: median_material_tightening_basket_mdd_positive, release_metric: mean_holding_total_return,
+       state_unit: one_row_per_scheduled_leg_rotation_with_prior_close_targets,
+       control: all_eligible_rotations, common_support: paired_signals_and_full_basket_horizon}
+  D4: {books: [P00], episode: consecutive_strictly_positive_own_requests, window_sessions_including_start: 5,
+       eligibility: actual_incremental_settled_active_cash_after_sales_and_before_new_buys,
+       evidence: first_fundable_day_with_negative_forward_5d_index_return_per_episode, nonoverlap: forward_five_session_returns,
+       min_episodes_per_phase: 2}
+  D5: {books: [P_LEG, C04, R5_CASH, R10_MIX], unit: [phase, leg, sleeve, rotation],
+       measures: [prior_equity_per_seat, signed_store_flows, available_cash, hypothetical_donor_capacity, same_leg_fundable_gap]}
+
+rules:
+  defaults: {schedule: R5, stock_corridor: false, signal: sym20, funding: before_sale, donor: available,
+             contributions: both, returns: original_leg, ridge: whole, h5: whole, internal_band: false, asset: CNY}
+  symmetry: {lookback: 20, ddof: 1, annualization: 252, target: 0.13, lag_days: 10,
+             downside_denominator: all_20_returns, downside_target: 0.13/sqrt(2), on_short_window_or_zero: 1}
+  integer_cash: {unit: cent, request: half_up, allocation: largest_remainder, tie: ascending_leg_then_sleeve}
+  delay_sessions: 3
+  cap_multiple: [5, 4]
+  cap_basis: prior_marked_sleeves_plus_unowned_leg_claims_and_today_new_refund
+  payment_queue: fifo_by_assignment_then_original_creation_order
+  donor_above_mean: prior_session_per_seat_equity_strictly_greater_than_leg_mean
+  internal_band: {high: [3, 2], low: [3, 5], trigger: strict, target: per_seat_mean,
+                  funding: natural_expiry_settled_cash, recipients: prior_low_deficits, release: next_own_rotation,
+                  prior_day_debits: actual_reserve_deposited_plus_cross_leg_withheld_same_session_and_donor}
+  stock_corridor: {h5_target_pct: 30, bounds_pct_inclusive: [25, 35], denominator: stock_legs_including_assigned_claims,
+                   inner_policy: drift, decision: outer_ordinary_close_once, tranche: recipient_seat_weights}
+  fund: {codes: [511010.SH, 511360.SH], lot: 100, commission_rate: 0.0003, minimum_cny: 5,
+         stock_usable: next_eligible_session_after_fund_sale, ledger: mark_free_reserve_to_contributing_legs_daily,
+         dividend: record_date_units_and_owners_ex_receivable_to_same_cash_once,
+         zero_basis: [identified_residual_unit_owners, gross_lifetime_contributions, initial_70_30]}
+
+# Each change is applied on top of the immediate control's effective configuration.
+# P00 pays current active sleeves in initial-capital proportions. All other base rules come from P_LEG.
+controls:
+  P_LEG: {source: ep53, changes: {}}
+  P_SLEEVE: {source: ep53, changes: {ridge: split, h5: split}}
+  P00: {source: ep52, changes: {returns: p00}}
+primary:
+  H5_SPLIT:    {control: P_LEG, changes: {h5: split}}
+  RIDGE_SPLIT: {control: P_LEG, changes: {ridge: split}}
+  DELAY3:      {control: P_LEG, changes: {ridge: delayed, h5: delayed}}
+  CAP125:      {control: P_LEG, changes: {ridge: capped, h5: capped}}
+other_primary_pairs:
+  - [P_SLEEVE, RIDGE_SPLIT]
+  - [P_SLEEVE, H5_SPLIT]
+  - [P_SLEEVE, DELAY3]
+  - [CAP125, P_SLEEVE]
+interaction: {plus: [P_SLEEVE, P_LEG], minus: [H5_SPLIT, RIDGE_SPLIT], scale: net_pnl_cny}
+
+# All gates are decided on frozen historical records before observing the extension.
+conditional:
+  LAG10:       {control: P_LEG, changes: {signal: lag10}, gate: timing}
+  SEMI20:      {control: P_LEG, changes: {signal: semi20}, gate: downside}
+  RIDGE_ONLY:  {control: P_LEG, changes: {contributions: ridge_only}, gate: asymmetric}
+  POSTSALE:    {control: P00, changes: {funding: after_sale}, gate: sale_cash, references: [V13, C04]}
+  DONOR_MEAN:  {control: P_LEG, changes: {donor: above_mean}, gate: donor_opportunity}
+  INTRA_BAND:  {control: P_LEG, changes: {internal_band: true}, gate: internal_opportunity}
+  TEN_DRIFT:   {control: P_LEG, changes: {schedule: R10}, gate: primary_reconciled}
+  TEN_CORRIDOR: {control: TEN_DRIFT, changes: {stock_corridor: true}, gate: control_reconciled}
+  TEN_CAP:     {control: TEN_CORRIDOR, changes: {ridge: capped, h5: capped}, gate: cap_transfer, requires: [CAP125]}
+  TEN_DONOR:   {control: TEN_CORRIDOR, changes: {donor: above_mean}, gate: donor_transfer, requires: [DONOR_MEAN]}
+  TEN_INTRA:   {control: TEN_CORRIDOR, changes: {internal_band: true}, gate: internal_transfer, requires: [INTRA_BAND]}
+  TEN_SEMI:    {control: TEN_CORRIDOR, changes: {signal: semi20}, gate: downside, requires: [SEMI20]}
+  TEN_RIDGE:   {control: TEN_CORRIDOR, changes: {contributions: ridge_only}, gate: asymmetric, requires: [RIDGE_ONLY]}
+  TEN_BOND:    {control: TEN_CORRIDOR, changes: {asset: 511010.SH}, gate: fund_inputs}
+  TEN_CREDIT:  {control: TEN_CORRIDOR, changes: {asset: 511360.SH}, gate: fund_inputs}
+  TEN_CAP_BOND: {control: TEN_BOND, changes: {ridge: capped, h5: capped}, gate: cap_transfer, requires: [TEN_CAP],
+                 additional_control: TEN_CAP}
+gate_policy:
+  unmet: GATE_NOT_MET
+  no_evaluable_events: INSUFFICIENT_EVENTS
+  missing_required_inputs: BLOCKED_DATA
+  all_conditional_controls_and_requires_must_reconcile: true
+  cells: [phase, historical_segment]
+  leg_weights: {ridge: 0.7, h5: 0.3}
+  downside_rate_denominator: unique_common_leg_rotations_either_prior_close_target_below_one_split_by_prior_20d_index_sign
+  state_min_rotations_per_regime: 2
+  event_cell_min_distinct_tightenings_per_signal_leg: 2
+  gates:
+    timing: D3_material_mdd_gap_sym_minus_lag_70_30_positive_equal_segment_mean_in_each_phase
+    downside: D3_protected_rotation_share_semi_lt_sym_if_up_and_gte_sym_if_down_in_every_cell
+    asymmetric: D3_sym_tightening_mean_ridge_ret_lt_zero_and_h5_ret_gt_zero_in_every_cell
+    sale_cash: D4_only_two_disjoint_fundable_episodes_before_5d_benchmark_loss_in_each_phase
+    donor_opportunity: D5_P_LEG_active_available_cash_above_mean_in_positive_request_in_each_phase
+    internal_opportunity: D5_P_LEG_simultaneous_fundable_high_and_low_within_one_leg_in_each_phase
+    primary_reconciled: all_four_primary_arms_both_phases_pass_accounting
+    control_reconciled: immediate_control_both_phases_pass_accounting
+    cap_transfer: CAP125_lower_max_daily_sleeve_credit_than_P_LEG_each_phase
+    donor_transfer: DONOR_MEAN_lower_mean_daily_seat_adjusted_max_h5_share_than_P_LEG_each_phase
+    internal_transfer: INTRA_BAND_lower_mean_daily_seat_adjusted_max_h5_share_than_P_LEG_each_phase
+    fund_inputs: bound_instrument_raw_daily_price_volume_actions_and_adjustment_complete_for_track
+
+statistics:
+  full_mdd: positive_depth_initial_plus_all_closes_plus_terminal_open
+  monthly_pair: {first: '2021-02', last: '2026-09', count: 68, block: 3, draws: 10000, seed: 4601, circular: false,
+                 interval: [0.025, 0.975]}
+  event_interval: {unit: trading_session, noncircular_block_sessions: 20, draws: 10000, seed: 5401}
+  ten_external_pairs: {candidates: all_executed_R10_dynamic_arms, references: [R10_CASH, R10_BOND, R10_MIX],
+                       match: same_phase_calendar_net_fees, direction: candidate_minus_reference,
+                       measures: [monthly_net_gap_bp, mean_monthly_gap_95pct_interval, seg1_mdd_gap_pp, seg2_mdd_gap_pp]}
+  ten_cap_bond_interaction: {plus: [TEN_CAP_BOND, TEN_CORRIDOR], minus: [TEN_CAP, TEN_BOND], scale: net_pnl_cny}
+  outputs: [annual_net_and_index_excess, cumulative_net, cagr, mdd_and_recovery, calmar, ulcer_index,
+            phase_spread, leg_net_pnl, actual_stock_weight, funding_gap, request_and_payment_journal,
+            concentration_including_locks, cash_weighted_wait_and_censoring, fill_ratio, fees, common_window_loss_and_rebound]
+  status_per_conditional_item: [PENDING_DIAGNOSTIC, ELIGIBLE, GATE_NOT_MET, INSUFFICIENT_EVENTS, BLOCKED_DATA, EXECUTED]
+deliveries:
+  historical: {inputs: sealed_original_window, through_terminal_open: '2026-10-12', depends_on_extension: false,
+               deliver: [D1_D5, eight_primary_books, every_conditional_gate_receipt, all_triggered_books_and_pairs]}
+  extension: {requires: [historical_gate_and_book_list_sealed, complete_extension_inputs, exact_september_rank_parity],
+              runs: one_after_eligibility}
+extension:
+  status: PENDING_INPUTS
+  last_verified_common_signal: '2026-09-30'
+  first_missing_execution: '2026-10-09'
+  prefix_through: '2026-09-18'
+  overlap_from: '2026-09-21'
+  old_terminal_open: '2026-10-12'
+  first_full_new_session: first_session_strictly_after_old_terminal_session
+  end: last_trading_session_on_or_before_registration_date
+  book_set: controls_and_primary_plus_conditional_with_gates_decided_before_extension_unblinding_and_their_direct_controls
+  model_policy: frozen_features_models_ranking_universe_and_calendar_replay
+  required_inputs: [stock_calendar_prices_volume_limits, corporate_actions_and_rights, frozen_features_and_ranks,
+                    common_pool_qualification, applicable_etf_prices_volume_adjustment_and_distributions]
+  parity: {window: ['2026-09-01', '2026-09-30'], rows: every_sealed_common_signal_date_and_security,
+           exact: [date_security_keys, eligibility, same_score_tiebreak_order, ridge_rank, h5_rank],
+           september_weights: {ridge: 2026Q3_A, h5: 2026Q3}, mismatch_action: BLOCKED_DATA}
+  missing_new_scores: {ridge: EP47_CSI300_A_2026Q3_frozen_transfer, h5: EP46_2026Q4_frozen_with_original_state_rule}
+forward:
+  status: FORWARD_PENDING
+  first_session: first_eligible_trading_session_strictly_after_registration
+  tracks: [cold, continuous]
+  accounts: [P_LEG, P_SLEEVE, H5_SPLIT, RIDGE_SPLIT, DELAY3, CAP125]
+  phases: [0, 1]
+  expected_streams: 24
+  receipts: [preopen_inventory_inputs_ranks_known_at_hash_and_timestamp, after_close_linked_settlement_and_nav]
+  late_preopen: MISSING_CONTEMPORANEOUS_RECORD
+scope:
+  static_reanchoring: outside_EP54
+  new_minute_or_execution_proxy: outside_EP54
+  new_intraday_etf_availability_or_broker_fee: outside_EP54
+  C02_combinations_and_G01_variants: outside_EP54
+
+sources:
+  review: ../../reviews/ep53_defense_and_parking/REVIEW.md
+  ep53_registration: ../53_spot_defense_and_cash_allocation/registration.sha256
+  ep53_delivery: ../53_spot_defense_and_cash_allocation/execution_r1/delivery.sha256
+  ep53_protocol: ../53_spot_defense_and_cash_allocation/config.yaml
+  ep53_contract: ../53_spot_defense_and_cash_allocation/code/contract53.py
+  ep53_books: ../53_spot_defense_and_cash_allocation/code/books53.py
+  ep53_lots: ../53_spot_defense_and_cash_allocation/execution_r1/code/lots53.py
+  ep53_parking: ../53_spot_defense_and_cash_allocation/execution_r1/code/parking_analysis.py
+  ep53_coverage: ../53_spot_defense_and_cash_allocation/execution_r1/results/input_coverage.csv
+  ep53_statistics: ../53_spot_defense_and_cash_allocation/execution_r1/code/measure.py
+  ep52_registration: ../52_spot_drawdown_controls/registration.sha256
+  ep52_parking_registration: ../52_spot_drawdown_controls/parking-registration.sha256
+  ep52_delivery: ../52_spot_drawdown_controls/execution_r1/delivery.sha256
+  ep52_signal: ../52_spot_drawdown_controls/code/signals52.py
+  ep52_original_return: ../52_spot_drawdown_controls/code/run_parking.py
+  ep52_controls: ../52_spot_drawdown_controls/code/controls52.py
+  ep52_funds: ../52_spot_drawdown_controls/code/funds52.py
+  ep51_corridor: ../51_h5_weight_bandwidth_and_drawdown/code/band51.py
+  ep51_statistics: ../51_h5_weight_bandwidth_and_drawdown/execution_r1/code/statistics51.py
+  input_catalog: ../50_two_step_execution_and_shadow_book/followup_r1/results/F0/input_hashes.csv
+  ridge_ranks: ../47_ridge_liquidity_csi300/execution_r2/results/scores_300.parquet
+  h5_ranks: ../46_forward_ridge_alpha101_h10/execution_r2/results/scores_h5.parquet
+  joint_universe: ../48_ridge_alpha101_liquidity_fusion/execution_r2/results/F0/universe.parquet
+  ridge_frozen_weights: ../47_ridge_liquidity_csi300/execution_r2/results/models/300/2026Q3.json
+  ridge_scoring: ../47_ridge_liquidity_csi300/execution_r2/code/models47.py
+  ridge_features: ../47_ridge_liquidity_csi300/execution_r2/code/features47.py
+  h5_frozen_weights: ../46_forward_ridge_alpha101_h10/execution_r2/results/folds_h5.parquet
+  h5_scoring: ../46_forward_ridge_alpha101_h10/execution_r2/code/scores46.py
+  pool_and_gates: ../48_ridge_alpha101_liquidity_fusion/execution_r2/code/f0.py
+  bond_daily: ../52_spot_drawdown_controls/sources/etf/511010.SH_fund_daily.json.gz
+  bond_adj: ../52_spot_drawdown_controls/sources/etf/511010.SH_fund_adj.json.gz
+  bond_div: ../52_spot_drawdown_controls/sources/etf/511010.SH_fund_div.json.gz
+  credit_daily: ../52_spot_drawdown_controls/sources/etf/511360.SH_fund_daily.json.gz
+  credit_adj: ../52_spot_drawdown_controls/sources/etf/511360.SH_fund_adj.json.gz
+  credit_div: ../52_spot_drawdown_controls/sources/etf/511360.SH_fund_div.json.gz

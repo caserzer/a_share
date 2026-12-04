@@ -21,6 +21,10 @@ experiment folder.
 
 Current pending experiments:
 
+- **EP55 静态延伸已执行。** EP53 七种原静态配置的 14 本账重放至 2026-12-04。R10_MIX 在 39 日下跌 5.13% / 5.71%，自 2021 年期初起的连续全期回撤升至 19.66% / 20.43%。九种十袖动态账在 17/18 个同相位比较中区间收益领先 R10_MIX。[登记](pending/55_static_extension/README.md) · [执行报告及逐日图](pending/55_static_extension/execution_r1/REPORT.md) · [跨阶段复盘](reviews/ep52_ep55_business_review/REVIEW.md)
+
+- EP54 已执行。原窗口 5 项诊断、34 本新账和 102 组同相位配对已核平。只把 H5 改为分袖退款，原期收益少 15.12、16.69 个百分点，39 日历史延伸的差额缩至约 0.00、−0.05 个百分点。20 种规则及直接对照的两个相位延伸至 2026-12-04，24 条前瞻流首个合格日为 12-07。[执行报告](pending/54_dynamic_reserve_and_h5_attribution/execution_r1/REPORT.md) · [主窗口与逐日图](pending/54_dynamic_reserve_and_h5_attribution/execution_r1/HISTORICAL.md) · [预登记](pending/54_dynamic_reserve_and_h5_attribution/README.md) · [交付指纹](pending/54_dynamic_reserve_and_h5_attribution/execution_r1/delivery.sha256)
+
 - [EP53　500 万元现货账户的防守资产、调仓排期与储备回款](pending/53_spot_defense_and_cash_allocation/README.md) 第 2 版的 18 本历史账户已执行并核账，连续轨重放至 2026-10-08，前瞻待首个合格交易日。[执行报告](pending/53_spot_defense_and_cash_allocation/execution_r1/REPORT.md) 比较五袖与十袖、同额现金与防守 ETF，以及 P00 回原腿和逐袖领取。第二版冻结走廊按席分款、逐请求回款步序、季度急跌与前瞻凭据，并保留第一版原件。[机器登记](pending/53_spot_defense_and_cash_allocation/config.yaml) · [登记指纹](pending/53_spot_defense_and_cash_allocation/registration.sha256)
 
 - [EP52　500 万元现货账户的回撤控制](pending/52_spot_drawdown_controls/README.md) 已完成两相位的 224 本主登记账户与 8 本动态留现补充账户。覆盖双腿股票预算、选股与排期、账户水线、独立现金及场内国债、短融和黄金 ETF。[补充登记](pending/52_spot_drawdown_controls/PARKING_REGISTRATION.md) · [完整结果](pending/52_spot_drawdown_controls/execution_r1/REPORT.md) · [核验回执](pending/52_spot_drawdown_controls/execution_r1/results/completion.json) · [静态留现、动态减仓与 P00 划款评审](reviews/ep52_cash_drawdown/REVIEW.md)

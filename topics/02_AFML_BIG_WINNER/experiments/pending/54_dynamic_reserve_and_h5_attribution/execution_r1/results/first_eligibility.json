@@ -1,0 +1,44 @@
+{
+  "LAG10": {
+    "gate": "timing",
+    "direct_control": "P_LEG",
+    "status": "GATE_NOT_MET",
+    "reason": "D3"
+  },
+  "SEMI20": {
+    "gate": "downside",
+    "direct_control": "P_LEG",
+    "status": "ELIGIBLE",
+    "reason": "D3"
+  },
+  "RIDGE_ONLY": {
+    "gate": "asymmetric",
+    "direct_control": "P_LEG",
+    "status": "GATE_NOT_MET",
+    "reason": "D3"
+  },
+  "POSTSALE": {
+    "gate": "sale_cash",
+    "direct_control": "P00",
+    "status": "ELIGIBLE",
+    "reason": "D4"
+  },
+  "DONOR_MEAN": {
+    "gate": "donor_opportunity",
+    "direct_control": "P_LEG",
+    "status": "ELIGIBLE",
+    "reason": "D5"
+  },
+  "INTRA_BAND": {
+    "gate": "internal_opportunity",
+    "direct_control": "P_LEG",
+    "status": "ELIGIBLE",
+    "reason": "D5"
+  },
+  "TEN_DRIFT": {
+    "gate": "primary_reconciled",
+    "direct_control": "P_LEG",
+    "status": "ELIGIBLE",
+    "reason": "primary_reconciled"
+  }
+}

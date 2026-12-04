@@ -1,0 +1,661 @@
+{
+  "status": "RECONCILED",
+  "start": "2021-01-11",
+  "terminal_open": "2026-10-12",
+  "new_books": 34,
+  "gate_rows": [
+    {
+      "arm": "LAG10",
+      "phase": 0,
+      "control": "P_LEG",
+      "gate": "timing",
+      "decision": "GATE_NOT_MET",
+      "status": "GATE_NOT_MET",
+      "reason": "D3",
+      "detail": "{}",
+      "receipt": null
+    },
+    {
+      "arm": "LAG10",
+      "phase": 1,
+      "control": "P_LEG",
+      "gate": "timing",
+      "decision": "GATE_NOT_MET",
+      "status": "GATE_NOT_MET",
+      "reason": "D3",
+      "detail": "{}",
+      "receipt": null
+    },
+    {
+      "arm": "SEMI20",
+      "phase": 0,
+      "control": "P_LEG",
+      "gate": "downside",
+      "decision": "ELIGIBLE",
+      "status": "EXECUTED",
+      "reason": "D3",
+      "detail": "{}",
+      "receipt": "d35ceb81ab72827adb021357f2caaac7994b84706e813137e1a6b45b3614fd58"
+    },
+    {
+      "arm": "SEMI20",
+      "phase": 1,
+      "control": "P_LEG",
+      "gate": "downside",
+      "decision": "ELIGIBLE",
+      "status": "EXECUTED",
+      "reason": "D3",
+      "detail": "{}",
+      "receipt": "3055a322b4bd547d061a4b1a0f79eb1dc310347405f026c7fb03cb1c86f9ac70"
+    },
+    {
+      "arm": "RIDGE_ONLY",
+      "phase": 0,
+      "control": "P_LEG",
+      "gate": "asymmetric",
+      "decision": "GATE_NOT_MET",
+      "status": "GATE_NOT_MET",
+      "reason": "D3",
+      "detail": "{}",
+      "receipt": null
+    },
+    {
+      "arm": "RIDGE_ONLY",
+      "phase": 1,
+      "control": "P_LEG",
+      "gate": "asymmetric",
+      "decision": "GATE_NOT_MET",
+      "status": "GATE_NOT_MET",
+      "reason": "D3",
+      "detail": "{}",
+      "receipt": null
+    },
+    {
+      "arm": "POSTSALE",
+      "phase": 0,
+      "control": "P00",
+      "gate": "sale_cash",
+      "decision": "ELIGIBLE",
+      "status": "EXECUTED",
+      "reason": "D4",
+      "detail": "{}",
+      "receipt": "cc3f860996f9c485acbefe3d8c560bd3afe00d0794b8a1d8d35165f86270e0e2"
+    },
+    {
+      "arm": "POSTSALE",
+      "phase": 1,
+      "control": "P00",
+      "gate": "sale_cash",
+      "decision": "ELIGIBLE",
+      "status": "EXECUTED",
+      "reason": "D4",
+      "detail": "{}",
+      "receipt": "f8efed50b2eee81aadf0597078e0b4492a818ffc0de6092bd51acb8c61510a51"
+    },
+    {
+      "arm": "DONOR_MEAN",
+      "phase": 0,
+      "control": "P_LEG",
+      "gate": "donor_opportunity",
+      "decision": "ELIGIBLE",
+      "status": "EXECUTED",
+      "reason": "D5",
+      "detail": "{}",
+      "receipt": "808bbfb22095ff6627fef49e4d27b587a156f6f51aa9773da81924556da62e11"
+    },
+    {
+      "arm": "DONOR_MEAN",
+      "phase": 1,
+      "control": "P_LEG",
+      "gate": "donor_opportunity",
+      "decision": "ELIGIBLE",
+      "status": "EXECUTED",
+      "reason": "D5",
+      "detail": "{}",
+      "receipt": "29faa40bab0698d05a8c51d74eadcc67bae85488526388b4400430ba8d33c7c9"
+    },
+    {
+      "arm": "INTRA_BAND",
+      "phase": 0,
+      "control": "P_LEG",
+      "gate": "internal_opportunity",
+      "decision": "ELIGIBLE",
+      "status": "EXECUTED",
+      "reason": "D5",
+      "detail": "{}",
+      "receipt": "13ee544782313a5a115ec6207c8f03b6d9b26499996e5fd3895aa63a04dc8e05"
+    },
+    {
+      "arm": "INTRA_BAND",
+      "phase": 1,
+      "control": "P_LEG",
+      "gate": "internal_opportunity",
+      "decision": "ELIGIBLE",
+      "status": "EXECUTED",
+      "reason": "D5",
+      "detail": "{}",
+      "receipt": "dac8dd150e730df6ce5ff03cee24e895bf80af9e6608e25e791b024725a92d1b"
+    },
+    {
+      "arm": "TEN_DRIFT",
+      "phase": 0,
+      "control": "P_LEG",
+      "gate": "primary_reconciled",
+      "decision": "ELIGIBLE",
+      "status": "EXECUTED",
+      "reason": "primary_reconciled",
+      "detail": "{}",
+      "receipt": "bbd32ac738a64d0e4701dbb315b0f0f066391edec41a52977c63a23be04350f8"
+    },
+    {
+      "arm": "TEN_DRIFT",
+      "phase": 1,
+      "control": "P_LEG",
+      "gate": "primary_reconciled",
+      "decision": "ELIGIBLE",
+      "status": "EXECUTED",
+      "reason": "primary_reconciled",
+      "detail": "{}",
+      "receipt": "6f5b9253313ff2f24f15a157303056d1fe16f0e5b4fec91100c8896f4ea689a9"
+    },
+    {
+      "arm": "TEN_CORRIDOR",
+      "phase": 0,
+      "control": "TEN_DRIFT",
+      "gate": "control_reconciled",
+      "decision": "ELIGIBLE",
+      "status": "EXECUTED",
+      "reason": "control_reconciled",
+      "detail": "{}",
+      "receipt": "7737fe62ed936bf62277e9b0769d2a0a693cc3ccc05b40bdae60a13f066aa50d"
+    },
+    {
+      "arm": "TEN_CORRIDOR",
+      "phase": 1,
+      "control": "TEN_DRIFT",
+      "gate": "control_reconciled",
+      "decision": "ELIGIBLE",
+      "status": "EXECUTED",
+      "reason": "control_reconciled",
+      "detail": "{}",
+      "receipt": "2a364ee213f21095453302d75a7f9e2fe4a67f94f14e5de63a78edeb2617c178"
+    },
+    {
+      "arm": "TEN_CAP",
+      "phase": 0,
+      "control": "TEN_CORRIDOR",
+      "gate": "cap_transfer",
+      "decision": "ELIGIBLE",
+      "status": "EXECUTED",
+      "reason": "credit",
+      "detail": "{\"five_sleeve\": [47176002, 49987164], \"reference\": [116755147, 111397238]}",
+      "receipt": "60d3a90f70459044de98550610bc4dfc041c30391e05342707c8f7757b4a9475"
+    },
+    {
+      "arm": "TEN_CAP",
+      "phase": 1,
+      "control": "TEN_CORRIDOR",
+      "gate": "cap_transfer",
+      "decision": "ELIGIBLE",
+      "status": "EXECUTED",
+      "reason": "credit",
+      "detail": "{\"five_sleeve\": [47176002, 49987164], \"reference\": [116755147, 111397238]}",
+      "receipt": "e19ae6221411e517af04f68dabff102051304343f511c2c5dcb94ca4b6543d91"
+    },
+    {
+      "arm": "TEN_DONOR",
+      "phase": 0,
+      "control": "TEN_CORRIDOR",
+      "gate": "donor_transfer",
+      "decision": "ELIGIBLE",
+      "status": "EXECUTED",
+      "reason": "concentration",
+      "detail": "{\"five_sleeve\": [1.2079986163738048, 1.2075930440511842], \"reference\": [2.1686468938124768, 2.386976396721693]}",
+      "receipt": "b7c86db97d0fca513825e56fb3e5bb2dcbd7cc38e5e5a97c802d8fb415b71221"
+    },
+    {
+      "arm": "TEN_DONOR",
+      "phase": 1,
+      "control": "TEN_CORRIDOR",
+      "gate": "donor_transfer",
+      "decision": "ELIGIBLE",
+      "status": "EXECUTED",
+      "reason": "concentration",
+      "detail": "{\"five_sleeve\": [1.2079986163738048, 1.2075930440511842], \"reference\": [2.1686468938124768, 2.386976396721693]}",
+      "receipt": "1c40ac41b6ed23a44fe68901a3dffc8d45a3820158b4ec90db4635e4fb9206d9"
+    },
+    {
+      "arm": "TEN_INTRA",
+      "phase": 0,
+      "control": "TEN_CORRIDOR",
+      "gate": "internal_transfer",
+      "decision": "ELIGIBLE",
+      "status": "EXECUTED",
+      "reason": "concentration",
+      "detail": "{\"five_sleeve\": [1.4993492376277906, 1.518906443332385], \"reference\": [2.1686468938124768, 2.386976396721693]}",
+      "receipt": "586269bfda11648a303e53ee40689859213418c11d78802dacc51f6b937a08f6"
+    },
+    {
+      "arm": "TEN_INTRA",
+      "phase": 1,
+      "control": "TEN_CORRIDOR",
+      "gate": "internal_transfer",
+      "decision": "ELIGIBLE",
+      "status": "EXECUTED",
+      "reason": "concentration",
+      "detail": "{\"five_sleeve\": [1.4993492376277906, 1.518906443332385], \"reference\": [2.1686468938124768, 2.386976396721693]}",
+      "receipt": "c8cb7069603e6c6937dcbf149934197aa8062c58bd27cc2380c3761505ea718b"
+    },
+    {
+      "arm": "TEN_SEMI",
+      "phase": 0,
+      "control": "TEN_CORRIDOR",
+      "gate": "downside",
+      "decision": "ELIGIBLE",
+      "status": "EXECUTED",
+      "reason": "D3",
+      "detail": "{}",
+      "receipt": "4b6900a65475ff5c8857d0f7f1da15dab8719a1cf8206eafc8db832a0d91e467"
+    },
+    {
+      "arm": "TEN_SEMI",
+      "phase": 1,
+      "control": "TEN_CORRIDOR",
+      "gate": "downside",
+      "decision": "ELIGIBLE",
+      "status": "EXECUTED",
+      "reason": "D3",
+      "detail": "{}",
+      "receipt": "638d93483a343b03380eee681c96270a8896c11ad1b1591447535819aad03527"
+    },
+    {
+      "arm": "TEN_RIDGE",
+      "phase": 0,
+      "control": "TEN_CORRIDOR",
+      "gate": "asymmetric",
+      "decision": "GATE_NOT_MET",
+      "status": "GATE_NOT_MET",
+      "reason": "prerequisite_RIDGE_ONLY",
+      "detail": "{}",
+      "receipt": null
+    },
+    {
+      "arm": "TEN_RIDGE",
+      "phase": 1,
+      "control": "TEN_CORRIDOR",
+      "gate": "asymmetric",
+      "decision": "GATE_NOT_MET",
+      "status": "GATE_NOT_MET",
+      "reason": "prerequisite_RIDGE_ONLY",
+      "detail": "{}",
+      "receipt": null
+    },
+    {
+      "arm": "TEN_BOND",
+      "phase": 0,
+      "control": "TEN_CORRIDOR",
+      "gate": "fund_inputs",
+      "decision": "ELIGIBLE",
+      "status": "EXECUTED",
+      "reason": "price_volume_distributions_reconciled",
+      "detail": "{\"coverage\": {\"code\": \"511010.SH\", \"days\": 1392, \"distribution_events\": 5, \"explained_factor_changes\": 5, \"zero_volume_days\": 0}}",
+      "receipt": "f4b561c850335168f623eb472b800bbaaf13c9707cb57b15290425768eafd875"
+    },
+    {
+      "arm": "TEN_BOND",
+      "phase": 1,
+      "control": "TEN_CORRIDOR",
+      "gate": "fund_inputs",
+      "decision": "ELIGIBLE",
+      "status": "EXECUTED",
+      "reason": "price_volume_distributions_reconciled",
+      "detail": "{\"coverage\": {\"code\": \"511010.SH\", \"days\": 1392, \"distribution_events\": 5, \"explained_factor_changes\": 5, \"zero_volume_days\": 0}}",
+      "receipt": "4bf72828999265dd7e15546e72a2451e10f809873bc473652bb6c3b2e5aed678"
+    },
+    {
+      "arm": "TEN_CREDIT",
+      "phase": 0,
+      "control": "TEN_CORRIDOR",
+      "gate": "fund_inputs",
+      "decision": "ELIGIBLE",
+      "status": "EXECUTED",
+      "reason": "price_volume_distributions_reconciled",
+      "detail": "{\"coverage\": {\"code\": \"511360.SH\", \"days\": 1392, \"distribution_events\": 0, \"explained_factor_changes\": 0, \"zero_volume_days\": 0}}",
+      "receipt": "d9d10418338434a2a7e32b584cc91cea99be3d13f765441faf543f7e17b08dd9"
+    },
+    {
+      "arm": "TEN_CREDIT",
+      "phase": 1,
+      "control": "TEN_CORRIDOR",
+      "gate": "fund_inputs",
+      "decision": "ELIGIBLE",
+      "status": "EXECUTED",
+      "reason": "price_volume_distributions_reconciled",
+      "detail": "{\"coverage\": {\"code\": \"511360.SH\", \"days\": 1392, \"distribution_events\": 0, \"explained_factor_changes\": 0, \"zero_volume_days\": 0}}",
+      "receipt": "00ec442de6098f4ee5f1be1b023fa9961cf912c2e909bed9d4f1f739b4e4cffa"
+    },
+    {
+      "arm": "TEN_CAP_BOND",
+      "phase": 0,
+      "control": "TEN_BOND",
+      "gate": "cap_transfer",
+      "decision": "ELIGIBLE",
+      "status": "EXECUTED",
+      "reason": "credit",
+      "detail": "{\"five_sleeve\": [47176002, 49987164], \"reference\": [116755147, 111397238]}",
+      "receipt": "7d250d9b060a5f8479d2afb9ef938a8d990651ba5ccfc5e47695d7e27cfe1b0a"
+    },
+    {
+      "arm": "TEN_CAP_BOND",
+      "phase": 1,
+      "control": "TEN_BOND",
+      "gate": "cap_transfer",
+      "decision": "ELIGIBLE",
+      "status": "EXECUTED",
+      "reason": "credit",
+      "detail": "{\"five_sleeve\": [47176002, 49987164], \"reference\": [116755147, 111397238]}",
+      "receipt": "2061a80a525c13039c408d6856515102351e45fd156fa7dce1ea9afd149ba6d7"
+    }
+  ],
+  "selected": [
+    "P_LEG",
+    "P_SLEEVE",
+    "H5_SPLIT",
+    "RIDGE_SPLIT",
+    "DELAY3",
+    "CAP125",
+    "SEMI20",
+    "POSTSALE",
+    "DONOR_MEAN",
+    "INTRA_BAND",
+    "TEN_DRIFT",
+    "TEN_CORRIDOR",
+    "TEN_CAP",
+    "TEN_DONOR",
+    "TEN_INTRA",
+    "TEN_SEMI",
+    "TEN_BOND",
+    "TEN_CREDIT",
+    "TEN_CAP_BOND",
+    "P00"
+  ],
+  "receipts": [
+    {
+      "arm": "P_LEG",
+      "phase": 0,
+      "receipt": "34b634cefe7789f6b9a647dbbf89b688f1d66a048adfab03de899af3e71cde1f"
+    },
+    {
+      "arm": "P_LEG",
+      "phase": 1,
+      "receipt": "986b6b5eca8499d8a8810e7a6bdecbb7faed9a98c293d747cf92b12ba782ea8c"
+    },
+    {
+      "arm": "P_SLEEVE",
+      "phase": 0,
+      "receipt": "716526213d085ac54c1fff96c3f31da66a56e14469c2bd23aea15f11733feba9"
+    },
+    {
+      "arm": "P_SLEEVE",
+      "phase": 1,
+      "receipt": "a8d3af166e3387b3ddf5512b2fb777a395ed4d56a6be2e3d53af72add23eded6"
+    },
+    {
+      "arm": "H5_SPLIT",
+      "phase": 0,
+      "receipt": "dece6f3ecd530477d9b9a642a81aa23fa6af38c2bb0e03d26bfed9594b82cb7e"
+    },
+    {
+      "arm": "H5_SPLIT",
+      "phase": 1,
+      "receipt": "052b77919511b6f83f1a816caf04a3db7d1fd5d7fafd6c03b1575846b2dc2e8c"
+    },
+    {
+      "arm": "RIDGE_SPLIT",
+      "phase": 0,
+      "receipt": "597106cdf1dd1aa5b6da6dfb1985bd576c6db23909531f11658df9101505ef8c"
+    },
+    {
+      "arm": "RIDGE_SPLIT",
+      "phase": 1,
+      "receipt": "4b005b8fc3dbb051e2acdb20127e0976b787ae86d9e19e51402c3e519380200f"
+    },
+    {
+      "arm": "DELAY3",
+      "phase": 0,
+      "receipt": "94cfc33cfb5cec65ad1a934aaf04efdf2400e8858d429f90e36b9621d1c5cc99"
+    },
+    {
+      "arm": "DELAY3",
+      "phase": 1,
+      "receipt": "100dd31e8a4059decc9b02b18bc0856da39ccd291de915e73492dc50aeb94978"
+    },
+    {
+      "arm": "CAP125",
+      "phase": 0,
+      "receipt": "53e548aa3551517312bc10e1ccc15ca8787f6ac582df5b8e43054c092de79a2a"
+    },
+    {
+      "arm": "CAP125",
+      "phase": 1,
+      "receipt": "47b21d1c498e884e5c544a7cd7071fd8adbfe0fd345e5a7a732230a8c44f9561"
+    },
+    {
+      "arm": "SEMI20",
+      "phase": 0,
+      "receipt": "d35ceb81ab72827adb021357f2caaac7994b84706e813137e1a6b45b3614fd58"
+    },
+    {
+      "arm": "SEMI20",
+      "phase": 1,
+      "receipt": "3055a322b4bd547d061a4b1a0f79eb1dc310347405f026c7fb03cb1c86f9ac70"
+    },
+    {
+      "arm": "POSTSALE",
+      "phase": 0,
+      "receipt": "cc3f860996f9c485acbefe3d8c560bd3afe00d0794b8a1d8d35165f86270e0e2"
+    },
+    {
+      "arm": "POSTSALE",
+      "phase": 1,
+      "receipt": "f8efed50b2eee81aadf0597078e0b4492a818ffc0de6092bd51acb8c61510a51"
+    },
+    {
+      "arm": "DONOR_MEAN",
+      "phase": 0,
+      "receipt": "808bbfb22095ff6627fef49e4d27b587a156f6f51aa9773da81924556da62e11"
+    },
+    {
+      "arm": "DONOR_MEAN",
+      "phase": 1,
+      "receipt": "29faa40bab0698d05a8c51d74eadcc67bae85488526388b4400430ba8d33c7c9"
+    },
+    {
+      "arm": "INTRA_BAND",
+      "phase": 0,
+      "receipt": "13ee544782313a5a115ec6207c8f03b6d9b26499996e5fd3895aa63a04dc8e05"
+    },
+    {
+      "arm": "INTRA_BAND",
+      "phase": 1,
+      "receipt": "dac8dd150e730df6ce5ff03cee24e895bf80af9e6608e25e791b024725a92d1b"
+    },
+    {
+      "arm": "TEN_DRIFT",
+      "phase": 0,
+      "receipt": "bbd32ac738a64d0e4701dbb315b0f0f066391edec41a52977c63a23be04350f8"
+    },
+    {
+      "arm": "TEN_DRIFT",
+      "phase": 1,
+      "receipt": "6f5b9253313ff2f24f15a157303056d1fe16f0e5b4fec91100c8896f4ea689a9"
+    },
+    {
+      "arm": "TEN_CORRIDOR",
+      "phase": 0,
+      "receipt": "7737fe62ed936bf62277e9b0769d2a0a693cc3ccc05b40bdae60a13f066aa50d"
+    },
+    {
+      "arm": "TEN_CORRIDOR",
+      "phase": 1,
+      "receipt": "2a364ee213f21095453302d75a7f9e2fe4a67f94f14e5de63a78edeb2617c178"
+    },
+    {
+      "arm": "TEN_CAP",
+      "phase": 0,
+      "receipt": "60d3a90f70459044de98550610bc4dfc041c30391e05342707c8f7757b4a9475"
+    },
+    {
+      "arm": "TEN_CAP",
+      "phase": 1,
+      "receipt": "e19ae6221411e517af04f68dabff102051304343f511c2c5dcb94ca4b6543d91"
+    },
+    {
+      "arm": "TEN_DONOR",
+      "phase": 0,
+      "receipt": "b7c86db97d0fca513825e56fb3e5bb2dcbd7cc38e5e5a97c802d8fb415b71221"
+    },
+    {
+      "arm": "TEN_DONOR",
+      "phase": 1,
+      "receipt": "1c40ac41b6ed23a44fe68901a3dffc8d45a3820158b4ec90db4635e4fb9206d9"
+    },
+    {
+      "arm": "TEN_INTRA",
+      "phase": 0,
+      "receipt": "586269bfda11648a303e53ee40689859213418c11d78802dacc51f6b937a08f6"
+    },
+    {
+      "arm": "TEN_INTRA",
+      "phase": 1,
+      "receipt": "c8cb7069603e6c6937dcbf149934197aa8062c58bd27cc2380c3761505ea718b"
+    },
+    {
+      "arm": "TEN_SEMI",
+      "phase": 0,
+      "receipt": "4b6900a65475ff5c8857d0f7f1da15dab8719a1cf8206eafc8db832a0d91e467"
+    },
+    {
+      "arm": "TEN_SEMI",
+      "phase": 1,
+      "receipt": "638d93483a343b03380eee681c96270a8896c11ad1b1591447535819aad03527"
+    },
+    {
+      "arm": "TEN_BOND",
+      "phase": 0,
+      "receipt": "f4b561c850335168f623eb472b800bbaaf13c9707cb57b15290425768eafd875"
+    },
+    {
+      "arm": "TEN_BOND",
+      "phase": 1,
+      "receipt": "4bf72828999265dd7e15546e72a2451e10f809873bc473652bb6c3b2e5aed678"
+    },
+    {
+      "arm": "TEN_CREDIT",
+      "phase": 0,
+      "receipt": "d9d10418338434a2a7e32b584cc91cea99be3d13f765441faf543f7e17b08dd9"
+    },
+    {
+      "arm": "TEN_CREDIT",
+      "phase": 1,
+      "receipt": "00ec442de6098f4ee5f1be1b023fa9961cf912c2e909bed9d4f1f739b4e4cffa"
+    },
+    {
+      "arm": "TEN_CAP_BOND",
+      "phase": 0,
+      "receipt": "7d250d9b060a5f8479d2afb9ef938a8d990651ba5ccfc5e47695d7e27cfe1b0a"
+    },
+    {
+      "arm": "TEN_CAP_BOND",
+      "phase": 1,
+      "receipt": "2061a80a525c13039c408d6856515102351e45fd156fa7dce1ea9afd149ba6d7"
+    },
+    {
+      "arm": "P00",
+      "phase": 0,
+      "receipt": "ced7efb5aa5b56ea8cb64870353ea8f5b33956de49d185c595c86ab69d2e08b2"
+    },
+    {
+      "arm": "P00",
+      "phase": 1,
+      "receipt": "c0d12cebd908a4494677f10fa44b329921736363f6ea79ae61880bbf488d47be"
+    }
+  ],
+  "monthly_pairs": 102,
+  "paired_months": 6936,
+  "files": {
+    "54_dynamic_reserve_and_h5_attribution/registration.sha256": "4c64de585d1d6ae06c902755b2eea770d0fbb55ede1edaa91e46ea824f22f4d0",
+    "54_dynamic_reserve_and_h5_attribution/execution_r1/results/conditional_items.csv": "9497d8c5412b491eb0ee3ed6afb58c26645ea20b070c41749dafcd112cf4598f",
+    "54_dynamic_reserve_and_h5_attribution/execution_r1/results/account_metrics.csv": "a3b695c41c15b9e83cce0c6acfc10d37d1637de7dd2bdaf0432d7f4d34976a6e",
+    "54_dynamic_reserve_and_h5_attribution/execution_r1/results/annual.csv": "fc240974b4e9cb30cfa7759c914c94bd7f5c3909b81ac6c78e6d80bb41c91490",
+    "54_dynamic_reserve_and_h5_attribution/execution_r1/results/segments.csv": "b50cf40b7e554ccfec8a3c93658a8cf0a385390b49c5ae69f87bd1925e6cbaec",
+    "54_dynamic_reserve_and_h5_attribution/execution_r1/results/market_windows.csv": "90225b36d1cbdbe778ec66a92d9e5f70ef99ab328fc8a00353e147210e3cfa9e",
+    "54_dynamic_reserve_and_h5_attribution/execution_r1/results/paired.csv": "09de1bb55c9d21147a1d16f5fad185f650aa6cad84f5708c2a83f106931eb2f0",
+    "54_dynamic_reserve_and_h5_attribution/execution_r1/results/monthly_paired.csv": "5e8c6f1b26df07aa8d99230d4b533ba8ae68cb49f4c8524b19823e505835a3ed",
+    "54_dynamic_reserve_and_h5_attribution/execution_r1/results/leg_pnl.csv": "053dd7c1156ddd15d75d7349a14063dc147b15a974287a879839f5fe54006bd9",
+    "54_dynamic_reserve_and_h5_attribution/execution_r1/results/funding_metrics.csv": "b50b6c0f70a817dede25d616d5a4d7eb6b57dd2f2fcfd11f86c1cd7d9762f43d",
+    "54_dynamic_reserve_and_h5_attribution/execution_r1/results/fund_outcomes.csv": "e991c3d79f8f595dba20be0effa98a3000fe81560a60d837dbea52ac8210f9f7",
+    "54_dynamic_reserve_and_h5_attribution/execution_r1/results/D1_reconciliation.csv": "dfca5119fd7678a433a73305d8a342b00367fb60f83e34bb0bb4af111893175e",
+    "54_dynamic_reserve_and_h5_attribution/execution_r1/results/D1_sensitivity.csv": "08af77fb81caed9405f57e42e68f34a1dafdb6efe8c3064f4963af558e1f3a19",
+    "54_dynamic_reserve_and_h5_attribution/execution_r1/results/D1_lots.parquet": "4192e6d772f05d6fc67ae307c1272c203b0df270ae2ded4456fc90f5d4130b68",
+    "54_dynamic_reserve_and_h5_attribution/execution_r1/results/control_parity.csv": "046b0e57e8fbefd93c49301df6ee8c7c982ee635af7a311b4735ec93203ad953",
+    "54_dynamic_reserve_and_h5_attribution/execution_r1/results/request_outcomes.parquet": "5e6e1b655e08ae5919f365614bbfed152acc8b4de47176ad4891f9c72b1fde54",
+    "54_dynamic_reserve_and_h5_attribution/execution_r1/results/sleeve_concentration.parquet": "307dd1761eae244416b260097b70200ec6e25be7b23f56d9de6863fbd43e36a2",
+    "54_dynamic_reserve_and_h5_attribution/execution_r1/results/daily_credits.parquet": "b689b88b463d76e1d8a9ed0abcf11d90cb447dd323161a65c7e712fdcacb87dd",
+    "54_dynamic_reserve_and_h5_attribution/execution_r1/results/stock_friction.csv": "91aa3dd480f6b3b7614ea380112664dd85ef9dafc2c59fb218103a04e4882731",
+    "54_dynamic_reserve_and_h5_attribution/execution_r1/results/daily_accounts.parquet": "f10bdd7aedad0e37c03dd1f57cfc9f82b39279ec1dbb786424eb2b9699b5c717",
+    "54_dynamic_reserve_and_h5_attribution/execution_r1/results/D4_postsale_windows.csv": "8ee8359212c52ec6e421e87242ff92ef47a2609b05c105edf58098f2eb83ce0f",
+    "54_dynamic_reserve_and_h5_attribution/execution_r1/results/interactions.csv": "da4c55f805119468fa96bf176bcdcf2bc7fb18a172b3aed0f14d255b7639d32c",
+    "54_dynamic_reserve_and_h5_attribution/execution_r1/results/diagnostics/D2_baskets.parquet": "da076434366f5b86c84abbb1f9dce5923f4bd869715db080c7e8dbd4e8a4ed77",
+    "54_dynamic_reserve_and_h5_attribution/execution_r1/results/diagnostics/D2_groups.csv": "4916a412cb5d40519e5bf0ca89b9558d296ce0114bebb8a0177486dde31611f4",
+    "54_dynamic_reserve_and_h5_attribution/execution_r1/results/diagnostics/D3_event_mapping.parquet": "a2d8bba879c346502356dc50a0d46035ae224a987ba4ba01d2c0e0279fcceeba",
+    "54_dynamic_reserve_and_h5_attribution/execution_r1/results/diagnostics/D3_event_summary.csv": "bb8c74469e1fc7810c7d67ef81134edae3d13b93d1a60d7004d6008673f7254e",
+    "54_dynamic_reserve_and_h5_attribution/execution_r1/results/diagnostics/D3_gates.json": "02d9cdcc7940d37297841595b6707205db7e7c484bc406497510873ba8dce820",
+    "54_dynamic_reserve_and_h5_attribution/execution_r1/results/diagnostics/D3_rotations.parquet": "67e0fff93bdf15eee94c39bb68608b3f6f3f5fbab73ff3e8e59513a754f76611",
+    "54_dynamic_reserve_and_h5_attribution/execution_r1/results/diagnostics/D3_state.csv": "814ee8126ce2382ad96ef2d46616188a0a73012f17a0c4c2336ace372a03cfe7",
+    "54_dynamic_reserve_and_h5_attribution/execution_r1/results/diagnostics/D3_state_intervals.csv": "304f80eb2d3aef673baec01ea38d5b02737d5f68764f4d60fbd190f064f5e71a",
+    "54_dynamic_reserve_and_h5_attribution/execution_r1/results/diagnostics/D3_targets.csv": "45f53fe7642712f06103414bcd28fbf53db0307887d3dc5fcdd53c704eea197d",
+    "54_dynamic_reserve_and_h5_attribution/execution_r1/results/diagnostics/D3_timing.csv": "10f72fba0ff01f9a4b9c0a6bb6e3064524203857be031b1421469069dbdf7928",
+    "54_dynamic_reserve_and_h5_attribution/execution_r1/results/diagnostics/D45_gates.json": "394df157b917a8de6954b357c96ad470273a56bdd1d3adcfb8734c8ff9331689",
+    "54_dynamic_reserve_and_h5_attribution/execution_r1/results/diagnostics/D4_all_episodes.csv": "d34ebb9fd17122e29aa677dfd5423569c51475bb54fdf83605aff64a2b78a6dc",
+    "54_dynamic_reserve_and_h5_attribution/execution_r1/results/diagnostics/D4_daily.parquet": "f425ea478145b054aa5cc6e99cf848b7d387f4416bb140a51971da1ac7583439",
+    "54_dynamic_reserve_and_h5_attribution/execution_r1/results/diagnostics/D4_selected_episodes.csv": "87716ad40ae4f6a8ef5344271f388d74eab2308f29e4b4ef1a355d5a2ad27bd4",
+    "54_dynamic_reserve_and_h5_attribution/execution_r1/results/diagnostics/D4_sleeves.parquet": "80d6d272237e484c125753d9d0e8a02d11d8e8dcbb3e533057545488d2380763",
+    "54_dynamic_reserve_and_h5_attribution/execution_r1/results/diagnostics/D5_rotations.parquet": "267d1b796baed91e40521fe654e26e755e4e7ea049dec2ef4c130b48a9151806",
+    "54_dynamic_reserve_and_h5_attribution/execution_r1/results/diagnostics/D5_summary.csv": "4e9b6885ac202b3fd006d00ac1a18bc6f01f96f63862f9669a89800cbba08fc9",
+    "54_dynamic_reserve_and_h5_attribution/execution_r1/results/diagnostics/terminal_grid_omissions.csv": "ec20ade3d4d022d1cb73d810e33944617365e1c15accec1ae145681eb76cdb9a",
+    "54_dynamic_reserve_and_h5_attribution/execution_r1/seals/combination.json": "3074fe3885661cf0c0f27783c3745d906ce4b5f26cb914a624fe93976b127f63",
+    "54_dynamic_reserve_and_h5_attribution/execution_r1/seals/corridor.json": "7f3d9e8dc0f1b2375096f359603520ff6b1c712e43125fa5e4d23a3762ee59c7",
+    "54_dynamic_reserve_and_h5_attribution/execution_r1/seals/first.json": "b40deb4626ca0408fc926a5843f712103fd5b61ee0071ad6e1d248d0ad1a9681",
+    "54_dynamic_reserve_and_h5_attribution/execution_r1/seals/postsale_fix.json": "d41cc8f6104874f8348443d262f423fdf116b700ddfae7bccaad03a510c359da",
+    "54_dynamic_reserve_and_h5_attribution/execution_r1/seals/primary.json": "c58fe319cd4ea42eb90dbd5c0954db292bb3d5ef15fb336df834a5dd8d2b7c12",
+    "54_dynamic_reserve_and_h5_attribution/execution_r1/seals/transfer.json": "e7f7d8a2c332c311bfe786fa1e2785251fc97a15830abd5c79dc5eadcafdec02",
+    "54_dynamic_reserve_and_h5_attribution/execution_r1/code/env54.py": "4b48adec5c057c703682487447e6c6ac68e6ada5a7f55741954a30f304170819",
+    "54_dynamic_reserve_and_h5_attribution/execution_r1/code/attribution.py": "d11987329335956fbe0ff3acd0bc1f97715691893eed5901213caaea364a46e0",
+    "54_dynamic_reserve_and_h5_attribution/execution_r1/code/baskets.py": "1ed2b249ecb80dacf7e20bb9646e22732f9318721bb2249b52364d7479f19eee",
+    "54_dynamic_reserve_and_h5_attribution/execution_r1/code/controls.py": "62d39197f9d6ab67643248191b58c3b1d60d77cf6835b881177d8752b7d9f3c7",
+    "54_dynamic_reserve_and_h5_attribution/execution_r1/code/rotation_check.py": "2497a1bcfa4a2d16cba2eebaedecb5d63c14ff42ae94fbf9e1b1f3e3d29443aa",
+    "54_dynamic_reserve_and_h5_attribution/execution_r1/code/funding_diagnostics.py": "cd18194f528df3b90c4cde9b8aa128d87716a3fda6f8458612bee5f302f48994",
+    "54_dynamic_reserve_and_h5_attribution/execution_r1/code/settle.py": "3b116de91c661ce15952dd7e4dc1eb1f65b5b0d89d1c16d628b5c2ef01bc317e",
+    "54_dynamic_reserve_and_h5_attribution/execution_r1/code/variants.py": "2b7c334b6fa7f51914d7e8343a4cf4a4b1226deda6ae27587bf0911e1d634f75",
+    "54_dynamic_reserve_and_h5_attribution/execution_r1/code/postsale.py": "d5cf5c4fee134963daff370f640055e52d07931af7704e828ed6c8e2a1742c59",
+    "54_dynamic_reserve_and_h5_attribution/execution_r1/code/treasury.py": "cf9d3f5e5f94072c9cccb686058026ac3c926d3626eca4e75b0b93fb4dfd14b4",
+    "54_dynamic_reserve_and_h5_attribution/execution_r1/code/gate_run.py": "a3c954eb4041bbd615283ad3ca5bc561703d395e43e68b90937f3b25a0e5d14d",
+    "54_dynamic_reserve_and_h5_attribution/execution_r1/code/measure54.py": "6bcf6c987eb3efd1e5c3ad4614feca23f3987dec3c9de661931249f9e5009841",
+    "54_dynamic_reserve_and_h5_attribution/execution_r1/code/funding54.py": "120b4fabc4c46a4457e4c1e84ccbbb7740d296f32b02581991c13d10abe247f4",
+    "54_dynamic_reserve_and_h5_attribution/execution_r1/code/seal_history.py": "981fb611a3cffd11fa508287c354885e18491ae057a2bbdc783af55f12604036",
+    "47_ridge_liquidity_csi300/execution_r2/results/models/300/2026Q3.json": "303cd0d203c38bd97e16dc24ebb7816a9ad097d18e03afaddd115cfb4884040f",
+    "46_forward_ridge_alpha101_h10/execution_r2/results/folds_h5.parquet": "31e0b9eb3a03e0fa216a1cdf7607eb3d0b36dca9ea0e00d5b9c63c1bce2f96b0",
+    "48_ridge_alpha101_liquidity_fusion/execution_r2/code/f0.py": "01cf13a14ff26b4ac97eba8e2c75cdd35061719bb57cbfcc2a5d62786ea341b4",
+    "48_ridge_alpha101_liquidity_fusion/execution_r2/results/F0/universe.parquet": "1a0595a9c77783bbf7c465df139753f931a475be9d67c6c150ba5fa8ff546b21",
+    "47_ridge_liquidity_csi300/execution_r2/code/models47.py": "8ce075777e07a879bac529accb08a47f3c05c4357743e2e250e56c2304e82bda",
+    "46_forward_ridge_alpha101_h10/execution_r2/code/scores46.py": "c279462446556bf66d4de10403ab7d8f7363a1a0307142b2e0e3ec295d96cc2b",
+    "47_ridge_liquidity_csi300/execution_r2/code/features47.py": "f54470f6221703a235d8cf9b6a5fcbe94f9a54bdb4ea12382bdab934d07bad97",
+    "46_forward_ridge_alpha101_h10/execution_r2/results/scores_h5.parquet": "7394056e2267e8c8b800b50d0f3c0f3fabef4758c74360cdb09c510bb23638f2",
+    "47_ridge_liquidity_csi300/execution_r2/results/scores_300.parquet": "66bc99adcf43672ce6936541c129e32cef79aa92958957c839f401115200fa1c",
+    "44_alpha_r1_daily_pit/outputs/features/r78/300.parquet": "8be5ac527f4f5704d8d3fae06132d8b7488a7776d9bdeaea1bf88fece4035129",
+    "44_alpha_r1_daily_pit/outputs/features/alpha101/300.parquet": "5595c8fb6b8b785608bd8622d71b53b2cc03460e671ce585b0ffa78152014a0b",
+    "44_alpha_r1_daily_pit/outputs/features/r78/states.parquet": "afc5c96d8e6f4481760f22c46ef0b52c368d62dab293a5cd0398e524b7a3f850",
+    "44_alpha_r1_daily_pit/outputs/signals/alpha101/h5/daily_training_factor_ic.parquet": "b271117d7a945e57bf4e66d8367828b0d616ed2dc956f96c73ab595ede4b7f2c"
+  }
+}

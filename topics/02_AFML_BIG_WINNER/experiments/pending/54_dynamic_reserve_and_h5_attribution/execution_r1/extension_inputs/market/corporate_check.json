@@ -1,0 +1,16 @@
+{
+  "status": "OBSERVED",
+  "query": {
+    "reportName": "RPT_SHAREBONUS_DET",
+    "columns": "ALL",
+    "filter": "(EX_DIVIDEND_DATE>='2026-10-09')(EX_DIVIDEND_DATE<='2026-12-04')",
+    "pageSize": "500",
+    "source": "HSF10",
+    "client": "PC",
+    "sortColumns": "EX_DIVIDEND_DATE,SECURITY_CODE",
+    "sortTypes": "1,1"
+  },
+  "rows": 496,
+  "pages": 1,
+  "observed": "2026-12-04T10:05:28.396921+00:00"
+}
