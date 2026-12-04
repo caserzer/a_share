@@ -21,6 +21,8 @@ experiment folder.
 
 Current pending experiments:
 
+- [EP53　500 万元现货账户的防守资产、调仓排期与储备回款](pending/53_spot_defense_and_cash_allocation/README.md) 第 2 版已登记，待执行。18 本历史账户比较五袖与十袖、同额现金与防守 ETF，以及 P00 回原腿和逐袖领取。第二版冻结走廊按席分款、逐请求回款步序、季度急跌与前瞻凭据，并保留第一版原件。[机器登记](pending/53_spot_defense_and_cash_allocation/config.yaml) · [登记指纹](pending/53_spot_defense_and_cash_allocation/registration.sha256)
+
 - [EP52　500 万元现货账户的回撤控制](pending/52_spot_drawdown_controls/README.md) 已完成两相位的 224 本主登记账户与 8 本动态留现补充账户。覆盖双腿股票预算、选股与排期、账户水线、独立现金及场内国债、短融和黄金 ETF。[补充登记](pending/52_spot_drawdown_controls/PARKING_REGISTRATION.md) · [完整结果](pending/52_spot_drawdown_controls/execution_r1/REPORT.md) · [核验回执](pending/52_spot_drawdown_controls/execution_r1/results/completion.json) · [静态留现、动态减仓与 P00 划款评审](reviews/ep52_cash_drawdown/REVIEW.md)
 
 - [EP51　500 万元 H5 目标仓位、调权带宽与第一段回撤](pending/51_h5_weight_bandwidth_and_drawdown/README.md) 第 1 版已登记，待执行。H5 目标仓位与走廊半宽双轴均从 0 扫至 50。比较固定、周度自动带宽和自然漂移，并用纯 Ridge 排期、同预算 H5 与父账昨收仓位对照追查第一段回撤。[机器配置](pending/51_h5_weight_bandwidth_and_drawdown/config.yaml) · [登记指纹](pending/51_h5_weight_bandwidth_and_drawdown/registration.sha256)

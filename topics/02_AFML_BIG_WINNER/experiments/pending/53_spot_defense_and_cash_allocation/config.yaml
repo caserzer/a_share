@@ -1,0 +1,243 @@
+id: EP53
+revision: 2
+previous_registration: {revision: 1, manifest: revisions/1/registration.sha256, sha256: d73aae11320567794a922583e4cd3bc204a5c5cabd4687c938e991ec8086dd20}
+amendment_review_sha256: cd9647ed19d67abf82426934598c341f162d2e89fbc80f9e3871bf2f01729223
+registered_on: '2026-12-04'
+timezone: Asia/Shanghai
+status: REGISTERED_PENDING_EXECUTION
+source_review_commit: c2f15b9fb5d0c91fd28a8151a937c75add01bacb
+history:
+  first_session: '2021-01-11'
+  ordinary_close_count: 1390
+  last_close: '2026-10-09'
+  terminal_open: '2026-10-12'
+  benchmark: H00300.CSI
+  clock: C_2step_proxy
+  stock_legs: [Ridge78, Liq-H5]
+  signal_cutoff: previous_close
+  capital_cny: 5000000
+  phases: [0, 1]
+  expected_new_books: {static_matrix: 12, full_stock_control: 2, parking: 4, total: 18}
+
+stock:
+  leg_weights_pct: {ridge: 70, h5: 30}
+  schedule:
+    R5:
+      ridge_hold_sessions: 10
+      ridge_stride_sessions: 2
+      phase_start_offsets: [0, 1]
+      ridge_seats_by_phase: [[15, 15, 15, 15, 15], [15, 15, 15, 15, 15]]
+    R10:
+      ridge_hold_sessions: 10
+      ridge_stride_sessions: 1
+      phase_start_offsets: [0, 0]
+      ridge_seats_by_phase: [[7, 8, 7, 8, 7, 8, 7, 8, 7, 8], [8, 7, 8, 7, 8, 7, 8, 7, 8, 7]]
+  h5: {sleeves: 5, seats_per_sleeve: 6, hold_sessions: 5, stride_sessions: 1, phase_offset: 0}
+  corridor:
+    denominator: ridge_nav_plus_h5_nav
+    nav_components: [available_cash, receivables, earmarked_cash, stock_value]
+    h5_target_pct: 30
+    inclusive_bounds_pct: [25, 35]
+    evaluate_at: ordinary_close
+    release_prior_earmark: at_recipient_rotation_before_new_tranches
+    new_ridge_earmark_weights: registered_ridge_seats
+    new_h5_earmark_weights: equal_initial_sleeves
+    executor: books53.StaticStockBook.transfers
+    tranche_operator: contract53.weighted_corridor_tranche
+    debit: min_remaining_instruction_and_settled_cash_net_of_reservations_at_natural_expiry
+  cent_allocation: largest_remainder_ties_by_ascending_sleeve
+
+defense:
+  # Weights within the separate defense account at inception.
+  FULL: {initial_cny: 0, weights_pct: {}}
+  CASH: {initial_cny: 1000000, weights_pct: {CNY: 100}}
+  BOND: {initial_cny: 1000000, weights_pct: {511010.SH: 100}}
+  MIX: {initial_cny: 1000000, weights_pct: {511010.SH: 50, 518880.SH: 50}}
+static_arms:
+  # All seven use the same stock-only C01 corridor.
+  R5_CASH:  {schedule: R5, defense: CASH}
+  R5_BOND:  {schedule: R5, defense: BOND}
+  R5_MIX:   {schedule: R5, defense: MIX}
+  R10_CASH: {schedule: R10, defense: CASH}
+  R10_BOND: {schedule: R10, defense: BOND}
+  R10_MIX:  {schedule: R10, defense: MIX}
+  R10_FULL: {schedule: R10, defense: FULL}
+
+parking:
+  base: P00
+  schedule: R5
+  stock_policy: drift
+  defense_asset: CNY
+  initial_reserve_cny: 0
+  index_vol: {lookback: 20, ddof: 1, annualization_days: 252, target: 0.13, missing_or_zero_equity_fraction: 1}
+  funding: before_sales_from_active_settled_cash
+  request_cents: round_half_up_of_prior_own_nav_times_defense_fraction_less_unassigned_reserve
+  return_leg_weights: contributions_less_assigned_returns
+  weight_tie_order: [ridge, h5]
+  assign_at: before_stock_orders
+  release: first_eligible_rotation_including_assignment_day
+  attribution: original_request_id_with_ownership_same_day_and_cash_paid_by_cutoff
+  executor: books53.CashReturnBook.step
+  ordinary_pretrade_order: [compute_request_from_prior_close, assign_negative_request, release_all_eligible_claims,
+                            fund_positive_request_from_post_release_cash, settle_stock_sells_then_buys]
+  claim_fields: [request_id, assigned_session, leg, sleeve, cents]
+  request_key: [track, arm, phase, session]
+  waiting_sessions: paid_or_cutoff_session_index_minus_assigned_session_index
+  terminal: mark_only_and_censor_each_remaining_claim
+  measures: [requested_cents, assigned_cents, released_cents, amount_weighted_rate, request_day_equal_weight_rate,
+             waiting_sessions, max_daily_credit_over_prior_sleeve_nav, leg_net_flows, leg_net_pnl, phase_spread]
+  arms:
+    P_LEG: leg_claim_to_next_active_sleeve
+    P_SLEEVE: leg_claim_split_by_initial_sleeve_principal
+
+# Each pair is [candidate, comparator]. Compare inside each phase and period.
+contrasts:
+  defense_asset:
+    - [R5_BOND, R5_CASH]
+    - [R5_MIX, R5_CASH]
+    - [R5_MIX, R5_BOND]
+    - [R10_BOND, R10_CASH]
+    - [R10_MIX, R10_CASH]
+    - [R10_MIX, R10_BOND]
+  ridge_schedule: [[R10_CASH, R5_CASH], [R10_BOND, R5_BOND], [R10_MIX, R5_MIX], [R10_FULL, C01]]
+  stock_corridor: [[R5_CASH, C04], [R5_BOND, F01], [R5_MIX, F04], [R10_FULL, S01]]
+  joint_change: [[R10_FULL, C00]]
+  ringfenced_cash: [[R5_CASH, C01], [R10_CASH, R10_FULL]]
+  return_ownership: [[P_LEG, P00]]
+  sleeve_concentration: [[P_SLEEVE, P_LEG]]
+  parking_vs_static_cash: [[P_LEG, C04], [P_SLEEVE, C04]]
+
+sealed_diagnostics:
+  common_windows:
+    accounts: [C00, C02, K088, C04, F01, F04]
+    market_underwater: {min_depth: 0.08, min_underwater_sessions: 20, combine: or}
+    quarters: all_calendar_quarters_with_all_negative_complete_quarters_identified
+    quarter_tags: {negative: strict_lt_zero_net, deep: benchmark_within_quarter_mdd_gte, min_depth: 0.08,
+                   base: preceding_quarter_close_or_preinception_close, report: joint_four_cells}
+    cross_quarter: {left_peak: latest_highest_close_in_left_quarter, right_trough: earliest_lowest_close_in_next_quarter,
+                    min_depth: 0.08, overlap: report_shared_dates_do_not_pool_as_independent, edge_pairs: separate}
+    edge_quarters_report_separately: [2021Q1, 2026Q4]
+    acute_week_selection: none
+    own_deepest_episodes: 3
+    measures: [net_return, benchmark_return, arithmetic_excess, within_window_mdd, mean_stock_exposure]
+  c02_scale:
+    parent: M2_liq_15_sleeves_drift
+    parent_capitals_cny: [5000000, 20000000]
+    first_day_cap: 0
+    cap: previous_close_parent_stock_value_over_own_nav
+    common_peak_trough: ['2021-02-19', '2022-04-26']
+    last_ordinary_close_before_endpoint_effect: '2026-09-18'
+    pair_by: [date, leg, sleeve, instrument]
+    buckets: [lot_rounding, other_unbought, unclassified]
+    lot_unit: external_net_buy_after_internal_cross_at_raw_open
+    sleeve_lot_allocation: secondary_pro_rata_residual_buy_intents_reconcile_to_external_order
+    detail_gap: replay_frozen_parent_with_journal_and_match_sealed_daily_before_attribution
+  g01_attribution:
+    observed_account: C00
+    comparator_accounts: [G01, G02]
+    group_by: [phase, leg, entry_signal_group]
+    vol20_annualized_strict_gt: 0.40
+    ret5_strict_lt: -0.10
+    groups: [high_vol_only, sharp_fall_only, both, neither, insufficient_history]
+    lot_basis: fifo_within_sleeve_and_instrument
+    entry_key: [phase, leg, sleeve, instrument, actual_buy_session]
+    closed_unit: one_original_entry_after_all_partial_sales_and_action_adjusted_shares_clear
+    entitlements: accrued_once_net_of_fees_with_unpriced_residual_separate
+    tails: {quantiles: [0.05, 0.95], population: closed_lots_within_phase_and_leg, weighting: equal_lot, method: linear}
+    measures: [selected_seats, funded_seats, invested_cny, actual_fees, realized_net_pnl, marked_open_pnl,
+               positive_and_negative_pnl, tail_pnl_cny, unattributed_residual]
+
+statistics:
+  ordinary_close_segments: [['2021-01-11', '2025-02-28'], ['2025-03-03', '2026-10-09']]
+  annual_return: ordinary_year_end_close_over_prior_year_end_or_initial_capital
+  full_mdd: initial_capital_then_all_ordinary_closes_then_terminal_open
+  mdd_sign: positive_depth
+  phase_spread: phase_0_minus_phase_1
+  complete_months: {first: '2021-02', last: '2026-09', count: 68}
+  paired_interval: {unit: net_monthly_difference, block_months: 3, overlapping: true, circular: false,
+                    draws: 10000, seed: 4601, quantiles: [0.025, 0.975]}
+  account_outputs: [annual_net, same_window_benchmark_excess, cumulative_net, cagr, calmar, mdd_and_recovery,
+                    mean_stock_cash_etf_weights, total_fees, minimum_commission_count, lot_residual,
+                    unsubmitted_legal_notional, planned_and_filled_notional]
+  reconciliation: {internal_transfer_unit: integer_cent, account_nav_unit: reported_cent, custody_unit: exact_shares,
+                   unavailable_attribution: report_gap_with_date_amount_and_scope}
+  stock_friction:
+    scope: static_stock_accounts_each_phase
+    denominator: stock_sleeves_only_excluding_all_defense_assets
+    snapshots_full: 1391
+    mean_cash: mean_daily_sum_cash_plus_earmarks_over_stock_nav
+    full_plan_fill: sum_all_stock_matched_notional_over_full_stock_buy_and_sell_planned_notional
+    buy_plan_fill: sum_buy_filled_times_reference_over_all_buy_plan_times_reference
+    minimum_fee_rate: stock_min_triggers_over_stock_executed_orders
+    historical_references: {all_plan_fill_gte: 0.90, mean_cash_lte: 0.10, minimum_fee_rate_strict_lt: 0.25}
+    interpretation: descriptive_per_phase_zero_denominator_unavailable_no_automatic_expansion
+  static_parity:
+    within_row: same_phase_three_defenses_identical_stock_ledgers_all_1391_snapshots
+    before_first_trigger: {R5_CASH: C04, R5_BOND: F01, R5_MIX: F04}
+    compare_through: first_instruction_close_inclusive_or_terminal_if_no_instruction
+    materiality: exact_shares_and_counts_and_cent_equal_money
+
+forward:
+  status: FORWARD_PENDING
+  phases: [0, 1]
+  candidates: [R5_CASH, R5_BOND, R5_MIX, R10_CASH, R10_BOND, R10_MIX, R10_FULL]
+  reference_accounts: [C00, C01, S01, C04, F01, F04]
+  band_event_controls: {F05: F01, F06: F04, F07: C04}
+  stream_counts: {candidate: 28, reference: 24, band_monitor: 12, total: 64}
+  receipts:
+    preopen: [book_phase_date, previous_close_input_hashes, available_at, positions, rankings_selected,
+              expiring_sell_obligations, pending_transfers, rule_hash, recorded_at]
+    after_close: [preopen_manifest_hash, observed_daily_input_hashes, received_at, settled_sale_proceeds,
+                  computed_stock_buy_quantities, simulated_fills_fees, reconciliation]
+    late_or_missing_preopen: missing_contemporaneous_record
+  first_eligible_day: first_eligible_trading_session_after_registration_date
+  tracks:
+    cold: {capital_cny: 5000000, positions: empty, schedule_anchor: first_eligible_day, build_up_sessions: 10}
+    continuous: {latest_safe_checkpoint_close: '2026-09-18', first_possible_divergence: '2026-09-21',
+                 initialization: replay_from_2021_inception_on_extended_calendar, schedule_anchor: '2021-01-11',
+                 prefix_requirement: compare_every_daily_sleeve_and_security_ledger_through_safe_close}
+  evidence: [historical_overlap, historical_extension, prospective_timestamped, missing_contemporaneous_record]
+  reporting: complete_calendar_months_with_partial_months_separate
+
+conditional:
+  status: CONDITIONAL_NOT_IN_PRIMARY
+  c02_combinations: {when: parent_scale_attribution_reconciled, candidates: [C01+C02, S01+C02], controls: [C00, C01, S01, C02, K088]}
+  short_credit: {when: extend_defense_universe, instrument: 511360.SH, schedules: [R5, R10], controls: [R5_CASH, R10_CASH]}
+  reserve_30pct: {when: extend_initial_reserve, initial_cny: 1500000, equity_legs_cny: [2450000, 1050000],
+                  schedules: [R5, R10], defense: [CASH, BOND, MIX], cash_control: same_schedule_corridor_and_30pct}
+  after_sale_parking: {when: investigate_speed_of_reserve_funding, returns: original_P00, controls: [P00, V13, C04]}
+
+# Relative to this registration. The EP52 delivery manifest also identifies each account shard.
+sources:
+  review: ../../reviews/ep52_cash_drawdown/REVIEW.md
+  ep52_core: ../52_spot_drawdown_controls/registration.sha256
+  ep52_parking: ../52_spot_drawdown_controls/parking-registration.sha256
+  ep52_delivery: ../52_spot_drawdown_controls/execution_r1/delivery.sha256
+  ep52_books: ../52_spot_drawdown_controls/execution_r1/results/daily_accounts.parquet
+  ep52_controls: ../52_spot_drawdown_controls/code/controls52.py
+  ep52_stock_inputs: ../52_spot_drawdown_controls/code/signals52.py
+  ep52_funds: ../52_spot_drawdown_controls/code/funds52.py
+  ep52_dynamic_cash: ../52_spot_drawdown_controls/code/run_parking.py
+  ep52_statistics: ../52_spot_drawdown_controls/code/measure52.py
+  ep51_band: ../51_h5_weight_bandwidth_and_drawdown/code/band51.py
+  ep51_book: ../51_h5_weight_bandwidth_and_drawdown/execution_r1/code/engine51.py
+  ep50_schedule_and_allocation: ../50_two_step_execution_and_shadow_book/code/registration_contract.py
+  ep50_stock_book: ../50_two_step_execution_and_shadow_book/execution_r1/code/books50.py
+  ep50_continuous_book: ../50_two_step_execution_and_shadow_book/followup_r1/code/accounts50f.py
+  ep50_decision_clock: ../50_two_step_execution_and_shadow_book/code/followup50_contract.py
+  ep50_diagnostic_thresholds: ../50_two_step_execution_and_shadow_book/FOLLOWUP_REGISTRATION.md
+  ep49_sleeve_cents: ../49_small_capital_sleeve_concentration/execution_r1/code/portfolio49.py
+  ep48_external_clear: ../48_ridge_alpha101_liquidity_fusion/execution_r2/code/orders48.py
+  ep47_external_lots: ../47_ridge_liquidity_csi300/execution_r2/code/broker47.py
+  ep50_delivery: ../50_two_step_execution_and_shadow_book/followup_r1/delivery.sha256
+  ep50_inputs: ../50_two_step_execution_and_shadow_book/followup_r1/results/F0/input_hashes.csv
+  ep50_parent_replay: ../50_two_step_execution_and_shadow_book/followup_r1/code/parents.py
+  parent_5m: ../50_two_step_execution_and_shadow_book/followup_r1/results/F0/M2_liq_5000000_drift_daily.parquet
+  parent_20m: ../50_two_step_execution_and_shadow_book/followup_r1/results/F0/replay_20m_drift_daily.parquet
+  ep50_bootstrap: ../50_two_step_execution_and_shadow_book/followup_r1/code/statistics50f.py
+  ep48_parent_ledger: ../48_ridge_alpha101_liquidity_fusion/followup_r1/code/state_books.py
+  ep48_earmarks: ../48_ridge_alpha101_liquidity_fusion/code/followup_contract.py
+  index_assembly: ../45_alpha101_long_leg_and_exposure/followup_r2/code/env45.py
+  index_warmup: ../45_alpha101_long_leg_and_exposure/followup_r2/sources/raw/index_daily-10acd60535b9640f2b6384.json.gz
+  index_history: ../36_csi300_alpha_discovery_and_index_enhancement/private/net_excess_20261116/H00300.CSI.json
+  adjusted_close_history: ../36_csi300_alpha_discovery_and_index_enhancement/private/qfq_close.parquet
