@@ -1,0 +1,5 @@
+item,when,status,scope
+c02_combinations,parent_scale_attribution_reconciled,CONDITIONAL_NOT_IN_PRIMARY,"{""when"": ""parent_scale_attribution_reconciled"", ""candidates"": [""C01+C02"", ""S01+C02""], ""controls"": [""C00"", ""C01"", ""S01"", ""C02"", ""K088""]}"
+short_credit,extend_defense_universe,CONDITIONAL_NOT_IN_PRIMARY,"{""when"": ""extend_defense_universe"", ""instrument"": ""511360.SH"", ""schedules"": [""R5"", ""R10""], ""controls"": [""R5_CASH"", ""R10_CASH""]}"
+reserve_30pct,extend_initial_reserve,CONDITIONAL_NOT_IN_PRIMARY,"{""when"": ""extend_initial_reserve"", ""initial_cny"": 1500000, ""equity_legs_cny"": [2450000, 1050000], ""schedules"": [""R5"", ""R10""], ""defense"": [""CASH"", ""BOND"", ""MIX""], ""cash_control"": ""same_schedule_corridor_and_30pct""}"
+after_sale_parking,investigate_speed_of_reserve_funding,CONDITIONAL_NOT_IN_PRIMARY,"{""when"": ""investigate_speed_of_reserve_funding"", ""returns"": ""original_P00"", ""controls"": [""P00"", ""V13"", ""C04""]}"
